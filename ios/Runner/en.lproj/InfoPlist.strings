@@ -1,0 +1,6 @@
+"NSCameraUsageDescription" = "Koshuna needs camera access so you can photograph dishes, your profile and payment receipts.";
+"NSPhotoLibraryUsageDescription" = "Koshuna needs photo library access so you can attach photos to dishes, your profile and chats.";
+"NSMicrophoneUsageDescription" = "Koshuna needs microphone access to record sound in short dish videos.";
+"NSLocationWhenInUseUsageDescription" = "Koshuna uses your location to show homemade food from cooks near you.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "Koshuna uses your location only while the app is open, to show homemade food from cooks near you.";
+"NSFaceIDUsageDescription" = "Koshuna uses Face ID to protect your account when the app is opened.";

@@ -1,0 +1,160 @@
+rules_version = '2';
+
+// Koshuna Firestore security rules.
+//
+// Key invariant: stock fields on a batch (remainingQuantity, reservedQuantity,
+// soldQuantity) are Cloud-Function-only. The client never has permission to
+// write them directly — the order functions
+// (functions/src/index.ts) run under the Admin SDK, which bypasses these
+// rules entirely, so that's where the *only* path to mutating stock lives.
+// These rules just make sure a compromised or buggy client can't take that
+// shortcut.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // ---------------- users ----------------
+    // Profiles are publicly readable (seller pages, batch author info) but
+    // only the owner can write their own doc.
+    match /users/{userId} {
+      allow read: if isSignedIn();
+      allow create: if isOwner(userId);
+      allow update: if isOwner(userId);
+      allow delete: if false;
+    }
+
+    // Blocks are private to the blocking user.
+    match /users/{userId}/blocks/{blockedId} {
+      allow read, write: if isOwner(userId);
+    }
+
+    match /users/{userId}/favorites/{sellerId} {
+      allow read, write: if isOwner(userId);
+    }
+
+    // Reports are write-only for clients; moderators read them in the console.
+    match /reports/{reportId} {
+      allow create: if isSignedIn()
+        && request.resource.data.reporterId == request.auth.uid
+        && request.resource.data.reason is string
+        && request.resource.data.targetId is string;
+      allow read, update, delete: if false;
+    }
+
+    // ---------------- batches ----------------
+    match /batches/{batchId} {
+      allow read: if isSignedIn();
+
+      // Create: must be authored by the caller, and the stock counters must
+      // start in the seeded state (remainingQuantity == totalQuantity,
+      // reservedQuantity == soldQuantity == 0) — mirrors BatchModel.toCreateJson.
+      allow create: if isSignedIn()
+        && request.resource.data.sellerId == request.auth.uid
+        && request.resource.data.remainingQuantity == request.resource.data.totalQuantity
+        && request.resource.data.reservedQuantity == 0
+        && request.resource.data.soldQuantity == 0;
+
+      // Update: either (a) the seller editing their own content fields
+      // (never the Cloud-Function-only stock fields or identity fields), or
+      // (b) any signed-in user's comment/like write bumping the matching
+      // counter by exactly one — these two run inside the same client
+      // transaction as the comment/like doc write (see
+      // BatchRemoteDataSourceImpl.addComment / toggleLike).
+      allow update: if isSignedIn()
+        && resource.data.sellerId == request.auth.uid
+        && !request.resource.data.diff(resource.data).affectedKeys()
+             .hasAny(['sellerId', 'createdAt', 'remainingQuantity', 'reservedQuantity', 'soldQuantity']);
+      allow update: if isSignedIn()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['commentsCount'])
+        && request.resource.data.commentsCount == resource.data.commentsCount + 1;
+      allow update: if isSignedIn()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likesCount'])
+        && (request.resource.data.likesCount == resource.data.likesCount + 1
+            || request.resource.data.likesCount == resource.data.likesCount - 1);
+
+      allow delete: if false;
+
+      // -------- private subcollection (exact pickup place) --------
+      // Only the seller reads/writes it; the order functions copy the place
+      // onto an order after the buyer presses "Иду".
+      match /private/{docId} {
+        allow read, write: if isSignedIn()
+          && get(/databases/$(database)/documents/batches/$(batchId)).data.sellerId == request.auth.uid;
+      }
+
+      // -------- comments subcollection --------
+      match /comments/{commentId} {
+        allow read: if isSignedIn();
+        allow create: if isSignedIn() && request.resource.data.authorId == request.auth.uid;
+        allow update, delete: if false;
+      }
+
+      // -------- likes subcollection (doc id == liker's uid) --------
+      match /likes/{likeUserId} {
+        allow read: if isSignedIn();
+        allow create, delete: if isOwner(likeUserId);
+        allow update: if false;
+      }
+    }
+
+    // ---------------- orders ----------------
+    // Written exclusively by the order Cloud Functions (createOrder,
+    // respondToOrder, markOnTheWay, ... see functions/src/index.ts). Buyer
+    // and seller can both read. `pickupPlace` stays null until the buyer
+    // presses "Иду", so reading the order never leaks the exact place early.
+    match /orders/{orderId} {
+      allow read: if isSignedIn()
+        && (resource.data.buyerId == request.auth.uid || resource.data.sellerId == request.auth.uid);
+      allow write: if false;
+    }
+
+    // ---------------- reviews ----------------
+    // Written only by the submitReview Cloud Function.
+    match /reviews/{reviewId} {
+      allow read: if isSignedIn();
+      allow write: if false;
+    }
+
+    // ---------------- order chat ----------------
+    // orders/{orderId}/messages: only the buyer and seller of the order.
+    match /orders/{orderId}/messages/{messageId} {
+      function order() {
+        return get(/databases/$(database)/documents/orders/$(orderId)).data;
+      }
+      function isParticipant() {
+        return isSignedIn()
+          && (order().buyerId == request.auth.uid || order().sellerId == request.auth.uid);
+      }
+      allow read: if isParticipant();
+      allow create: if isParticipant()
+        && request.resource.data.senderId == request.auth.uid
+        && request.resource.data.text is string
+        && request.resource.data.text.size() <= 500
+        && (request.resource.data.text.size() > 0
+            || (request.resource.data.get('imageUrl', null) is string))
+        && (!('imageUrl' in request.resource.data)
+            || (request.resource.data.imageUrl is string
+                && request.resource.data.imageUrl.matches('https://.*')))
+        && request.resource.data.keys().hasOnly(['senderId', 'text', 'imageUrl', 'createdAt'])
+        && order().status in ['pending', 'accepted', 'onTheWay', 'completed'];
+      allow update, delete: if false;
+    }
+
+    // ---------------- notifications ----------------
+    match /notifications/{notificationId} {
+      allow read: if isSignedIn() && resource.data.userId == request.auth.uid;
+      // The owner may only flip the `read` flag on their own notification.
+      allow update: if isSignedIn()
+        && resource.data.userId == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read']);
+      allow create, delete: if false;
+    }
+  }
+}

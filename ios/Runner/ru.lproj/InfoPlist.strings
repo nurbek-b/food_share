@@ -1,0 +1,6 @@
+"NSCameraUsageDescription" = "Koshuna нужен доступ к камере, чтобы вы могли фотографировать блюда, профиль и чеки об оплате.";
+"NSPhotoLibraryUsageDescription" = "Koshuna нужен доступ к фото, чтобы вы могли прикреплять фотографии к блюдам, профилю и чатам.";
+"NSMicrophoneUsageDescription" = "Koshuna нужен доступ к микрофону, чтобы записывать звук в коротких видео блюд.";
+"NSLocationWhenInUseUsageDescription" = "Koshuna использует вашу геолокацию, чтобы показывать домашнюю еду от поваров рядом с вами.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "Koshuna использует вашу геолокацию только пока приложение открыто, чтобы показывать домашнюю еду от поваров рядом с вами.";
+"NSFaceIDUsageDescription" = "Koshuna использует Face ID, чтобы защитить ваш аккаунт при открытии приложения.";

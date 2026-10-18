@@ -1,0 +1,75 @@
+name: food_share
+description: "Neighbourhood homemade-food social marketplace — feed-first discovery, batch-based pre-selling, trust-first seller profiles."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.11.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # State management / architecture
+  flutter_bloc: ^9.1.0
+  bloc_concurrency: ^0.3.0
+  equatable: ^2.0.5
+  get_it: ^8.0.2
+  dartz: ^0.10.1
+
+  # Firebase
+  firebase_core: ^3.8.0
+  firebase_auth: ^5.3.3
+  cloud_firestore: ^5.5.0
+  firebase_storage: ^12.3.6
+  cloud_functions: ^5.1.6
+  firebase_messaging: ^15.1.5
+
+  # Navigation
+  go_router: ^14.6.2
+
+  # Location / maps
+  google_maps_flutter: ^2.10.0
+  geolocator: ^13.0.2
+  http: ^1.2.0 # Google Geocoding API (reverse geocoding)
+  shared_preferences: ^2.3.2
+  local_auth: ^2.3.0
+  url_launcher: ^6.3.1
+  share_plus: ^10.1.4
+
+  # Media
+  image_picker: ^1.1.2
+  cached_network_image: ^3.4.1
+  carousel_slider: ^5.0.0
+  video_player: ^2.9.2
+  visibility_detector: ^0.4.0+2 # autoplay feed videos only while on screen
+  video_thumbnail: ^0.5.3
+
+  # Utilities
+  connectivity_plus: ^6.1.1
+  uuid: ^4.5.1
+  intl: ^0.20.2
+
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  bloc_test: ^10.0.0
+  mocktail: ^1.0.4
+  flutter_lints: ^6.0.0
+
+flutter:
+  generate: true
+  uses-material-design: true
+
+  fonts:
+    - family: Rubik
+      fonts:
+        - asset: assets/fonts/Rubik-Variable.ttf
+    - family: Nunito
+      fonts:
+        - asset: assets/fonts/Nunito-Variable.ttf

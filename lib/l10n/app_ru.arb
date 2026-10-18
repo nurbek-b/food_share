@@ -1,0 +1,577 @@
+{
+  "@@locale": "ru",
+  "appName": "Koshuna",
+  "feed": "Лента",
+  "map": "Карта",
+  "profile": "Профиль",
+  "tryAgain": "Повторить",
+  "soldOut": "Распродано",
+  "stockRemaining": "Осталось: {count}",
+  "@stockRemaining": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "justCooked": "Только приготовлено",
+  "hot": "Горячее",
+  "freshToday": "Свежее сегодня",
+  "aging": "Срок подходит",
+  "planned": "Запланировано",
+  "cooking": "Готовится",
+  "available": "Доступно",
+  "confirmed": "Подтверждён",
+  "pickedUp": "Получен",
+  "cancelled": "Отменён",
+  "categoryAll": "Все",
+  "categoryMain": "Основные блюда",
+  "categoryDessert": "Десерты",
+  "categorySnack": "Закуски",
+  "categoryDrink": "Напитки",
+  "categoryOther": "Другое",
+  "loginTagline": "Домашняя еда от ваших соседей.",
+  "phoneNumber": "Номер телефона",
+  "phoneHint": "+996 555 555 555",
+  "phoneFormatError": "Введите номер в формате +996 555 123 456",
+  "phoneFormatHelp": "9 цифр без нуля в начале",
+  "codeLengthError": "Введите 6 цифр из SMS",
+  "changeNumber": "Изменить номер",
+  "sendCode": "Отправить код",
+  "enterCode": "Введите код",
+  "otpSentMessage": "Мы отправили вам шестизначный код.",
+  "verify": "Подтвердить",
+  "noBatchesNearby": "Поблизости пока нет предложений — загляните позже!",
+  "availableOnly": "Только доступные",
+  "radiusKm": "{value} км",
+  "@radiusKm": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "you": "Вы",
+  "signInForProfile": "Войдите, чтобы открыть профиль.",
+  "sellerMode": "Режим продавца",
+  "sellerModeSubtitle": "Публикуйте блюда для соседей",
+  "publishNewBatch": "Опубликовать новое блюдо",
+  "myBatches": "Мои блюда",
+  "editProfile": "Редактировать профиль",
+  "orderHistory": "История заказов",
+  "viewPublicProfile": "Открыть публичный профиль",
+  "signOut": "Выйти",
+  "signOutQuestion": "Выйти из аккаунта?",
+  "signOutDescription": "Вы сможете войти снова в любое время.",
+  "cancel": "Отмена",
+  "sellerProfile": "Профиль продавца",
+  "sellerNotFound": "Профиль этого продавца не найден.",
+  "neighbourhoodCook": "Повар по соседству",
+  "kitchen": "Кухня",
+  "availableNow": "Доступно сейчас",
+  "nothingPublished": "Сейчас ничего не опубликовано — загляните позже.",
+  "signInForOrders": "Войдите, чтобы увидеть свои заказы.",
+  "noOrders": "Заказов пока нет.",
+  "orderQuantityPrice": "{quantity} шт. · {price}",
+  "@orderQuantityPrice": {
+    "placeholders": {
+      "quantity": {
+        "type": "int"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "noPublishedBatches": "Вы ещё не публиковали блюда.",
+  "batchInventory": "Осталось {remaining} из {total}",
+  "@batchInventory": {
+    "placeholders": {
+      "remaining": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "batchRemainingPrice": "Осталось {remaining} · {price}",
+  "@batchRemainingPrice": {
+    "placeholders": {
+      "remaining": {
+        "type": "int"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "batchInventoryPrice": "Осталось {remaining} из {total} · {price}",
+  "@batchInventoryPrice": {
+    "placeholders": {
+      "remaining": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "profileUpdated": "Профиль обновлён.",
+  "kitchenPhotos": "Фотографии кухни",
+  "kitchenPhotosHint": "Добавьте хотя бы одну фотографию — она помогает покупателям доверять вам.",
+  "name": "Имя",
+  "email": "Эл. почта",
+  "address": "Адрес",
+  "bio": "О себе",
+  "bioHint": "Расскажите соседям немного о себе и своей кухне",
+  "saveChanges": "Сохранить изменения",
+  "checkout": "Оформление заказа",
+  "priceEach": "{price} за штуку",
+  "@priceEach": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "total": "Итого: {price}",
+  "@total": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "reserveFor15Minutes": "Зарезервировать на 15 минут",
+  "holdExpired": "Срок резерва истёк — откройте блюдо снова, чтобы повторить.",
+  "holdActive": "Зарезервировано на {minutes} мин {seconds} сек",
+  "@holdActive": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmCashPickup": "Подтвердить заказ (оплата при получении)",
+  "nearby": "Рядом",
+  "sellerBy": "от {name}",
+  "@sellerBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "preOrder": "Предзаказ",
+  "orderNow": "Заказать",
+  "comments": "Комментарии",
+  "addComment": "Добавить комментарий…",
+  "neighbour": "Сосед",
+  "filmNewVideo": "Снять новое видео",
+  "chooseFromLibrary": "Выбрать из галереи",
+  "enableLocation": "Включите геолокацию, чтобы опубликовать блюдо.",
+  "newBatch": "Новое блюдо",
+  "title": "Название",
+  "description": "Описание",
+  "price": "Цена",
+  "totalQuantity": "Количество",
+  "availableFrom": "Доступно с",
+  "publishBatch": "Опубликовать блюдо",
+  "sameBuilding": "В вашем доме",
+  "walkingDistance": "Можно дойти пешком",
+  "aBitFurther": "Немного дальше",
+  "orderStatusPending": "Ждёт ответа",
+  "orderStatusAccepted": "Принят",
+  "orderStatusDeclined": "Отклонён",
+  "orderStatusOnTheWay": "Иду",
+  "orderStatusCompleted": "Завершён",
+  "orderStatusCancelled": "Отменён",
+  "orderStatusExpired": "Время истекло",
+  "orderStatusNoShow": "Не пришёл",
+  "sendRequestToSeller": "Отправить запрос продавцу",
+  "requestHint": "Продавец ответит в течение 10 минут. Оплата при получении.",
+  "orderTitle": "Заказ",
+  "waitingForSeller": "Ждём ответа продавца",
+  "answerWithin": "Ответ в течение {time}",
+  "@answerWithin": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "acceptedPressGo": "Продавец принял заказ. Нажмите «Иду» в течение {time}",
+  "@acceptedPressGo": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "actionGo": "Иду",
+  "actionReceived": "Я получил заказ",
+  "actionCancelOrder": "Отменить заказ",
+  "actionAccept": "Принять",
+  "actionDecline": "Отклонить",
+  "actionExtend": "Ещё 10 минут",
+  "actionNoShow": "Покупатель не пришёл",
+  "declineReasonHint": "Причина (необязательно)",
+  "pickupPlaceLabel": "Место выдачи",
+  "pickupPlaceHidden": "Точное место откроется после «Иду».",
+  "pickupWindow": "Забрать {from}–{to}",
+  "@pickupWindow": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "orderDeclinedText": "Продавец отклонил заказ.",
+  "orderDeclinedReason": "Причина: {reason}",
+  "@orderDeclinedReason": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "orderExpiredSeller": "Продавец не ответил вовремя.",
+  "orderExpiredBuyer": "Заказ не подтверждён: «Иду» не нажали за 15 минут.",
+  "orderNoShowText": "Продавец отметил, что покупатель не пришёл.",
+  "orderCompletedText": "Заказ завершён. Приятного аппетита!",
+  "orderCancelledText": "Заказ отменён.",
+  "cancelOrderWarning": "Продавец мог уже начать готовить. Отменить заказ?",
+  "keepOrder": "Оставить",
+  "paymentOnPickup": "Оплата при получении",
+  "salesTitle": "Продажи",
+  "noSales": "Заказов от покупателей пока нет.",
+  "buyerLabel": "Покупатель: {name}",
+  "@buyerLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sellerLabel": "Продавец: {name}",
+  "@sellerLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pickAddressTitle": "Где забирать",
+  "addressFieldLabel": "Адрес",
+  "addressFieldHint": "Улица, дом, подъезд, этаж",
+  "addressRequired": "Укажите адрес (минимум 3 символа)",
+  "myLocation": "Моё местоположение",
+  "addressPrivacyNote": "Точный адрес увидит только покупатель, который нажмёт «Иду».",
+  "saveAddressConsent": "Сохранить адрес в моём профиле",
+  "confirmAddress": "Готово",
+  "pickupAddressSection": "Место выдачи",
+  "chooseOnMap": "Выбрать на карте",
+  "sessionExpired": "Сессия закончилась. Войдите снова — ваши заказы и блюда сохранены.",
+  "openSettings": "Настройки",
+  "locationDeniedHelp": "Доступ к геолокации выключен. Укажите адрес вручную или включите доступ в настройках.",
+  "noBatchesForFilters": "По выбранным фильтрам ничего не найдено.",
+  "resetFilters": "Сбросить фильтры",
+  "blockedUsers": "Заблокированные",
+  "noBlockedUsers": "Вы никого не блокировали. Заблокированные продавцы не показываются в ленте и на карте.",
+  "blockedSince": "с {date}",
+  "unblock": "Разблокировать",
+  "blockUser": "Заблокировать",
+  "blockUserQuestion": "Заблокировать {name}?",
+  "blockUserDescription": "Его блюда пропадут из вашей ленты и с карты. Разблокировать можно в профиле.",
+  "reportTitle": "Пожаловаться",
+  "reportSpam": "Спам",
+  "reportUnsafeFood": "Небезопасная еда",
+  "reportRude": "Грубое поведение",
+  "reportFake": "Ненастоящее объявление",
+  "reportOther": "Другое",
+  "reportPickReason": "Выберите причину.",
+  "reportCommentHint": "Что случилось? (необязательно)",
+  "reportSend": "Отправить жалобу",
+  "reportSent": "Жалоба отправлена. Спасибо!",
+  "reportFailed": "Не удалось отправить. Попробуйте ещё раз.",
+  "@blockedSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@blockUserQuestion": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsTitle": "Уведомления",
+  "markAllRead": "Прочитать все",
+  "noNotifications": "Пока ничего нет.",
+  "notifOrderNew": "Новая заявка: {title}",
+  "notifOrderAccepted": "Продавец принял заявку: {title}. Нажмите «Иду» в течение 15 минут.",
+  "notifOrderDeclined": "Продавец отклонил заявку: {title}",
+  "notifOrderExtended": "Продавец продлил ответ ещё на 10 минут: {title}",
+  "notifOrderOnTheWay": "Покупатель идёт за заказом: {title}",
+  "notifOrderCancelled": "Покупатель отменил заказ: {title}",
+  "notifOrderCompleted": "Заказ выдан: {title}",
+  "notifOrderNoShow": "Продавец отметил, что вы не пришли: {title}",
+  "notifOrderExpired": "Время вышло, заказ закрыт: {title}",
+  "@notifOrderNew": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "@notifOrderAccepted": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "@notifOrderDeclined": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "@notifOrderExtended": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "@notifOrderOnTheWay": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "@notifOrderCancelled": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "@notifOrderCompleted": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "@notifOrderNoShow": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "@notifOrderExpired": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewTitle": "Оцените заказ",
+  "reviewPickRating": "Поставьте оценку от 1 до 5.",
+  "reviewCommentHint": "Комментарий (необязательно)",
+  "reviewSend": "Отправить отзыв",
+  "reviewLeave": "Оставить отзыв",
+  "reviewThanks": "Спасибо за отзыв!",
+  "reviewsTitle": "Отзывы",
+  "noReviewsYet": "Отзывов пока нет.",
+  "settingsTitle": "Настройки",
+  "appLanguage": "Язык приложения",
+  "favoriteSellers": "Избранные продавцы",
+  "noFavorites": "Здесь появятся продавцы, которых вы отметили сердечком.",
+  "deleteAccount": "Удалить аккаунт",
+  "deleteAccountWarning": "Это действие нельзя отменить.",
+  "deleteAccountWhat": "Исчезнут профиль, избранное и ваши блюда. Ваши отзывы останутся без имени.",
+  "deleteAccountConfirm": "Я понимаю, что данные нельзя будет восстановить",
+  "keepAccount": "Оставить аккаунт",
+  "deleteBlockedByOrders": "Сначала завершите или отмените активные заказы.",
+  "chatsTitle": "Чаты",
+  "noChats": "Чат появляется, когда вы заказываете или принимаете заказ.",
+  "openChat": "Открыть чат",
+  "chatEmpty": "Напишите первое сообщение.",
+  "chatClosed": "Заказ закрыт — писать больше нельзя.",
+  "chatMessageHint": "Сообщение",
+  "chatSend": "Отправить",
+  "chatNotSent": "Не отправлено.",
+  "chatRetry": "Повторить",
+  "chatTooLong": "Сообщение длиннее {max} символов ({count}/{max})",
+  "quickComeIn10": "Я подойду через 10 минут",
+  "quickWhereFind": "Где вас найти?",
+  "quickIsReady": "Заказ уже готов?",
+  "quickReadyWaiting": "Заказ готов, жду у подъезда",
+  "notifChatMessage": "Сообщение: {text}",
+  "@chatTooLong": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "@notifChatMessage": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "open": "Открыть",
+  "notifAskTitle": "Включить уведомления?",
+  "notifAskBody": "Мы сообщим, когда продавец ответит на заявку и когда пора идти за заказом. Больше ничего.",
+  "notifAskLater": "Позже",
+  "notifAskEnable": "Включить",
+  "notifStatusOn": "Включены",
+  "notifStatusOff": "Выключены — вы не узнаете об ответе продавца",
+  "titleLengthError": "Название: от 3 до 60 символов",
+  "priceInvalidError": "Цена: целое число от 1 сом",
+  "portionsInvalidError": "Порции: целое число от 1",
+  "tooLongError": "Слишком длинный текст",
+  "rulesAndPrivacy": "Правила и конфиденциальность",
+  "rulesTab": "Правила",
+  "privacyTab": "Данные",
+  "helpTitle": "Помощь",
+  "helpIntro": "Что-то пошло не так или есть вопрос? Напишите нам — отвечаем в течение дня.",
+  "consentTitle": "Добро пожаловать",
+  "consentIntro": "Прежде чем начать, прочитайте правила сервиса и как мы обращаемся с данными.",
+  "consentAgree": "Я принимаю правила и политику конфиденциальности",
+  "consentContinue": "Продолжить",
+  "batchPaused": "Приостановлено",
+  "manageBatch": "Управление блюдом",
+  "editBatch": "Редактировать",
+  "pauseBatch": "Поставить на паузу",
+  "pauseBatchHint": "Блюдо скроется из ленты, новые заявки не придут.",
+  "resumeBatch": "Возобновить",
+  "resumeBatchHint": "Блюдо снова появится в ленте.",
+  "editBatchTitle": "Редактирование блюда",
+  "editBatchNote": "Количество порций изменить нельзя. Уже созданные заказы сохранят прежнюю цену.",
+  "batchSaved": "Сохранено",
+  "noCommentsYet": "Пока нет комментариев",
+  "activeOrderPending": "Ждём ответа продавца",
+  "activeOrderAccepted": "Продавец принял — нажмите «Иду»",
+  "activeOrderOnTheWay": "Вы идёте за заказом",
+  "activeOrdersMore": "+{count}",
+  "@activeOrdersMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "incomingOrderOne": "Новая заявка — ответьте в течение 10 минут",
+  "incomingOrdersMany": "Новых заявок: {count}",
+  "incomingOrderLine": "{buyer} · {title} × {qty}",
+  "@incomingOrdersMany": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@incomingOrderLine": {
+    "placeholders": {
+      "buyer": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      },
+      "qty": {
+        "type": "int"
+      }
+    }
+  },
+  "batchUnavailable": "Недоступно",
+  "radiusAny": "Любое",
+  "radiusLabel": "Радиус",
+  "showMore": "Показать ещё",
+  "errNetwork": "Нет соединения с интернетом. Проверьте сеть и повторите.",
+  "errTimeout": "Сервер долго не отвечает. Попробуйте ещё раз.",
+  "errPermission": "Нет доступа к этим данным. Войдите заново или обратитесь в поддержку.",
+  "errIndexBuilding": "Обновляем данные — это займёт пару минут. Попробуйте чуть позже.",
+  "errNotFound": "Ничего не найдено — возможно, это уже удалено.",
+  "errTooMany": "Слишком много попыток. Подождите немного и повторите.",
+  "errLocationDisabled": "Геолокация выключена. Включите её в настройках телефона.",
+  "errLocationDenied": "Нет доступа к геолокации. Разрешите его в настройках приложения.",
+  "errOutOfStock": "Столько порций уже не осталось.",
+  "errInvalidCode": "Неверный код. Проверьте и введите ещё раз.",
+  "errCodeExpired": "Код устарел. Запросите новый.",
+  "errInvalidPhone": "Неверный номер телефона.",
+  "errAuth": "Не удалось войти. Попробуйте ещё раз.",
+  "errServer": "Что-то пошло не так на сервере. Попробуйте позже.",
+  "errUnknown": "Что-то пошло не так. Попробуйте ещё раз.",
+  "errFillRequired": "Заполните все обязательные поля.",
+  "startConversation": "Начните обсуждение.",
+  "selectAction": "Выбрать",
+  "mapsKeyMissing": "Не задан ключ Google Maps (GOOGLE_MAPS_API_KEY).",
+  "searchAddressHint": "Поиск адреса или места",
+  "changeOnMap": "Изменить на карте",
+  "errOwnDish": "Нельзя заказать своё блюдо.",
+  "ownDishLabel": "Это ваше блюдо",
+  "addDish": "Добавить блюдо",
+  "addCover": "Добавить обложку",
+  "changeCover": "Сменить обложку",
+  "coverHint": "Фото кухни или мастерской",
+  "bioPlaceholder": "Расскажите о себе и своей кухне",
+  "editShort": "Редактировать",
+  "appearance": "Оформление",
+  "themeSystem": "Как в системе",
+  "themeLight": "Светлая",
+  "themeDark": "Тёмная",
+  "shareDish": "Поделиться",
+  "shareDishMessage": "🍲 {title} — {price}\nОт {seller} на Koshuna: домашняя еда по соседству",
+  "@shareDishMessage": {
+    "placeholders": {
+      "title": {"type": "String"},
+      "price": {"type": "String"},
+      "seller": {"type": "String"}
+    }
+  },
+  "chatPhoto": "Фото",
+  "chatCamera": "Камера",
+  "chatGallery": "Галерея",
+  "chatAttach": "Прикрепить фото (например, чек)",
+  "chatPhotoFailed": "Не удалось загрузить фото",
+  "photoCamera": "Сделать фото",
+  "photoGallery": "Выбрать из галереи",
+  "paymentQrTitle": "QR для оплаты",
+  "paymentQrSellerHint": "Загрузите QR-код вашего банка или кошелька (Mbank, Optima, О!Деньги и др.). Покупатель увидит его в заказе и в чате, оплатит и отправит чек фото в чат.",
+  "paymentQrUpload": "Загрузить QR",
+  "paymentQrReplace": "Заменить QR",
+  "paymentQrPay": "Оплатить по QR",
+  "paymentQrBuyerHint": "Отсканируйте QR в банковском приложении, затем отправьте чек продавцу в чат.",
+  "paymentQrMissing": "Продавец ещё не добавил QR. Спросите о способе оплаты в чате.",
+  "close": "Закрыть",
+  "appLockTitle": "Вход по Face ID / отпечатку",
+  "appLockSubtitle": "Запрашивать при открытии приложения",
+  "appLockReason": "Подтвердите, что это вы, чтобы открыть Koshuna",
+  "appLockUnlock": "Разблокировать",
+  "appLockLocked": "Приложение заблокировано"
+}

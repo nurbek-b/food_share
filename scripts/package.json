@@ -1,0 +1,14 @@
+{
+  "name": "foodshare-scripts",
+  "private": true,
+  "description": "Dev-only Node scripts for seeding/clearing Firestore data (emulator or a real project).",
+  "scripts": {
+    "seed": "node seed_data.js",
+    "seed:real": "node seed_data.js --real",
+    "clear": "node clear_data.js",
+    "clear:real": "node clear_data.js --real"
+  },
+  "dependencies": {
+    "firebase-admin": "^12.6.0"
+  }
+}

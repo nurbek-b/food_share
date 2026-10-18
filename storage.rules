@@ -1,0 +1,77 @@
+rules_version = '2';
+
+// Koshuna Storage rules. Four top-level prefixes, one per StorageService
+// upload method — see lib/core/services/storage_service.dart.
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isImage() {
+      return request.resource.contentType.matches('image/.*');
+    }
+
+    function isVideo() {
+      return request.resource.contentType.matches('video/.*');
+    }
+
+    function underSizeLimit(maxMb) {
+      return request.resource.size < maxMb * 1024 * 1024;
+    }
+
+    // batch_images/{sellerId}/{fileName} — up to 10MB per photo.
+    match /batch_images/{sellerId}/{fileName} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && request.auth.uid == sellerId
+        && isImage() && underSizeLimit(10);
+    }
+
+    // batch_videos/{sellerId}/{fileName} — short clips, up to 100MB.
+    match /batch_videos/{sellerId}/{fileName} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && request.auth.uid == sellerId
+        && isVideo() && underSizeLimit(100);
+    }
+
+    // kitchen_photos/{userId}/{fileName} — up to 10MB per photo.
+    match /kitchen_photos/{userId}/{fileName} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && request.auth.uid == userId
+        && isImage() && underSizeLimit(10);
+    }
+
+    // profile_images/{userId}/{fileName} — avatar and cover, up to 10MB.
+    match /profile_images/{userId}/{fileName} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && request.auth.uid == userId
+        && isImage() && underSizeLimit(10);
+    }
+
+    // payment_qr/{userId}/{fileName} — seller's payment QR; any signed-in
+    // user may read it (buyers), only the owner may write.
+    match /payment_qr/{userId}/{fileName} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && request.auth.uid == userId
+        && isImage() && underSizeLimit(10);
+    }
+
+    // chat_images/{orderId}/{userId}/{fileName} — photos (payment receipts)
+    // in an order chat; only the order's buyer and seller, up to 10MB.
+    match /chat_images/{orderId}/{userId}/{fileName} {
+      function isParticipant() {
+        let o = firestore.get(/databases/(default)/documents/orders/$(orderId)).data;
+        return isSignedIn() && (o.buyerId == request.auth.uid || o.sellerId == request.auth.uid);
+      }
+      allow read: if isParticipant();
+      allow write: if isParticipant() && request.auth.uid == userId
+        && isImage() && underSizeLimit(10);
+    }
+
+    // Deny everything else by default.
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,577 @@
+{
+  "@@locale": "ky",
+  "appName": "Koshuna",
+  "feed": "Тасма",
+  "map": "Карта",
+  "profile": "Профиль",
+  "tryAgain": "Кайра аракет кылуу",
+  "soldOut": "Түгөндү",
+  "stockRemaining": "Калды: {count}",
+  "@stockRemaining": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "justCooked": "Жаңы бышты",
+  "hot": "Ысык",
+  "freshToday": "Бүгүн жаңы",
+  "aging": "Мөөнөтү жакындады",
+  "planned": "Пландалган",
+  "cooking": "Даярдалып жатат",
+  "available": "Жеткиликтүү",
+  "confirmed": "Ырасталды",
+  "pickedUp": "Алып кетилди",
+  "cancelled": "Жокко чыгарылды",
+  "categoryAll": "Баары",
+  "categoryMain": "Негизги тамактар",
+  "categoryDessert": "Таттуулар",
+  "categorySnack": "Жеңил тамактар",
+  "categoryDrink": "Суусундуктар",
+  "categoryOther": "Башка",
+  "loginTagline": "Кошуналарыңыздан үй тамагы.",
+  "phoneNumber": "Телефон номери",
+  "phoneHint": "+996 555 555 555",
+  "phoneFormatError": "Номерди +996 555 123 456 форматында киргизиңиз",
+  "phoneFormatHelp": "Башында нөлсүз 9 сан",
+  "codeLengthError": "SMS ичиндеги 6 санды киргизиңиз",
+  "changeNumber": "Номерди өзгөртүү",
+  "sendCode": "Код жөнөтүү",
+  "enterCode": "Кодду киргизиңиз",
+  "otpSentMessage": "Биз сизге алты орундуу код жөнөттүк.",
+  "verify": "Ырастоо",
+  "noBatchesNearby": "Жакын жерде азырынча сунуш жок — кийинчерээк кириңиз!",
+  "availableOnly": "Жеткиликтүүлөр гана",
+  "radiusKm": "{value} км",
+  "@radiusKm": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "you": "Сиз",
+  "signInForProfile": "Профилди көрүү үчүн кириңиз.",
+  "sellerMode": "Сатуучу режими",
+  "sellerModeSubtitle": "Кошуналар үчүн тамактарды жарыялаңыз",
+  "publishNewBatch": "Жаңы тамак жарыялоо",
+  "myBatches": "Менин тамактарым",
+  "editProfile": "Профилди түзөтүү",
+  "orderHistory": "Буйрутмалар тарыхы",
+  "viewPublicProfile": "Ачык профилди көрүү",
+  "signOut": "Чыгуу",
+  "signOutQuestion": "Аккаунттан чыгасызбы?",
+  "signOutDescription": "Каалаган убакта кайра кире аласыз.",
+  "cancel": "Жокко чыгаруу",
+  "sellerProfile": "Сатуучунун профили",
+  "sellerNotFound": "Бул сатуучунун профили табылган жок.",
+  "neighbourhoodCook": "Кошуна ашпозчу",
+  "kitchen": "Ашкана",
+  "availableNow": "Азыр жеткиликтүү",
+  "nothingPublished": "Азыр эч нерсе жарыяланган жок — кийинчерээк кириңиз.",
+  "signInForOrders": "Буйрутмаларыңызды көрүү үчүн кириңиз.",
+  "noOrders": "Азырынча буйрутма жок.",
+  "orderQuantityPrice": "{quantity} даана · {price}",
+  "@orderQuantityPrice": {
+    "placeholders": {
+      "quantity": {
+        "type": "int"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "noPublishedBatches": "Сиз азырынча тамак жарыялаган жоксуз.",
+  "batchInventory": "{total} ичинен {remaining} калды",
+  "@batchInventory": {
+    "placeholders": {
+      "remaining": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "batchRemainingPrice": "{remaining} калды · {price}",
+  "@batchRemainingPrice": {
+    "placeholders": {
+      "remaining": {
+        "type": "int"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "batchInventoryPrice": "{total} ичинен {remaining} калды · {price}",
+  "@batchInventoryPrice": {
+    "placeholders": {
+      "remaining": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "profileUpdated": "Профиль жаңыртылды.",
+  "kitchenPhotos": "Ашкананын сүрөттөрү",
+  "kitchenPhotosHint": "Жок дегенде бир сүрөт кошуңуз — бул кардарлардын ишенимин арттырат.",
+  "name": "Аты-жөнү",
+  "email": "Эл. почта",
+  "address": "Дарек",
+  "bio": "Өзүңүз жөнүндө",
+  "bioHint": "Кошуналарга өзүңүз жана тамактарыңыз жөнүндө айтып бериңиз",
+  "saveChanges": "Өзгөртүүлөрдү сактоо",
+  "checkout": "Буйрутманы тариздөө",
+  "priceEach": "Ар бири {price}",
+  "@priceEach": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "total": "Жалпы: {price}",
+  "@total": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "reserveFor15Minutes": "15 мүнөткө ээлеп коюу",
+  "holdExpired": "Ээлөө мөөнөтү бүттү — кайра аракет кылуу үчүн тамакты ачыңыз.",
+  "holdActive": "{minutes} мүн {seconds} сек ээлелди",
+  "@holdActive": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmCashPickup": "Буйрутманы ырастоо (алганда төлөө)",
+  "nearby": "Жакын жерде",
+  "sellerBy": "{name} даярдады",
+  "@sellerBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "preOrder": "Алдын ала буйрутма",
+  "orderNow": "Буйрутма берүү",
+  "comments": "Пикирлер",
+  "addComment": "Пикир кошуу…",
+  "neighbour": "Кошуна",
+  "filmNewVideo": "Жаңы видео тартуу",
+  "chooseFromLibrary": "Галереядан тандоо",
+  "enableLocation": "Тамак жарыялоо үчүн жайгашкан жерди иштетиңиз.",
+  "newBatch": "Жаңы тамак",
+  "title": "Аталышы",
+  "description": "Сүрөттөмө",
+  "price": "Баасы",
+  "totalQuantity": "Саны",
+  "availableFrom": "Жеткиликтүү убакыт",
+  "publishBatch": "Тамакты жарыялоо",
+  "sameBuilding": "Сиздин үйдө",
+  "walkingDistance": "Жөө жетүүгө болот",
+  "aBitFurther": "Бир аз алысыраак",
+  "orderStatusPending": "Жооп күтүүдө",
+  "orderStatusAccepted": "Кабыл алынды",
+  "orderStatusDeclined": "Четке кагылды",
+  "orderStatusOnTheWay": "Баратам",
+  "orderStatusCompleted": "Аяктады",
+  "orderStatusCancelled": "Жокко чыгарылды",
+  "orderStatusExpired": "Убакыт бүттү",
+  "orderStatusNoShow": "Келген жок",
+  "sendRequestToSeller": "Сатуучуга суроо жөнөтүү",
+  "requestHint": "Сатуучу 10 мүнөттүн ичинде жооп берет. Төлөм алган учурда.",
+  "orderTitle": "Буйрутма",
+  "waitingForSeller": "Сатуучунун жообун күтөбүз",
+  "answerWithin": "Жооп берүү убактысы: {time}",
+  "@answerWithin": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "acceptedPressGo": "Сатуучу буйрутманы кабыл алды. {time} ичинде «Баратам» баскычын басыңыз",
+  "@acceptedPressGo": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "actionGo": "Баратам",
+  "actionReceived": "Буйрутманы алдым",
+  "actionCancelOrder": "Буйрутманы жокко чыгаруу",
+  "actionAccept": "Кабыл алуу",
+  "actionDecline": "Четке кагуу",
+  "actionExtend": "Дагы 10 мүнөт",
+  "actionNoShow": "Сатып алуучу келген жок",
+  "declineReasonHint": "Себеби (милдеттүү эмес)",
+  "pickupPlaceLabel": "Берүү жери",
+  "pickupPlaceHidden": "Так жери «Баратам» басылгандан кийин ачылат.",
+  "pickupWindow": "Алуу убактысы: {from}–{to}",
+  "@pickupWindow": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "orderDeclinedText": "Сатуучу буйрутманы четке какты.",
+  "orderDeclinedReason": "Себеби: {reason}",
+  "@orderDeclinedReason": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "orderExpiredSeller": "Сатуучу өз убагында жооп берген жок.",
+  "orderExpiredBuyer": "Буйрутма ырасталган жок: «Баратам» 15 мүнөттүн ичинде басылган жок.",
+  "orderNoShowText": "Сатуучу сатып алуучу келбегенин белгиледи.",
+  "orderCompletedText": "Буйрутма аяктады. Жагымдуу табиттен!",
+  "orderCancelledText": "Буйрутма жокко чыгарылды.",
+  "cancelOrderWarning": "Сатуучу тамак жасай баштаган болушу мүмкүн. Буйрутманы жокко чыгарасызбы?",
+  "keepOrder": "Калтыруу",
+  "paymentOnPickup": "Төлөм алган учурда",
+  "salesTitle": "Сатуулар",
+  "noSales": "Сатып алуучулардан буйрутма азырынча жок.",
+  "buyerLabel": "Сатып алуучу: {name}",
+  "@buyerLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sellerLabel": "Сатуучу: {name}",
+  "@sellerLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pickAddressTitle": "Кайдан алып кетүү",
+  "addressFieldLabel": "Дарек",
+  "addressFieldHint": "Көчө, үй, подъезд, кабат",
+  "addressRequired": "Даректи жазыңыз (кеминде 3 белги)",
+  "myLocation": "Менин жайгашкан жерим",
+  "addressPrivacyNote": "Так даректи «Барам» баскан сатып алуучу гана көрөт.",
+  "saveAddressConsent": "Даректи профилимде сактоо",
+  "confirmAddress": "Даяр",
+  "pickupAddressSection": "Алып кетүү жери",
+  "chooseOnMap": "Картадан тандоо",
+  "sessionExpired": "Сессия аяктады. Кайра кириңиз — буйрутмаларыңыз жана тамактарыңыз сакталды.",
+  "openSettings": "Жөндөөлөр",
+  "locationDeniedHelp": "Геолокацияга уруксат өчүк. Даректи кол менен жазыңыз же жөндөөлөрдөн күйгүзүңүз.",
+  "noBatchesForFilters": "Тандалган чыпкалар боюнча эч нерсе табылган жок.",
+  "resetFilters": "Чыпкаларды тазалоо",
+  "blockedUsers": "Бөгөттөлгөндөр",
+  "noBlockedUsers": "Эч кимди бөгөттөгөн жоксуз. Бөгөттөлгөн сатуучулар лентада жана картада көрүнбөйт.",
+  "blockedSince": "{date} баштап",
+  "unblock": "Бөгөттөн чыгаруу",
+  "blockUser": "Бөгөттөө",
+  "blockUserQuestion": "{name} бөгөттөлсүнбү?",
+  "blockUserDescription": "Анын тамактары лентаңыздан жана картадан жоголот. Профилден бөгөттөн чыгарсаңыз болот.",
+  "reportTitle": "Даттануу",
+  "reportSpam": "Спам",
+  "reportUnsafeFood": "Коркунучтуу тамак",
+  "reportRude": "Орой мамиле",
+  "reportFake": "Жалган жарыя",
+  "reportOther": "Башка",
+  "reportPickReason": "Себебин тандаңыз.",
+  "reportCommentHint": "Эмне болду? (милдеттүү эмес)",
+  "reportSend": "Даттанууну жөнөтүү",
+  "reportSent": "Даттануу жөнөтүлдү. Рахмат!",
+  "reportFailed": "Жөнөтүү мүмкүн болбоду. Кайра аракет кылыңыз.",
+  "@blockedSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@blockUserQuestion": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsTitle": "Билдирүүлөр",
+  "markAllRead": "Баарын окулду деп белгилөө",
+  "noNotifications": "Азырынча эч нерсе жок.",
+  "notifOrderNew": "Жаңы арыз: {title}",
+  "notifOrderAccepted": "Сатуучу арызды кабыл алды: {title}. 15 мүнөттүн ичинде «Барам» басыңыз.",
+  "notifOrderDeclined": "Сатуучу арызды четке какты: {title}",
+  "notifOrderExtended": "Сатуучу жоопту дагы 10 мүнөткө узартты: {title}",
+  "notifOrderOnTheWay": "Сатып алуучу заказга бара жатат: {title}",
+  "notifOrderCancelled": "Сатып алуучу заказды жокко чыгарды: {title}",
+  "notifOrderCompleted": "Заказ берилди: {title}",
+  "notifOrderNoShow": "Сатуучу сиз келбегениңизди белгиледи: {title}",
+  "notifOrderExpired": "Убакыт бүттү, заказ жабылды: {title}",
+  "@notifOrderNew": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "@notifOrderAccepted": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "@notifOrderDeclined": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "@notifOrderExtended": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "@notifOrderOnTheWay": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "@notifOrderCancelled": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "@notifOrderCompleted": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "@notifOrderNoShow": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "@notifOrderExpired": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewTitle": "Заказды баалаңыз",
+  "reviewPickRating": "1ден 5ке чейин баа коюңуз.",
+  "reviewCommentHint": "Комментарий (милдеттүү эмес)",
+  "reviewSend": "Пикир жөнөтүү",
+  "reviewLeave": "Пикир калтыруу",
+  "reviewThanks": "Пикириңиз үчүн рахмат!",
+  "reviewsTitle": "Пикирлер",
+  "noReviewsYet": "Азырынча пикир жок.",
+  "settingsTitle": "Жөндөөлөр",
+  "appLanguage": "Колдонмонун тили",
+  "favoriteSellers": "Тандалган сатуучулар",
+  "noFavorites": "Бул жерге жүрөкчө менен белгилеген сатуучуларыңыз чыгат.",
+  "deleteAccount": "Аккаунтту өчүрүү",
+  "deleteAccountWarning": "Бул аракетти кайтаруу мүмкүн эмес.",
+  "deleteAccountWhat": "Профиль, тандалгандар жана тамактарыңыз жок болот. Пикирлериңиз атыңызсыз калат.",
+  "deleteAccountConfirm": "Маалыматты калыбына келтирүү мүмкүн эместигин түшүнөм",
+  "keepAccount": "Аккаунтту калтыруу",
+  "deleteBlockedByOrders": "Адегенде активдүү заказдарды бүтүрүңүз же жокко чыгарыңыз.",
+  "chatsTitle": "Чаттар",
+  "noChats": "Чат заказ бергенде же кабыл алганда пайда болот.",
+  "openChat": "Чатты ачуу",
+  "chatEmpty": "Биринчи билдирүүнү жазыңыз.",
+  "chatClosed": "Заказ жабылды — жазууга болбойт.",
+  "chatMessageHint": "Билдирүү",
+  "chatSend": "Жөнөтүү",
+  "chatNotSent": "Жөнөтүлгөн жок.",
+  "chatRetry": "Кайталоо",
+  "chatTooLong": "Билдирүү {max} белгиден узун ({count}/{max})",
+  "quickComeIn10": "10 мүнөттөн кийин келем",
+  "quickWhereFind": "Сизди кайдан табам?",
+  "quickIsReady": "Заказ даярбы?",
+  "quickReadyWaiting": "Заказ даяр, подъезддин жанында күтөм",
+  "notifChatMessage": "Билдирүү: {text}",
+  "@chatTooLong": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "@notifChatMessage": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "open": "Ачуу",
+  "notifAskTitle": "Билдирүүлөр күйгүзүлсүнбү?",
+  "notifAskBody": "Сатуучу арызга жооп бергенде жана заказга барчу убак келгенде кабарлайбыз. Башка эч нерсе жок.",
+  "notifAskLater": "Кийинчерээк",
+  "notifAskEnable": "Күйгүзүү",
+  "notifStatusOn": "Күйгүзүлгөн",
+  "notifStatusOff": "Өчүк — сатуучунун жообун билбей каласыз",
+  "titleLengthError": "Аталышы: 3төн 60 белгиге чейин",
+  "priceInvalidError": "Баасы: 1 сомдон баштап бүтүн сан",
+  "portionsInvalidError": "Порциялар: 1ден баштап бүтүн сан",
+  "tooLongError": "Текст өтө узун",
+  "rulesAndPrivacy": "Эрежелер жана купуялуулук",
+  "rulesTab": "Эрежелер",
+  "privacyTab": "Маалымат",
+  "helpTitle": "Жардам",
+  "helpIntro": "Бир нерсе туура эмес болдубу же суроо барбы? Бизге жазыңыз — бир күндүн ичинде жооп беребиз.",
+  "consentTitle": "Кош келиңиз",
+  "consentIntro": "Баштаардан мурун кызматтын эрежелери жана маалыматты колдонуу тартиби менен таанышыңыз.",
+  "consentAgree": "Эрежелерди жана купуялуулук саясатын кабыл алам",
+  "consentContinue": "Улантуу",
+  "batchPaused": "Токтотулган",
+  "manageBatch": "Тамакты башкаруу",
+  "editBatch": "Оңдоо",
+  "pauseBatch": "Тыныгууга коюу",
+  "pauseBatchHint": "Тамак лентадан жашырылат, жаңы арыздар келбейт.",
+  "resumeBatch": "Улантуу",
+  "resumeBatchHint": "Тамак лентада кайра пайда болот.",
+  "editBatchTitle": "Тамакты оңдоо",
+  "editBatchNote": "Порциялардын санын өзгөртүүгө болбойт. Түзүлгөн заказдар мурунку баасын сактайт.",
+  "batchSaved": "Сакталды",
+  "noCommentsYet": "Азырынча пикир жок",
+  "activeOrderPending": "Сатуучунун жообун күтүп жатабыз",
+  "activeOrderAccepted": "Сатуучу кабыл алды — «Баратам» баскычын басыңыз",
+  "activeOrderOnTheWay": "Заказды алганы бара жатасыз",
+  "activeOrdersMore": "+{count}",
+  "@activeOrdersMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "incomingOrderOne": "Жаңы өтүнмө — 10 мүнөттүн ичинде жооп бериңиз",
+  "incomingOrdersMany": "Жаңы өтүнмөлөр: {count}",
+  "incomingOrderLine": "{buyer} · {title} × {qty}",
+  "@incomingOrdersMany": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@incomingOrderLine": {
+    "placeholders": {
+      "buyer": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      },
+      "qty": {
+        "type": "int"
+      }
+    }
+  },
+  "batchUnavailable": "Жеткиликсиз",
+  "radiusAny": "Баары",
+  "radiusLabel": "Радиус",
+  "showMore": "Дагы көрсөтүү",
+  "errNetwork": "Интернет байланышы жок. Тармакты текшерип, кайра аракет кылыңыз.",
+  "errTimeout": "Сервер көпкө жооп бербей жатат. Кайра аракет кылыңыз.",
+  "errPermission": "Бул маалыматка кирүүгө укук жок. Кайра кириңиз же колдоого кайрылыңыз.",
+  "errIndexBuilding": "Маалымат жаңыртылууда — бир нече мүнөт кетет. Бир аздан кийин аракет кылыңыз.",
+  "errNotFound": "Эч нерсе табылган жок — жок кылынган болушу мүмкүн.",
+  "errTooMany": "Аракет өтө көп. Бир аз күтүп, кайра аракет кылыңыз.",
+  "errLocationDisabled": "Геолокация өчүк. Телефондун жөндөөлөрүнөн күйгүзүңүз.",
+  "errLocationDenied": "Геолокацияга уруксат жок. Колдонмонун жөндөөлөрүнөн уруксат бериңиз.",
+  "errOutOfStock": "Мынча порция калган жок.",
+  "errInvalidCode": "Код туура эмес. Текшерип, кайра киргизиңиз.",
+  "errCodeExpired": "Кодтун мөөнөтү бүттү. Жаңысын сураңыз.",
+  "errInvalidPhone": "Телефон номери туура эмес.",
+  "errAuth": "Кирүү мүмкүн болгон жок. Кайра аракет кылыңыз.",
+  "errServer": "Серверде бир нерсе туура эмес болду. Кийинчерээк аракет кылыңыз.",
+  "errUnknown": "Бир нерсе туура эмес болду. Кайра аракет кылыңыз.",
+  "errFillRequired": "Бардык милдеттүү талааларды толтуруңуз.",
+  "startConversation": "Талкууну баштаңыз.",
+  "selectAction": "Тандоо",
+  "mapsKeyMissing": "Google Maps ачкычы (GOOGLE_MAPS_API_KEY) берилген эмес.",
+  "searchAddressHint": "Дарек же жер издөө",
+  "changeOnMap": "Картадан өзгөртүү",
+  "errOwnDish": "Өз тамагыңызды заказ кылууга болбойт.",
+  "ownDishLabel": "Бул сиздин тамагыңыз",
+  "addDish": "Тамак кошуу",
+  "addCover": "Мукаба кошуу",
+  "changeCover": "Мукабаны алмаштыруу",
+  "coverHint": "Ашкананын же устакананын сүрөтү",
+  "bioPlaceholder": "Өзүңүз жана ашканаңыз жөнүндө айтып бериңиз",
+  "editShort": "Өзгөртүү",
+  "appearance": "Көрүнүш",
+  "themeSystem": "Система боюнча",
+  "themeLight": "Жарык",
+  "themeDark": "Караңгы",
+  "shareDish": "Бөлүшүү",
+  "shareDishMessage": "🍲 {title} — {price}\n{seller} даярдады, Koshuna: коңшулардын үй тамагы",
+  "@shareDishMessage": {
+    "placeholders": {
+      "title": {"type": "String"},
+      "price": {"type": "String"},
+      "seller": {"type": "String"}
+    }
+  },
+  "chatPhoto": "Сүрөт",
+  "chatCamera": "Камера",
+  "chatGallery": "Галерея",
+  "chatAttach": "Сүрөт тиркөө (мис., чек)",
+  "chatPhotoFailed": "Сүрөт жүктөлгөн жок",
+  "photoCamera": "Сүрөткө тартуу",
+  "photoGallery": "Галереядан тандоо",
+  "paymentQrTitle": "Төлөм үчүн QR",
+  "paymentQrSellerHint": "Банкыңыздын же капчыгыңыздын QR-кодун жүктөңүз (Mbank, Optima, О!Деньги ж.б.). Сатып алуучу аны буйрутмада жана чатта көрүп, төлөп, чекти чатка сүрөт кылып жөнөтөт.",
+  "paymentQrUpload": "QR жүктөө",
+  "paymentQrReplace": "QR алмаштыруу",
+  "paymentQrPay": "QR менен төлөө",
+  "paymentQrBuyerHint": "QR-ду банк колдонмосунда скандаңыз, андан соң чекти сатуучуга чатка жөнөтүңүз.",
+  "paymentQrMissing": "Сатуучу QR кошо элек. Төлөм жолун чатта сураңыз.",
+  "close": "Жабуу",
+  "appLockTitle": "Face ID / манжа изи менен кирүү",
+  "appLockSubtitle": "Колдонмо ачылганда суралат",
+  "appLockReason": "Koshuna ачуу үчүн өзүңүздү ырастаңыз",
+  "appLockUnlock": "Бекитүүнү ачуу",
+  "appLockLocked": "Колдонмо бекитилген"
+}

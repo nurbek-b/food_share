@@ -1,0 +1,6 @@
+"NSCameraUsageDescription" = "Koshuna тамактардын, профилдин жана төлөм чектеринин сүрөтүн тартуу үчүн камераңызга кирүүнү суранат.";
+"NSPhotoLibraryUsageDescription" = "Koshuna тамактарга, профилге жана чаттарга сүрөт тиркөө үчүн сүрөттөрүңүзгө кирүүнү суранат.";
+"NSMicrophoneUsageDescription" = "Koshuna тамактардын кыска видеолоруна үн жазуу үчүн микрофонуңузга кирүүнү суранат.";
+"NSLocationWhenInUseUsageDescription" = "Koshuna жакын жердеги ашпозчулардын үйдө жасалган тамактарын көрсөтүү үчүн жайгашкан жериңизди колдонот.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "Koshuna жайгашкан жериңизди колдонмо ачык турганда гана колдонот, жакын жердеги ашпозчулардын үйдө жасалган тамактарын көрсөтүү үчүн.";
+"NSFaceIDUsageDescription" = "Koshuna колдонмо ачылганда аккаунтуңузду коргоо үчүн Face ID колдонот.";

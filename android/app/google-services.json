@@ -1,0 +1,64 @@
+{
+  "project_info": {
+    "project_number": "206429812289",
+    "project_id": "food-share-260e6",
+    "storage_bucket": "food-share-260e6.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:206429812289:android:b880484b76a51d7561b8c0",
+        "android_client_info": {
+          "package_name": "com.neighborhood.foodshare.app.food_share"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA1xhpJFF50XHfHB3Ojghy6SSjul8B_QYQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "206429812289-u4pkrbvrcg93rgom0npj8qrhfkqb5flb.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.neighborhood.foodshare.app.foodShare"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:206429812289:android:4e5886423d35b45e61b8c0",
+        "android_client_info": {
+          "package_name": "kg.neighborhood.koshuna.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA1xhpJFF50XHfHB3Ojghy6SSjul8B_QYQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "206429812289-u4pkrbvrcg93rgom0npj8qrhfkqb5flb.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.neighborhood.foodshare.app.foodShare"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

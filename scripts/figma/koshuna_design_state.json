@@ -1,0 +1,51 @@
+{
+  "runId": "koshuna-mobile-ru-2026-10-14",
+  "scope": "five mobile screens with reusable local components",
+  "step": "complete",
+  "fileKey": "klYTlQuNmv9tsyGJCT0dho",
+  "entities": {
+    "page": { "Main": "0:1" },
+    "collections": {
+      "Koshuna Primitives": "VariableCollectionId:4713:2",
+      "Koshuna Semantic": "VariableCollectionId:4713:3",
+      "Koshuna Dimensions": "VariableCollectionId:4713:4"
+    },
+    "components": {
+      "Logo / Koshuna": "4724:4",
+      "Avatar": "4724:9",
+      "Button / Primary": "4724:11",
+      "Input": "4724:13",
+      "Filter Chip": "4724:20",
+      "Food Card": "4724:21",
+      "Map Marker": "4724:40",
+      "Bottom Navigation": "4724:83"
+    },
+    "frames": {
+      "Koshuna Components": "4724:2",
+      "Koshuna Mobile App / RU": "4726:3",
+      "01 · Вход": "4726:14",
+      "02 · Лента": "4726:46",
+      "03 · Карта": "4726:104",
+      "04 · Новое блюдо": "4726:156",
+      "05 · Профиль": "4726:197"
+    }
+  },
+  "validation": {
+    "screenSize": "390x844",
+    "font": "Roboto",
+    "fontPass": true,
+    "componentInstances": 21,
+    "imageFilledNodes": 0,
+    "emptyTextNodes": 0,
+    "editableDescendants": 256
+  },
+  "completedSteps": [
+    "discovery",
+    "foundations/verified",
+    "components/verified",
+    "screens/composed",
+    "screens/visual-review",
+    "screens/structural-audit"
+  ],
+  "pendingValidations": []
+}
