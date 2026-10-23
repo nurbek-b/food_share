@@ -28,6 +28,16 @@ class AppLogger {
     debugPrint('[API←] ${_timestamp()} $label — ${_formatResult(result)}');
   }
 
+  /// Analytics event / screen view (what `Analytics` sends), visible in the
+  /// debug console even when nothing is uploaded.
+  static void event(String name, [Map<String, Object?>? data]) {
+    if (!kDebugMode) return;
+    final suffix = (data == null || data.isEmpty)
+        ? ''
+        : ' ${data.entries.map((e) => '${e.key}=${e.value}').join(' ')}';
+    debugPrint('[EVENT] ${_timestamp()} $name$suffix');
+  }
+
   static void page(String location) {
     _log('PAGE', location);
   }

@@ -424,14 +424,9 @@ class _ProfilePageState extends State<ProfilePage> {
                           '/orders',
                         ),
                         _tile(
-                          Icons.chat_bubble_outline,
-                          l10n.chatsTitle,
-                          '/chats',
-                        ),
-                        _tile(
-                          Icons.favorite_border,
-                          l10n.favoriteSellers,
-                          '/favorites',
+                          Icons.people_outline,
+                          l10n.followingTitle,
+                          '/following',
                         ),
                         if (user.isSellerMode)
                           _tile(

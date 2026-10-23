@@ -13,6 +13,13 @@ import '../theme/theme_context.dart';
 /// tinted buttons); [opacity] is how milky it is. On a photo use a low
 /// opacity (~0.18); on the light page background use ~0.55.
 class GlassSurface extends StatelessWidget {
+  Widget _maybeBlur(Widget content) => blurEnabled
+      ? BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: blur, sigmaY: blur),
+          child: content,
+        )
+      : content;
+
   final Widget child;
   final double radius;
   final Color? tint;
@@ -20,6 +27,11 @@ class GlassSurface extends StatelessWidget {
   final double blur;
   final EdgeInsetsGeometry padding;
   final bool shadow;
+
+  /// Set false for chips inside scrolling lists: a [BackdropFilter] forces an
+  /// off-screen layer per widget, and a few per card make scrolling stutter.
+  /// Without it the surface is a plain translucent fill.
+  final bool blurEnabled;
 
   const GlassSurface({
     super.key,
@@ -30,6 +42,7 @@ class GlassSurface extends StatelessWidget {
     this.blur = 22,
     this.padding = EdgeInsets.zero,
     this.shadow = true,
+    this.blurEnabled = true,
   });
 
   @override
@@ -52,9 +65,8 @@ class GlassSurface extends StatelessWidget {
       ),
       child: ClipRRect(
         borderRadius: r,
-        child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: blur, sigmaY: blur),
-          child: Container(
+        child: _maybeBlur(
+          Container(
             padding: padding,
             decoration: BoxDecoration(
               borderRadius: r,

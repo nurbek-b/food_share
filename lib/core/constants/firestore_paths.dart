@@ -11,4 +11,5 @@ class FirestorePaths {
   static const String notifications = 'notifications';
   static const String blocks = 'blocks';
   static const String reports = 'reports';
+  static const String follows = 'follows';
 }

@@ -122,6 +122,13 @@ class BatchRemoteDataSourceImpl implements BatchRemoteDataSource {
   Future<void> updateBatch(BatchModel batch) async {
     AppLogger.api('Firestore.update', {'path': 'batches/${batch.id}'});
     await _batches.doc(batch.id).update(batch.toUpdateJson());
+    final place = batch.pickupPlace?.trim();
+    if (place != null && place.isNotEmpty) {
+      // Pickup address was changed: refresh the seller-only subdocument.
+      await _batches.doc(batch.id).collection('private').doc('pickup').set({
+        'place': place,
+      });
+    }
     AppLogger.apiResult('Firestore.update batches/${batch.id}', 'ok');
   }
 

@@ -3,6 +3,8 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:video_player/video_player.dart';
 
+import '../../../../shared/widgets/dish_photo_placeholder.dart';
+
 /// Batch detail's media carousel — photos first, any videos last. All
 /// media is swipeable together in one carousel so video attachments don't
 /// need a separate section of the screen.
@@ -30,10 +32,9 @@ class _ImageCarouselState extends State<ImageCarousel> {
   @override
   Widget build(BuildContext context) {
     if (_itemCount == 0) {
-      return Container(
+      return SizedBox(
         height: widget.height,
-        color: Colors.grey.shade200,
-        child: const Icon(Icons.restaurant, size: 48, color: Colors.grey),
+        child: const DishPhotoPlaceholder(),
       );
     }
 
@@ -52,6 +53,9 @@ class _ImageCarouselState extends State<ImageCarousel> {
                 imageUrl: url,
                 width: double.infinity,
                 fit: BoxFit.cover,
+                memCacheWidth: (MediaQuery.sizeOf(context).width *
+                        MediaQuery.devicePixelRatioOf(context))
+                    .round(),
                 placeholder: (_, _) => Container(color: Colors.grey.shade200),
                 errorWidget: (_, _, _) => Container(
                   color: Colors.grey.shade200,

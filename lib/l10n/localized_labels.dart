@@ -48,7 +48,12 @@ extension LocalizedDistanceTier on DistanceTier {
 
 String localizedBatchCategory(AppLocalizations l10n, String category) =>
     switch (category) {
-      'main' => l10n.categoryMain,
+      'first' => l10n.categoryFirst,
+      'main' || 'second' => l10n.categorySecond,
+      'soup' => l10n.categorySoup,
+      'salad' => l10n.categorySalad,
+      'pastry' => l10n.categoryPastry,
+      'cake' => l10n.categoryCake,
       'dessert' => l10n.categoryDessert,
       'snack' => l10n.categorySnack,
       'drink' => l10n.categoryDrink,
@@ -61,4 +66,14 @@ String localizedBatchCategory(AppLocalizations l10n, String category) =>
 String? batchUnavailableReason(AppLocalizations l10n, BatchEntity batch) {
   if (batch.isOrderable) return null;
   return batch.status == BatchStatus.paused ? l10n.batchPaused : l10n.soldOut;
+}
+
+/// "850 м" below one kilometre, "1 км" / "2,5 км" from there on.
+String formatDistance(AppLocalizations l10n, double meters) {
+  if (meters < 1000) return l10n.distanceM('${meters.round()}');
+  final km = (meters / 1000 * 10).round() / 10;
+  final text = km == km.roundToDouble()
+      ? km.round().toString()
+      : km.toString().replaceAll('.', ',');
+  return l10n.distanceKm(text);
 }

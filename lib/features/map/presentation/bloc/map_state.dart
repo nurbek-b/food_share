@@ -7,6 +7,7 @@ class MapState extends Equatable {
   final double? userLat;
   final double? userLng;
   final String? selectedBatchId;
+  final double radiusMeters;
 
   const MapState({
     this.batches = const [],
@@ -15,6 +16,7 @@ class MapState extends Equatable {
     this.userLat,
     this.userLng,
     this.selectedBatchId,
+    this.radiusMeters = AppConstants.defaultMapRadiusMeters,
   });
 
   BatchEntity? get selectedBatch {
@@ -32,6 +34,7 @@ class MapState extends Equatable {
     double? userLat,
     double? userLng,
     String? selectedBatchId,
+    double? radiusMeters,
     bool clearError = false,
     bool clearSelection = false,
   }) {
@@ -44,6 +47,7 @@ class MapState extends Equatable {
       selectedBatchId: clearSelection
           ? null
           : (selectedBatchId ?? this.selectedBatchId),
+      radiusMeters: radiusMeters ?? this.radiusMeters,
     );
   }
 
@@ -55,5 +59,6 @@ class MapState extends Equatable {
     userLat,
     userLng,
     selectedBatchId,
+    radiusMeters,
   ];
 }

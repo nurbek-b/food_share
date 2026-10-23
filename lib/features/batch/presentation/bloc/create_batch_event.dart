@@ -77,6 +77,16 @@ class CreateBatchSubmitted extends CreateBatchEvent {
   final String geohash;
   final String? buildingId;
   final String? pickupPlace;
+  final bool deliveryAvailable;
+  final double? deliveryRadiusKm;
+  final int deliveryFee;
+  final String ingredients;
+  final int? caloriesPer100g;
+  final int? portionGrams;
+  final List<String> dietaryTags;
+  final List<String> allergens;
+  final List<BatchAddon> addons;
+  final List<String> existingImageUrls;
 
   const CreateBatchSubmitted({
     required this.sellerId,
@@ -87,6 +97,16 @@ class CreateBatchSubmitted extends CreateBatchEvent {
     required this.geohash,
     this.buildingId,
     this.pickupPlace,
+    this.deliveryAvailable = false,
+    this.deliveryRadiusKm,
+    this.deliveryFee = 0,
+    this.ingredients = '',
+    this.caloriesPer100g,
+    this.portionGrams,
+    this.dietaryTags = const [],
+    this.allergens = const [],
+    this.addons = const [],
+    this.existingImageUrls = const [],
   });
 
   @override
@@ -99,5 +119,15 @@ class CreateBatchSubmitted extends CreateBatchEvent {
     geohash,
     buildingId,
     pickupPlace,
+    deliveryAvailable,
+    deliveryRadiusKm,
+    deliveryFee,
+    ingredients,
+    caloriesPer100g,
+    portionGrams,
+    dietaryTags,
+    allergens,
+    addons,
+    existingImageUrls,
   ];
 }

@@ -4,6 +4,7 @@ import 'dart:ui';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -12,6 +13,8 @@ import 'package:go_router/go_router.dart';
 import 'core/config/emulator_config.dart';
 import 'core/di/injection_container.dart';
 import 'core/router/app_router.dart';
+import 'core/services/analytics_service.dart';
+import 'core/services/firebase_analytics_service.dart';
 import 'core/services/firestore_service.dart';
 import 'core/services/messaging_service.dart';
 import 'core/utils/app_logger.dart';
@@ -19,7 +22,7 @@ import 'features/auth/presentation/bloc/auth_bloc.dart';
 import 'features/notifications/notifications_cubit.dart';
 import 'features/legal/legal_pages.dart';
 import 'features/safety/blocked_cubit.dart';
-import 'features/safety/favorites_cubit.dart';
+import 'features/follow/follow_cubit.dart';
 import 'features/settings/app_lock_gate.dart';
 import 'features/settings/locale_cubit.dart';
 import 'l10n/app_localizations.dart';
@@ -44,13 +47,21 @@ Future<void> main() async {
   FlutterError.onError = (details) {
     AppLogger.error('FlutterError', details.exceptionAsString());
     FlutterError.presentError(details);
+    Analytics.fatal(details.exception, details.stack);
   };
   PlatformDispatcher.instance.onError = (error, stack) {
     AppLogger.error('Uncaught', '$error\n$stack');
+    Analytics.fatal(error, stack);
     return true;
   };
 
   await Firebase.initializeApp();
+  // Nothing is uploaded from debug builds unless you opt in:
+  //   flutter run --dart-define=ANALYTICS_DEBUG=true   (use with DebugView)
+  const analyticsInDebug = bool.fromEnvironment('ANALYTICS_DEBUG');
+  if (!kDebugMode || analyticsInDebug) {
+    Analytics.use(FirebaseAnalyticsService());
+  }
   await EmulatorConfig.connectIfEnabled();
 
   // Dev only: lets Firebase *test phone numbers* sign in on a device without
@@ -100,6 +111,7 @@ class _KoshunaAppState extends State<KoshunaApp> {
 
   void _openFromPush(RemoteMessage m) {
     final route = _routeFor(m);
+    Analytics.event(AnalyticsEvents.pushOpened, {'type': m.data['type']});
     if (route != null) _router.push(route);
   }
 
@@ -186,7 +198,7 @@ class _KoshunaAppState extends State<KoshunaApp> {
         BlocProvider.value(value: _authBloc),
         BlocProvider.value(value: sl<BlockedCubit>()),
         BlocProvider.value(value: sl<NotificationsCubit>()),
-        BlocProvider.value(value: sl<FavoritesCubit>()),
+        BlocProvider.value(value: sl<FollowCubit>()),
         BlocProvider.value(value: sl<LocaleCubit>()),
         BlocProvider.value(value: sl<ThemeCubit>()),
       ],
@@ -194,8 +206,25 @@ class _KoshunaAppState extends State<KoshunaApp> {
         listener: (context, state) {
           sl<BlockedCubit>().bind(state.user?.id);
           sl<NotificationsCubit>().bind(state.user?.id);
-          sl<FavoritesCubit>().bind(state.user?.id);
+          sl<FollowCubit>().bind(state.user?.id);
           final uid = state.user?.id;
+          Analytics.setProfile(
+            role: uid == null
+                ? null
+                : (state.user!.isSellerMode ? 'seller' : 'buyer'),
+            language:
+                (sl<LocaleCubit>().state ??
+                        resolveAppLocale(PlatformDispatcher.instance.locales))
+                    .languageCode,
+          );
+          if (uid == null) {
+            Analytics.identify(null);
+          } else {
+            // Link events to the user only after they accepted the consent.
+            ConsentPage.isAccepted(uid).then((ok) {
+              if (ok) Analytics.identify(uid);
+            });
+          }
           if (uid != null && uid != _pushUserId) {
             _pushUserId = uid;
             ConsentPage.isAccepted(uid).then((ok) {

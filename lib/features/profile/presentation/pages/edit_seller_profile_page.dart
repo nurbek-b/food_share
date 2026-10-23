@@ -82,7 +82,11 @@ class _EditSellerProfilePageState extends State<EditSellerProfilePage> {
   }
 
   Future<void> _addPhotos() async {
-    final files = await _picker.pickMultiImage(imageQuality: 85);
+    final files = await _picker.pickMultiImage(
+      maxWidth: 1600,
+      maxHeight: 1600,
+      imageQuality: 80,
+    );
     if (files.isEmpty || !mounted) return;
     context.read<SellerProfileBloc>().add(
       SellerProfilePhotosPicked(files.map((f) => File(f.path)).toList()),

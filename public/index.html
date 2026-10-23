@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Koshuna — домашняя еда от соседей</title>
+<meta name="description" content="Koshuna: соседи готовят и продают домашнюю еду рядом с домом. Бишкек. Скоро в App Store и Google Play.">
+<meta name="theme-color" content="#C8431F">
+<meta property="og:title" content="Koshuna — домашняя еда от соседей">
+<meta property="og:description" content="Заказывайте домашнюю еду у соседей или продавайте своё. Бишкек.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23C8431F'/%3E%3Cpath d='M22 16v32M22 33l18-17M27 30l15 18' stroke='white' stroke-width='6' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --terracotta: #C8431F;
+    --terracotta-deep: #A8341A;
+    --ink: #1B1714;
+    --ink-soft: #5B5650;
+    --paper: #FFFFFF;
+    --mist: #F3F3F1;
+    --line: #E3E1DC;
+    /* the four dish stages, same as in the app */
+    --planned-bg: #E4EEF9;  --planned-fg: #1F4F86;
+    --cooking-bg: #FFF1D6;  --cooking-fg: #8A5A00;
+    --ready-bg:   #D1FAE5;  --ready-fg:   #047857;
+    --sold-bg:    #FEE2E2;  --sold-fg:    #B91C1C;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font: 400 17px/1.6 "Golos Text", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+  .hero :focus-visible { outline-color: #fff; }
+  .wrap { width: min(1080px, 100% - 32px); margin-inline: auto; }
+
+  /* ───────── hero ───────── */
+  .hero { background: var(--terracotta); color: #fff; padding-bottom: 72px; }
+  .top { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; }
+  .logo { font-weight: 900; font-size: 22px; letter-spacing: -.01em; text-decoration: none; }
+  .langs { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(0,0,0,.18); }
+  .langs button {
+    font: 600 14px/1 inherit; font-family: inherit; color: #fff; background: transparent;
+    border: 0; border-radius: 999px; padding: 9px 14px; cursor: pointer;
+  }
+  .langs button[aria-pressed="true"] { background: #fff; color: var(--terracotta-deep); }
+
+  .hero-grid { display: grid; gap: 48px; align-items: center; padding-top: 32px; }
+  @media (min-width: 900px) { .hero-grid { grid-template-columns: 1.15fr .85fr; padding-top: 56px; } }
+  h1 {
+    margin: 0 0 20px; font-weight: 900; letter-spacing: -.03em; line-height: 1.02;
+    font-size: clamp(40px, 7vw, 76px); text-wrap: balance;
+  }
+  .lead { margin: 0 0 32px; max-width: 34em; font-size: clamp(18px, 2.2vw, 21px); opacity: .95; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn {
+    display: inline-block; text-decoration: none; font-weight: 800; font-size: 16px;
+    padding: 15px 24px; border-radius: 14px; background: #fff; color: var(--terracotta-deep);
+  }
+  .btn:hover { background: #FFF3EE; }
+  .soon {
+    font-weight: 600; font-size: 15px; padding: 14px 18px; border-radius: 14px;
+    border: 1.5px solid rgba(255,255,255,.55); color: #fff; background: transparent; cursor: default;
+  }
+
+  /* the live dish card: the one memorable thing on the page */
+  .dish {
+    background: var(--ink); color: #fff; border-radius: 28px; padding: 22px; max-width: 380px;
+    justify-self: center; width: 100%;
+    box-shadow: 0 30px 60px -20px rgba(0,0,0,.45);
+  }
+  .dish-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 36px; }
+  .who { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; }
+  .avatar { width: 36px; height: 36px; border-radius: 50%; background: #3A332D; display: grid; place-items: center; font-weight: 800; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 5px 12px;
+    font-weight: 800; font-size: 13px; white-space: nowrap; transition: background .35s, color .35s;
+  }
+  .pill[data-stage="0"] { background: var(--planned-bg); color: var(--planned-fg); }
+  .pill[data-stage="1"] { background: var(--cooking-bg); color: var(--cooking-fg); }
+  .pill[data-stage="2"] { background: var(--ready-bg);   color: var(--ready-fg); }
+  .pill[data-stage="3"] { background: var(--sold-bg);    color: var(--sold-fg); }
+  .dish h2 { margin: 0 0 4px; font-size: 26px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; }
+  .dish .meta { margin: 0 0 24px; color: #BDB6AE; font-size: 15px; }
+
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 0 0 14px; padding: 0; list-style: none; }
+  .steps li { font-size: 12px; font-weight: 600; color: #8F877E; transition: color .35s; }
+  .steps li::before {
+    content: ""; display: block; height: 6px; border-radius: 3px; margin-bottom: 8px;
+    background: #3A332D; transition: background .35s;
+  }
+  .steps li.on { color: #fff; }
+  .steps li.on::before { background: var(--c); }
+  .steps li:nth-child(1) { --c: #5B9BE0; }
+  .steps li:nth-child(2) { --c: #F5A524; }
+  .steps li:nth-child(3) { --c: #2EC48A; }
+  .steps li:nth-child(4) { --c: #EF6B6B; }
+  .eta { margin: 0; min-height: 1.6em; color: #E8E3DD; font-size: 15px; }
+  .dish-foot { margin-top: 22px; padding-top: 16px; border-top: 1px solid #3A332D; color: #BDB6AE; font-size: 14px; }
+
+  /* ───────── content ───────── */
+  section { padding: 80px 0; }
+  h2.title { margin: 0 0 40px; font-weight: 900; letter-spacing: -.025em; line-height: 1.08; font-size: clamp(30px, 4.5vw, 46px); max-width: 16em; text-wrap: balance; }
+  .two { display: grid; gap: 56px; }
+  @media (min-width: 800px) { .two { grid-template-columns: 1fr 1fr; gap: 80px; } }
+  .two h3 { margin: 0 0 20px; font-size: 24px; font-weight: 800; letter-spacing: -.01em; }
+  .two ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 18px; }
+  .two li { padding-left: 22px; position: relative; max-width: 30em; }
+  .two li::before { content: ""; position: absolute; left: 0; top: .62em; width: 9px; height: 9px; border-radius: 50%; background: var(--terracotta); }
+  .two .sellers li::before { background: var(--ink); }
+
+  .rules-band { background: var(--mist); }
+  .rules { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .rules li { display: grid; gap: 4px 32px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+  @media (min-width: 700px) { .rules li { grid-template-columns: 220px 1fr; align-items: baseline; } }
+  .rules b { font-size: clamp(22px, 3vw, 30px); font-weight: 900; letter-spacing: -.02em; }
+  .rules span { color: var(--ink-soft); max-width: 36em; }
+
+  .final { text-align: left; }
+  .final p { margin: 0 0 28px; max-width: 30em; color: var(--ink-soft); font-size: 19px; }
+  .btn.solid { background: var(--terracotta); color: #fff; }
+  .btn.solid:hover { background: var(--terracotta-deep); }
+
+  footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--ink-soft); font-size: 15px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; }
+  footer nav { display: flex; gap: 24px; flex-wrap: wrap; }
+  footer .req { flex-basis: 100%; margin: 4px 0 0; font-size: 14px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .pill, .steps li, .steps li::before { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="top">
+      <a class="logo" href="/" aria-label="Koshuna">Koshuna</a>
+      <div class="langs" role="group" aria-label="Language">
+        <button type="button" data-lang="ru" aria-pressed="true">RU</button>
+        <button type="button" data-lang="ky" aria-pressed="false">КЫ</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+
+    <div class="hero-grid">
+      <div>
+        <h1 data-i18n="h1">Домашняя еда от соседей — рядом с вами</h1>
+        <p class="lead" data-i18n="lead">Koshuna показывает, что готовят в вашем доме и во дворе напротив. Заказывайте горячий плов, манты и выпечку у соседей или продавайте своё.</p>
+        <div class="actions">
+          <a class="btn" id="notify" href="mailto:foto.nurbek@gmail.com" data-i18n="notify">Узнать о запуске</a>
+          <span class="soon" data-i18n="appstore">App Store: скоро</span>
+          <span class="soon" data-i18n="gplay">Google Play: скоро</span>
+        </div>
+      </div>
+
+      <aside class="dish" aria-label="Demo">
+        <div class="dish-top">
+          <div class="who"><span class="avatar" aria-hidden="true">А</span><span data-i18n="seller">Айгуль К.</span></div>
+          <span class="pill" id="pill" data-stage="1">Готовится</span>
+        </div>
+        <h2 data-i18n="dish">Плов с говядиной</h2>
+        <p class="meta" data-i18n="dishMeta">8 порций · 250 сом · самовывоз</p>
+        <ol class="steps" id="steps" aria-hidden="true">
+          <li>Запланировано</li><li>Готовится</li><li>Готово</li><li>Распродано</li>
+        </ol>
+        <p class="eta" id="eta" aria-live="polite"></p>
+        <div class="dish-foot" data-i18n="demoNote">Продавец сам отмечает, на каком этапе блюдо. Фото не нужно, чтобы начать.</div>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <h2 class="title" data-i18n="howTitle">Как это работает</h2>
+      <div class="two">
+        <div>
+          <h3 data-i18n="buyers">Покупателям</h3>
+          <ul>
+            <li data-i18n="b1">Лента блюд рядом с вами: сверху самые свежие.</li>
+            <li data-i18n="b2">Видно, на каком этапе блюдо: запланировано, готовится или уже готово.</li>
+            <li data-i18n="b3">Точный адрес откроется, когда вы нажмёте «Иду».</li>
+            <li data-i18n="b4">Оплата при получении. Доставка есть, если продавец её предлагает.</li>
+          </ul>
+        </div>
+        <div class="sellers">
+          <h3 data-i18n="sellers">Продавцам</h3>
+          <ul>
+            <li data-i18n="s1">Публикуйте блюдо ещё до готовки: достаточно фото кухни или ингредиентов.</li>
+            <li data-i18n="s2">Укажите состав, калории, порцию, добавки и цену вместе с тарой.</li>
+            <li data-i18n="s3">Отвечайте на заявки в течение 10 минут.</li>
+            <li data-i18n="s4">Отмечайте этапы: начал готовить, готово, всё раздал.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rules-band">
+    <div class="wrap">
+      <h2 class="title" data-i18n="rulesTitle">Правила, которые защищают обе стороны</h2>
+      <ul class="rules">
+        <li><b data-i18n="r1a">10 минут</b><span data-i18n="r1b">на ответ продавца: он принимает или отклоняет заявку.</span></li>
+        <li><b data-i18n="r2a">15 минут</b><span data-i18n="r2b">на кнопку «Иду» у покупателя после принятия заявки.</span></li>
+        <li><b data-i18n="r3a">Адрес после «Иду»</b><span data-i18n="r3b">точное место выдачи видит только тот, кто идёт за блюдом.</span></li>
+        <li><b data-i18n="r4a">Свои блюда</b><span data-i18n="r4b">заказать собственное блюдо нельзя, отзывы остаются честными.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <h2 class="title" data-i18n="finalTitle">Скоро в Бишкеке</h2>
+      <p data-i18n="finalText">Напишите нам, и мы сообщим, когда приложение появится в App Store и Google Play. Если хотите продавать, укажите свой район.</p>
+      <a class="btn solid" id="notify2" href="mailto:foto.nurbek@gmail.com" data-i18n="notify">Узнать о запуске</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Koshuna, Бишкек</span>
+    <nav>
+      <a href="/terms" data-i18n="terms">Правила использования</a>
+      <a href="/privacy" data-i18n="privacy">Политика конфиденциальности</a>
+      <a href="mailto:foto.nurbek@gmail.com" data-i18n="contact">Контакты</a>
+    </nav>
+    <p class="req" data-i18n="req">ИП Батыржан уулу Нурбек · ИНН 22507198500950 · Джалал-Абадская обл., Базар-Коргонский р-н, Кенешский а/а, с. Советское (Абдраимов), ул. Ленин</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var T = {
+    ru: {
+      title: "Koshuna — домашняя еда от соседей",
+      desc: "Koshuna: соседи готовят и продают домашнюю еду рядом с домом. Бишкек. Скоро в App Store и Google Play.",
+      mailSubject: "Хочу узнать о запуске Koshuna",
+      h1: "Домашняя еда от соседей — рядом с вами",
+      lead: "Koshuna показывает, что готовят в вашем доме и во дворе напротив. Заказывайте горячий плов, манты и выпечку у соседей или продавайте своё.",
+      notify: "Узнать о запуске", appstore: "App Store: скоро", gplay: "Google Play: скоро",
+      seller: "Айгуль К.", dish: "Плов с говядиной", dishMeta: "8 порций · 250 сом · самовывоз",
+      stages: ["Запланировано", "Готовится", "Готово", "Распродано"],
+      eta: ["Примерно будет готово: 14:30", "Примерно будет готово: 14:30", "Готово, можно забирать", "Все порции розданы"],
+      demoNote: "Продавец сам отмечает, на каком этапе блюдо. Фото не нужно, чтобы начать.",
+      howTitle: "Как это работает", buyers: "Покупателям", sellers: "Продавцам",
+      b1: "Лента блюд рядом с вами: сверху самые свежие.",
+      b2: "Видно, на каком этапе блюдо: запланировано, готовится или уже готово.",
+      b3: "Точный адрес откроется, когда вы нажмёте «Иду».",
+      b4: "Оплата при получении. Доставка есть, если продавец её предлагает.",
+      s1: "Публикуйте блюдо ещё до готовки: достаточно фото кухни или ингредиентов.",
+      s2: "Укажите состав, калории, порцию, добавки и цену вместе с тарой.",
+      s3: "Отвечайте на заявки в течение 10 минут.",
+      s4: "Отмечайте этапы: начал готовить, готово, всё раздал.",
+      rulesTitle: "Правила, которые защищают обе стороны",
+      r1a: "10 минут", r1b: "на ответ продавца: он принимает или отклоняет заявку.",
+      r2a: "15 минут", r2b: "на кнопку «Иду» у покупателя после принятия заявки.",
+      r3a: "Адрес после «Иду»", r3b: "точное место выдачи видит только тот, кто идёт за блюдом.",
+      r4a: "Свои блюда", r4b: "заказать собственное блюдо нельзя, отзывы остаются честными.",
+      finalTitle: "Скоро в Бишкеке",
+      finalText: "Напишите нам, и мы сообщим, когда приложение появится в App Store и Google Play. Если хотите продавать, укажите свой район.",
+      privacy: "Политика конфиденциальности", contact: "Контакты",
+      terms: "Правила использования", req: "ИП Батыржан уулу Нурбек · ИНН 22507198500950 · Джалал-Абадская обл., Базар-Коргонский р-н, Кенешский а/а, с. Советское (Абдраимов), ул. Ленин"
+    },
+    ky: {
+      title: "Koshuna — кошуналардан үй тамагы",
+      desc: "Koshuna: кошуналар үйдүн жанында үй тамагын бышырып сатышат. Бишкек. Жакында App Store жана Google Play'де.",
+      mailSubject: "Koshuna ишке киргенде кабарлаңыз",
+      h1: "Кошуналардан үй тамагы — дал жаныңызда",
+      lead: "Koshuna сиздин үйдө жана карама-каршы короодо эмне бышырылып жатканын көрсөтөт. Кошуналардан ысык палоо, манты жана нан-токоч заказ бериңиз же өзүңүздүкүн сатыңыз.",
+      notify: "Ишке киргенде кабарлаңыз", appstore: "App Store: жакында", gplay: "Google Play: жакында",
+      seller: "Айгүл К.", dish: "Уй этинен палоо", dishMeta: "8 порция · 250 сом · өзү барып алат",
+      stages: ["Пландалган", "Бышып жатат", "Даяр", "Сатылып бүттү"],
+      eta: ["Болжол менен 14:30до даяр болот", "Болжол менен 14:30до даяр болот", "Даяр, алып кетсе болот", "Бардык порциялар таратылды"],
+      demoNote: "Тамак кайсы этапта экенин сатуучу өзү белгилейт. Баштоо үчүн сүрөт керек эмес.",
+      howTitle: "Кантип иштейт", buyers: "Сатып алуучуларга", sellers: "Сатуучуларга",
+      b1: "Жаныңыздагы тамактардын лентасы: эң жаңылары эң жогору.",
+      b2: "Тамак кайсы этапта экени көрүнүп турат: пландалган, бышып жатат же даяр.",
+      b3: "Так дарек сиз «Барам» баскычын басканда ачылат.",
+      b4: "Төлөм алып жатканда. Сатуучу сунуштаса, жеткирүү да бар.",
+      s1: "Тамакты бышырардан мурун эле жарыялаңыз: ашкананын же ингредиенттердин сүрөтү жетиштүү.",
+      s2: "Курамын, калориясын, порциясын, кошумчаларын жана идиши менен кошкондогу баасын көрсөтүңүз.",
+      s3: "Заявкаларга 10 мүнөттүн ичинде жооп бериңиз.",
+      s4: "Этаптарды белгилеңиз: бышыра баштадым, даяр, баарын таратып бүттүм.",
+      rulesTitle: "Эки тарапты тең коргогон эрежелер",
+      r1a: "10 мүнөт", r1b: "сатуучунун жообуна: ал заявканы кабыл алат же четке кагат.",
+      r2a: "15 мүнөт", r2b: "заявка кабыл алынгандан кийин сатып алуучунун «Барам» баскычына.",
+      r3a: "«Барам» басылгандан кийин дарек", r3b: "тамакты алып кетүүчү так жерди тамакка баруучу гана көрөт.",
+      r4a: "Өз тамактары", r4b: "өзүңүздүн тамагыңызга заказ берүүгө болбойт, ошондуктан пикирлер чынчыл бойдон калат.",
+      finalTitle: "Жакында Бишкекте",
+      finalText: "Бизге жазыңыз, колдонмо App Store жана Google Play'ге чыкканда кабарлайбыз. Сатмакчы болсоңуз, районуңузду жазыңыз.",
+      privacy: "Купуялык саясаты", contact: "Байланыш",
+      terms: "Колдонуу эрежелери", req: "ЖК Батыржан уулу Нурбек · ИНН 22507198500950 · Джалал-Абадская обл., Базар-Коргонский р-н, Кенешский а/а, с. Советское (Абдраимов), ул. Ленин"
+    },
+    en: {
+      title: "Koshuna — home-cooked food from your neighbours",
+      desc: "Koshuna: neighbours cook and sell home-made food close to home. Bishkek. Coming soon to the App Store and Google Play.",
+      mailSubject: "Tell me when Koshuna launches",
+      h1: "Home-cooked food from your neighbours, right nearby",
+      lead: "Koshuna shows what is cooking in your building and the yard across the street. Order hot plov, manti and pastries from neighbours, or sell your own.",
+      notify: "Get notified at launch", appstore: "App Store: coming soon", gplay: "Google Play: coming soon",
+      seller: "Aigul K.", dish: "Beef plov", dishMeta: "8 portions · 250 som · pickup",
+      stages: ["Planned", "Cooking", "Ready", "Sold out"],
+      eta: ["Should be ready around 14:30", "Should be ready around 14:30", "Ready for pickup", "All portions handed out"],
+      demoNote: "The seller marks the stage of the dish. No photo is needed to get started.",
+      howTitle: "How it works", buyers: "For buyers", sellers: "For sellers",
+      b1: "A feed of dishes near you, freshest on top.",
+      b2: "You see the stage of every dish: planned, cooking or ready.",
+      b3: "The exact address opens when you tap “On my way”.",
+      b4: "Pay on pickup. Delivery is available when the seller offers it.",
+      s1: "Post a dish before you cook it: a photo of your kitchen or the ingredients is enough.",
+      s2: "Add ingredients, calories, portion size, extras and a price that includes packaging.",
+      s3: "Answer orders within 10 minutes.",
+      s4: "Mark the stages: started cooking, ready, all handed out.",
+      rulesTitle: "Rules that protect both sides",
+      r1a: "10 minutes", r1b: "for the seller to accept or decline an order.",
+      r2a: "15 minutes", r2b: "for the buyer to tap “On my way” after the order is accepted.",
+      r3a: "Address after “On my way”", r3b: "only the person who is coming for the dish sees the exact pickup place.",
+      r4a: "Your own dishes", r4b: "you cannot order your own dish, so reviews stay honest.",
+      finalTitle: "Coming soon to Bishkek",
+      finalText: "Write to us and we will tell you when the app is in the App Store and Google Play. If you want to sell, tell us your neighbourhood.",
+      privacy: "Privacy policy", contact: "Contact",
+      terms: "Terms of use", req: "Sole proprietor (ИП) Батыржан уулу Нурбек · TIN 22507198500950 · Джалал-Абадская обл., Базар-Коргонский р-н, Кенешский а/а, с. Советское (Абдраимов), ул. Ленин"
+    }
+  };
+
+  var current = "ru";
+  var stage = 1, timer = null;
+  var pill = document.getElementById("pill");
+  var steps = document.querySelectorAll("#steps li");
+  var eta = document.getElementById("eta");
+
+  function renderStage() {
+    var t = T[current];
+    pill.textContent = t.stages[stage];
+    pill.setAttribute("data-stage", stage);
+    steps.forEach(function (li, i) {
+      li.textContent = t.stages[i];
+      li.classList.toggle("on", i <= stage);
+    });
+    eta.textContent = t.eta[stage];
+  }
+
+  function setLang(lang) {
+    if (!T[lang]) lang = "ru";
+    current = lang;
+    var t = T[lang];
+    document.documentElement.lang = lang;
+    document.title = t.title;
+    document.querySelector('meta[name="description"]').setAttribute("content", t.desc);
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      var k = el.getAttribute("data-i18n");
+      if (t[k] !== undefined) el.textContent = t[k];
+    });
+    document.querySelectorAll(".langs button").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
+    });
+    var href = "mailto:foto.nurbek@gmail.com?subject=" + encodeURIComponent(t.mailSubject);
+    document.getElementById("notify").href = href;
+    document.getElementById("notify2").href = href;
+    renderStage();
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+  }
+
+  document.querySelectorAll(".langs button").forEach(function (b) {
+    b.addEventListener("click", function () { setLang(b.dataset.lang); });
+  });
+
+  var initial = "ru";
+  try {
+    var q = new URLSearchParams(location.search).get("lang");
+    var saved = localStorage.getItem("lang");
+    var nav = (navigator.language || "ru").slice(0, 2).toLowerCase();
+    initial = T[q] ? q : T[saved] ? saved : T[nav] ? nav : (nav === "en" ? "en" : "ru");
+  } catch (e) {}
+  setLang(initial);
+
+  // The dish card walks through the four stages, then starts over.
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    timer = setInterval(function () { stage = (stage + 1) % 4; renderStage(); }, 2600);
+  }
+})();
+</script>
+</body>
+</html>

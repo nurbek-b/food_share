@@ -122,7 +122,7 @@ class AppLocalizationsKy extends AppLocalizations {
 
   @override
   String radiusKm(String value) {
-    return '$value км';
+    return '$value м';
   }
 
   @override
@@ -1052,4 +1052,423 @@ class AppLocalizationsKy extends AppLocalizations {
 
   @override
   String get appLockLocked => 'Колдонмо бекитилген';
+
+  @override
+  String get deliverySwitch => 'Жеткирүү менен';
+
+  @override
+  String get deliverySwitchHint => 'Өчүк болсо — өзү алып кетүү гана';
+
+  @override
+  String get deliveryRadiusLabel => 'Жеткирүү радиусу';
+
+  @override
+  String get deliveryRadiusSuffix => 'м';
+
+  @override
+  String get deliveryRadiusError =>
+      'Радиусту 100дөн 30000 мге чейин көрсөтүңүз';
+
+  @override
+  String get deliveryPickupOnly => 'Өзү алып кетүү';
+
+  @override
+  String deliveryUpTo(String km) {
+    return '$km чейин жеткирүү';
+  }
+
+  @override
+  String get ingredientsLabel => 'Курамы / ингредиенттер';
+
+  @override
+  String get ingredientsError => 'Курамын көрсөтүңүз (3 белгиден)';
+
+  @override
+  String get portionGramsLabel => 'Порция, г';
+
+  @override
+  String get portionGramsError => 'Порциянын салмагы: 10–5000 г';
+
+  @override
+  String get caloriesLabel => '100 г үчүн ккал';
+
+  @override
+  String get caloriesError => '1ден 900 ккалга чейин';
+
+  @override
+  String get dietaryTitle => 'Диеталык белгилер';
+
+  @override
+  String get allergensTitle => 'Аллергендер (камтыйт)';
+
+  @override
+  String get tagHalal => 'Халал';
+
+  @override
+  String get tagVegetarian => 'Вегетариандык';
+
+  @override
+  String get tagVegan => 'Веган';
+
+  @override
+  String get tagGlutenFree => 'Глютенсиз';
+
+  @override
+  String get tagLactoseFree => 'Лактозасыз';
+
+  @override
+  String get tagSugarFree => 'Кантсыз';
+
+  @override
+  String get allergenGluten => 'Глютен';
+
+  @override
+  String get allergenMilk => 'Сүт';
+
+  @override
+  String get allergenEggs => 'Жумуртка';
+
+  @override
+  String get allergenNuts => 'Жаңгак';
+
+  @override
+  String get allergenPeanuts => 'Арахис';
+
+  @override
+  String get allergenFish => 'Балык';
+
+  @override
+  String get allergenShellfish => 'Деңиз азыктары';
+
+  @override
+  String get allergenSoy => 'Соя';
+
+  @override
+  String get allergenSesame => 'Кунжут';
+
+  @override
+  String get addonsTitle => 'Кошумчалар';
+
+  @override
+  String get addonsHint => 'Мисалы: каймак, сухарик';
+
+  @override
+  String get addonName => 'Аталышы';
+
+  @override
+  String get addonPrice => 'Баасы';
+
+  @override
+  String get addonAdd => 'Кошумча кошуу';
+
+  @override
+  String get addonError => 'Кошумчанын атын жана баасын көрсөтүңүз';
+
+  @override
+  String get readyAt => 'Даяр болот';
+
+  @override
+  String get portionView => 'Порция';
+
+  @override
+  String get gramsUnit => 'г';
+
+  @override
+  String get ingredientsView => 'Курамы';
+
+  @override
+  String caloriesView(String kcal) {
+    return '100 г — $kcal ккал';
+  }
+
+  @override
+  String caloriesPerPortion(String kcal) {
+    return '≈ $kcal ккал порцияга';
+  }
+
+  @override
+  String get packagingNotice =>
+      'Баа таранын (идиш, пакет, куту) баасын камтышы керек. Сатып алуучу көрсөтүлгөн баасын гана төлөйт.';
+
+  @override
+  String get packagingConfirm => 'Баага таранын баасын коштум';
+
+  @override
+  String get packagingRequired => 'Баа таранын баасын камтыйт деп ырастаңыз';
+
+  @override
+  String get fulfillmentPickup => 'Өзү алып кетүү';
+
+  @override
+  String get fulfillmentDelivery => 'Жеткирүү';
+
+  @override
+  String get deliveryAddressLabel => 'Жеткирүү дареги';
+
+  @override
+  String get deliveryAddressChoose => 'Картадан даректи тандоо';
+
+  @override
+  String get deliveryAddressRequired => 'Жеткирүү даректин көрсөтүңүз';
+
+  @override
+  String deliveryDistance(String km) {
+    return 'сатуучудан $km';
+  }
+
+  @override
+  String deliveryOutOfRange(String km) {
+    return 'Дарек жеткирүү радиусунан тышкары ($km чейин)';
+  }
+
+  @override
+  String get orderDeliveryTo => 'Жеткирүү дареги';
+
+  @override
+  String get orderPickupLabel => 'Өзү алып кетүү';
+
+  @override
+  String get orderAddonsTotal => 'Кошумчалар';
+
+  @override
+  String get deliveryFeeLabel => 'Жеткирүү баасы';
+
+  @override
+  String get deliveryFree => 'акысыз';
+
+  @override
+  String get editPhotoRequired => 'Жок дегенде бир сүрөт керек';
+
+  @override
+  String get editQuantityLabel => 'Бардыгы порция';
+
+  @override
+  String editQuantityHint(String n) {
+    return 'Буйрутма берилген же сатылган: $n';
+  }
+
+  @override
+  String editQuantityError(String n) {
+    return '$nден 500гө чейин';
+  }
+
+  @override
+  String get editPickupUnchanged => 'Өзгөртпөө (жаңысын тандоо үчүн басыңыз)';
+
+  @override
+  String get dishStatusTitle => 'Тамактын абалы';
+
+  @override
+  String get stageScheduled => 'Пландалган';
+
+  @override
+  String get stageCooking => 'Даярдалууда';
+
+  @override
+  String get stageReady => 'Даяр';
+
+  @override
+  String get stageSoldOut => 'Сатылып бүттү';
+
+  @override
+  String get stagePaused => 'Сатуучу сатууну убактылуу токтотту';
+
+  @override
+  String get stageActionCooking => 'Даярдай баштадым';
+
+  @override
+  String get stageActionReady => 'Даяр — алып кетсеңиз болот';
+
+  @override
+  String get stageActionSoldOut => 'Баары таратылды';
+
+  @override
+  String stageBack(String name) {
+    return '«$name» этабына кайтаруу';
+  }
+
+  @override
+  String notifBatchCooking(String title) {
+    return 'Сатуучу даярдай баштады: $title';
+  }
+
+  @override
+  String notifBatchReady(String title) {
+    return 'Даяр, алып кетсеңиз болот: $title';
+  }
+
+  @override
+  String get repeatDish => 'Мурунку тамакты кайталоо';
+
+  @override
+  String get repeatDishTitle => 'Тамакты тандаңыз';
+
+  @override
+  String get repeatDishEmpty => 'Азырынча жарыялаган тамагыңыз жок';
+
+  @override
+  String get photoRequiredHint =>
+      'Жок дегенде бир сүрөт керек. Тамак али даяр эмеспи? Ашканаңызды же ингредиенттерди сүрөткө тартыңыз: кайда жана эмнеден бышырганыңызды көрсөтүңүз. Даяр тамактын сүрөтүн кийин кошосуз.';
+
+  @override
+  String get photoRequiredError =>
+      'Жок дегенде бир сүрөт кошуңуз: ашкананын, ингредиенттердин же тамактын';
+
+  @override
+  String get photoPlaceholderText => 'Тамак бышканда сүрөтү пайда болот';
+
+  @override
+  String get readyPhotoTitle => 'Даяр тамактын сүрөтүн кошуңуз';
+
+  @override
+  String get readyPhotoBody =>
+      'Азыр карточкада ашкананын же ингредиенттердин сүрөтү бар. Даяр тамактын сүрөтүн кошуңуз: сатып алуучулар натыйжасын көргөндө көбүрөөк буйрутма беришет.';
+
+  @override
+  String get readyPhotoAdd => 'Сүрөт кошуу';
+
+  @override
+  String get readyPhotoLater => 'Кийинчерээк';
+
+  @override
+  String stageEta(String time) {
+    return 'Болжолдуу даяр болот: $time';
+  }
+
+  @override
+  String stageEtaLate(String time) {
+    return '$time күтүлгөн, сатуучу дагы бышырууда';
+  }
+
+  @override
+  String get etaChange => 'Даярдык убактысын өзгөртүү';
+
+  @override
+  String get etaSheetTitle => 'Болжолдуу качан даяр болот?';
+
+  @override
+  String get etaIn15 => '15 мүнөттөн кийин';
+
+  @override
+  String get etaIn30 => '30 мүнөттөн кийин';
+
+  @override
+  String get etaIn1h => '1 сааттан кийин';
+
+  @override
+  String get etaIn2h => '2 сааттан кийин';
+
+  @override
+  String get etaPick => 'Убакытты тандоо';
+
+  @override
+  String get etaSkip => 'Өткөрүп жиберүү';
+
+  @override
+  String notifBatchEta(String time, String title) {
+    return 'Даярдык убактысы өзгөрдү $time: $title';
+  }
+
+  @override
+  String notifBatchEtaDue(String title) {
+    return 'Даярдык убактысы өттү. Абалын белгилеңиз: $title';
+  }
+
+  @override
+  String get categoryFirst => 'Биринчи тамак';
+
+  @override
+  String get categorySecond => 'Экинчи тамак';
+
+  @override
+  String get categorySoup => 'Шорпо';
+
+  @override
+  String get categorySalad => 'Салат';
+
+  @override
+  String get categoryPastry => 'Бышырылган нан-токоч';
+
+  @override
+  String get categoryCake => 'Торт';
+
+  @override
+  String get dishType => 'Тамактын түрү';
+
+  @override
+  String get dishTypeRequired => 'Тамактын түрүн тандаңыз';
+
+  @override
+  String get filterStatusAll => 'Бардык статустар';
+
+  @override
+  String get filterStatusPaused => 'Токтотулган';
+
+  @override
+  String distanceM(String value) {
+    return '$value м';
+  }
+
+  @override
+  String distanceKm(String value) {
+    return '$value км';
+  }
+
+  @override
+  String get follow => 'Жазылуу';
+
+  @override
+  String get followingBtn => 'Жазылгансыз';
+
+  @override
+  String get unfollow => 'Жазылууну токтотуу';
+
+  @override
+  String followersCount(int count) {
+    return 'Жазылгандар: $count';
+  }
+
+  @override
+  String get followingTitle => 'Жазылуулар';
+
+  @override
+  String get noFollowing =>
+      'Сиз азырынча эч кимге жазыла элексиз. Сатуучунун профилин ачып «Жазылуу» баскычын басыңыз.';
+
+  @override
+  String get manageFollowing => 'Жазылууларды башкаруу';
+
+  @override
+  String get followingFeedEmpty =>
+      'Сиз жазылган сатуучуларда азырынча жаңы тамак жок.';
+
+  @override
+  String get followingFeedHint =>
+      'Сиз азырынча эч кимге жазыла элексиз. Азырынча жакын жердеги популярдуу тамактар көрсөтүлүүдө: сатуучуларга жазылыңыз, алардын тамактары ушул жерде пайда болот.';
+
+  @override
+  String notifNewFollower(String name) {
+    return '$name сизге жазылды';
+  }
+
+  @override
+  String notifFollowedNewDish(String seller, String title) {
+    return '$seller жаңы тамак кошту: $title';
+  }
+
+  @override
+  String notifBatchDelayed(String title) {
+    return 'Тамак кечигип жатат, сатуучу дагы даярдап жатат: $title';
+  }
+
+  @override
+  String get orderFoodResponsibilityNote =>
+      'Курамы жана аллергендерин чатта сатуучудан тактаңыз. Тамактын сапаты жана коопсуздугу үчүн сатуучу жооп берет.';
+
+  @override
+  String get feedEmptyHint =>
+      'Коңшулар тамак жарыялаганда, алар ушул жерде пайда болот.';
+
+  @override
+  String get feedEmptyRefresh => 'Жаңыртуу';
 }

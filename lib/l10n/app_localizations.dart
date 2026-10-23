@@ -317,7 +317,7 @@ abstract class AppLocalizations {
   /// No description provided for @radiusKm.
   ///
   /// In ru, this message translates to:
-  /// **'{value} км'**
+  /// **'{value} м'**
   String radiusKm(String value);
 
   /// No description provided for @you.
@@ -1975,6 +1975,744 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Приложение заблокировано'**
   String get appLockLocked;
+
+  /// No description provided for @deliverySwitch.
+  ///
+  /// In ru, this message translates to:
+  /// **'С доставкой'**
+  String get deliverySwitch;
+
+  /// No description provided for @deliverySwitchHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Если выключено — только самовывоз'**
+  String get deliverySwitchHint;
+
+  /// No description provided for @deliveryRadiusLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Радиус доставки'**
+  String get deliveryRadiusLabel;
+
+  /// No description provided for @deliveryRadiusSuffix.
+  ///
+  /// In ru, this message translates to:
+  /// **'м'**
+  String get deliveryRadiusSuffix;
+
+  /// No description provided for @deliveryRadiusError.
+  ///
+  /// In ru, this message translates to:
+  /// **'Укажите радиус от 100 до 30000 м'**
+  String get deliveryRadiusError;
+
+  /// No description provided for @deliveryPickupOnly.
+  ///
+  /// In ru, this message translates to:
+  /// **'Самовывоз'**
+  String get deliveryPickupOnly;
+
+  /// No description provided for @deliveryUpTo.
+  ///
+  /// In ru, this message translates to:
+  /// **'Доставка до {km}'**
+  String deliveryUpTo(String km);
+
+  /// No description provided for @ingredientsLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Состав / ингредиенты'**
+  String get ingredientsLabel;
+
+  /// No description provided for @ingredientsError.
+  ///
+  /// In ru, this message translates to:
+  /// **'Укажите состав (от 3 символов)'**
+  String get ingredientsError;
+
+  /// No description provided for @portionGramsLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Порция, г'**
+  String get portionGramsLabel;
+
+  /// No description provided for @portionGramsError.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вес порции: 10–5000 г'**
+  String get portionGramsError;
+
+  /// No description provided for @caloriesLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ккал на 100 г'**
+  String get caloriesLabel;
+
+  /// No description provided for @caloriesError.
+  ///
+  /// In ru, this message translates to:
+  /// **'От 1 до 900 ккал'**
+  String get caloriesError;
+
+  /// No description provided for @dietaryTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Диетические метки'**
+  String get dietaryTitle;
+
+  /// No description provided for @allergensTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Аллергены (содержит)'**
+  String get allergensTitle;
+
+  /// No description provided for @tagHalal.
+  ///
+  /// In ru, this message translates to:
+  /// **'Халяль'**
+  String get tagHalal;
+
+  /// No description provided for @tagVegetarian.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вегетарианское'**
+  String get tagVegetarian;
+
+  /// No description provided for @tagVegan.
+  ///
+  /// In ru, this message translates to:
+  /// **'Веганское'**
+  String get tagVegan;
+
+  /// No description provided for @tagGlutenFree.
+  ///
+  /// In ru, this message translates to:
+  /// **'Без глютена'**
+  String get tagGlutenFree;
+
+  /// No description provided for @tagLactoseFree.
+  ///
+  /// In ru, this message translates to:
+  /// **'Без лактозы'**
+  String get tagLactoseFree;
+
+  /// No description provided for @tagSugarFree.
+  ///
+  /// In ru, this message translates to:
+  /// **'Без сахара'**
+  String get tagSugarFree;
+
+  /// No description provided for @allergenGluten.
+  ///
+  /// In ru, this message translates to:
+  /// **'Глютен'**
+  String get allergenGluten;
+
+  /// No description provided for @allergenMilk.
+  ///
+  /// In ru, this message translates to:
+  /// **'Молоко'**
+  String get allergenMilk;
+
+  /// No description provided for @allergenEggs.
+  ///
+  /// In ru, this message translates to:
+  /// **'Яйца'**
+  String get allergenEggs;
+
+  /// No description provided for @allergenNuts.
+  ///
+  /// In ru, this message translates to:
+  /// **'Орехи'**
+  String get allergenNuts;
+
+  /// No description provided for @allergenPeanuts.
+  ///
+  /// In ru, this message translates to:
+  /// **'Арахис'**
+  String get allergenPeanuts;
+
+  /// No description provided for @allergenFish.
+  ///
+  /// In ru, this message translates to:
+  /// **'Рыба'**
+  String get allergenFish;
+
+  /// No description provided for @allergenShellfish.
+  ///
+  /// In ru, this message translates to:
+  /// **'Морепродукты'**
+  String get allergenShellfish;
+
+  /// No description provided for @allergenSoy.
+  ///
+  /// In ru, this message translates to:
+  /// **'Соя'**
+  String get allergenSoy;
+
+  /// No description provided for @allergenSesame.
+  ///
+  /// In ru, this message translates to:
+  /// **'Кунжут'**
+  String get allergenSesame;
+
+  /// No description provided for @addonsTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Дополнения'**
+  String get addonsTitle;
+
+  /// No description provided for @addonsHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Например: сметана, сухарики'**
+  String get addonsHint;
+
+  /// No description provided for @addonName.
+  ///
+  /// In ru, this message translates to:
+  /// **'Название'**
+  String get addonName;
+
+  /// No description provided for @addonPrice.
+  ///
+  /// In ru, this message translates to:
+  /// **'Цена'**
+  String get addonPrice;
+
+  /// No description provided for @addonAdd.
+  ///
+  /// In ru, this message translates to:
+  /// **'Добавить дополнение'**
+  String get addonAdd;
+
+  /// No description provided for @addonError.
+  ///
+  /// In ru, this message translates to:
+  /// **'Укажите название и цену дополнения'**
+  String get addonError;
+
+  /// No description provided for @readyAt.
+  ///
+  /// In ru, this message translates to:
+  /// **'Будет готово'**
+  String get readyAt;
+
+  /// No description provided for @portionView.
+  ///
+  /// In ru, this message translates to:
+  /// **'Порция'**
+  String get portionView;
+
+  /// No description provided for @gramsUnit.
+  ///
+  /// In ru, this message translates to:
+  /// **'г'**
+  String get gramsUnit;
+
+  /// No description provided for @ingredientsView.
+  ///
+  /// In ru, this message translates to:
+  /// **'Состав'**
+  String get ingredientsView;
+
+  /// No description provided for @caloriesView.
+  ///
+  /// In ru, this message translates to:
+  /// **'{kcal} ккал на 100 г'**
+  String caloriesView(String kcal);
+
+  /// No description provided for @caloriesPerPortion.
+  ///
+  /// In ru, this message translates to:
+  /// **'≈ {kcal} ккал на порцию'**
+  String caloriesPerPortion(String kcal);
+
+  /// No description provided for @packagingNotice.
+  ///
+  /// In ru, this message translates to:
+  /// **'Цена должна включать стоимость тары (контейнер, пакет, коробка). Покупатель платит только указанную цену.'**
+  String get packagingNotice;
+
+  /// No description provided for @packagingConfirm.
+  ///
+  /// In ru, this message translates to:
+  /// **'Я учёл(а) стоимость тары в цене'**
+  String get packagingConfirm;
+
+  /// No description provided for @packagingRequired.
+  ///
+  /// In ru, this message translates to:
+  /// **'Подтвердите, что цена включает тару'**
+  String get packagingRequired;
+
+  /// No description provided for @fulfillmentPickup.
+  ///
+  /// In ru, this message translates to:
+  /// **'Самовывоз'**
+  String get fulfillmentPickup;
+
+  /// No description provided for @fulfillmentDelivery.
+  ///
+  /// In ru, this message translates to:
+  /// **'Доставка'**
+  String get fulfillmentDelivery;
+
+  /// No description provided for @deliveryAddressLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Адрес доставки'**
+  String get deliveryAddressLabel;
+
+  /// No description provided for @deliveryAddressChoose.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выбрать адрес на карте'**
+  String get deliveryAddressChoose;
+
+  /// No description provided for @deliveryAddressRequired.
+  ///
+  /// In ru, this message translates to:
+  /// **'Укажите адрес доставки'**
+  String get deliveryAddressRequired;
+
+  /// No description provided for @deliveryDistance.
+  ///
+  /// In ru, this message translates to:
+  /// **'{km} от продавца'**
+  String deliveryDistance(String km);
+
+  /// No description provided for @deliveryOutOfRange.
+  ///
+  /// In ru, this message translates to:
+  /// **'Адрес вне радиуса доставки (до {km})'**
+  String deliveryOutOfRange(String km);
+
+  /// No description provided for @orderDeliveryTo.
+  ///
+  /// In ru, this message translates to:
+  /// **'Доставка по адресу'**
+  String get orderDeliveryTo;
+
+  /// No description provided for @orderPickupLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Самовывоз'**
+  String get orderPickupLabel;
+
+  /// No description provided for @orderAddonsTotal.
+  ///
+  /// In ru, this message translates to:
+  /// **'Дополнения'**
+  String get orderAddonsTotal;
+
+  /// No description provided for @deliveryFeeLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Стоимость доставки'**
+  String get deliveryFeeLabel;
+
+  /// No description provided for @deliveryFree.
+  ///
+  /// In ru, this message translates to:
+  /// **'бесплатно'**
+  String get deliveryFree;
+
+  /// No description provided for @editPhotoRequired.
+  ///
+  /// In ru, this message translates to:
+  /// **'Нужно хотя бы одно фото'**
+  String get editPhotoRequired;
+
+  /// No description provided for @editQuantityLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Порций всего'**
+  String get editQuantityLabel;
+
+  /// No description provided for @editQuantityHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Уже заказано или продано: {n}'**
+  String editQuantityHint(String n);
+
+  /// No description provided for @editQuantityError.
+  ///
+  /// In ru, this message translates to:
+  /// **'От {n} до 500'**
+  String editQuantityError(String n);
+
+  /// No description provided for @editPickupUnchanged.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не менять (нажмите, чтобы выбрать новый)'**
+  String get editPickupUnchanged;
+
+  /// No description provided for @dishStatusTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Статус блюда'**
+  String get dishStatusTitle;
+
+  /// No description provided for @stageScheduled.
+  ///
+  /// In ru, this message translates to:
+  /// **'Запланировано'**
+  String get stageScheduled;
+
+  /// No description provided for @stageCooking.
+  ///
+  /// In ru, this message translates to:
+  /// **'Готовится'**
+  String get stageCooking;
+
+  /// No description provided for @stageReady.
+  ///
+  /// In ru, this message translates to:
+  /// **'Готово'**
+  String get stageReady;
+
+  /// No description provided for @stageSoldOut.
+  ///
+  /// In ru, this message translates to:
+  /// **'Распродано'**
+  String get stageSoldOut;
+
+  /// No description provided for @stagePaused.
+  ///
+  /// In ru, this message translates to:
+  /// **'Продавец приостановил продажу'**
+  String get stagePaused;
+
+  /// No description provided for @stageActionCooking.
+  ///
+  /// In ru, this message translates to:
+  /// **'Начал готовить'**
+  String get stageActionCooking;
+
+  /// No description provided for @stageActionReady.
+  ///
+  /// In ru, this message translates to:
+  /// **'Готово — можно забирать'**
+  String get stageActionReady;
+
+  /// No description provided for @stageActionSoldOut.
+  ///
+  /// In ru, this message translates to:
+  /// **'Всё раздал'**
+  String get stageActionSoldOut;
+
+  /// No description provided for @stageBack.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вернуть на этап «{name}»'**
+  String stageBack(String name);
+
+  /// No description provided for @notifBatchCooking.
+  ///
+  /// In ru, this message translates to:
+  /// **'Продавец начал готовить: {title}'**
+  String notifBatchCooking(String title);
+
+  /// No description provided for @notifBatchReady.
+  ///
+  /// In ru, this message translates to:
+  /// **'Готово, можно забирать: {title}'**
+  String notifBatchReady(String title);
+
+  /// No description provided for @repeatDish.
+  ///
+  /// In ru, this message translates to:
+  /// **'Повторить прошлое блюдо'**
+  String get repeatDish;
+
+  /// No description provided for @repeatDishTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выберите блюдо'**
+  String get repeatDishTitle;
+
+  /// No description provided for @repeatDishEmpty.
+  ///
+  /// In ru, this message translates to:
+  /// **'У вас пока нет опубликованных блюд'**
+  String get repeatDishEmpty;
+
+  /// No description provided for @photoRequiredHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Нужно хотя бы одно фото. Блюдо ещё не готово? Сфотографируйте кухню или ингредиенты: покажите, где и из чего вы готовите. Фото готового блюда добавите позже.'**
+  String get photoRequiredHint;
+
+  /// No description provided for @photoRequiredError.
+  ///
+  /// In ru, this message translates to:
+  /// **'Добавьте хотя бы одно фото: кухни, ингредиентов или блюда'**
+  String get photoRequiredError;
+
+  /// No description provided for @photoPlaceholderText.
+  ///
+  /// In ru, this message translates to:
+  /// **'Фото появится, когда блюдо приготовят'**
+  String get photoPlaceholderText;
+
+  /// No description provided for @readyPhotoTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Добавьте фото готового блюда'**
+  String get readyPhotoTitle;
+
+  /// No description provided for @readyPhotoBody.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сейчас в карточке фото кухни или ингредиентов. Добавьте фото готового блюда: покупатели охотнее заказывают, когда видят результат.'**
+  String get readyPhotoBody;
+
+  /// No description provided for @readyPhotoAdd.
+  ///
+  /// In ru, this message translates to:
+  /// **'Добавить фото'**
+  String get readyPhotoAdd;
+
+  /// No description provided for @readyPhotoLater.
+  ///
+  /// In ru, this message translates to:
+  /// **'Позже'**
+  String get readyPhotoLater;
+
+  /// No description provided for @stageEta.
+  ///
+  /// In ru, this message translates to:
+  /// **'Примерно будет готово: {time}'**
+  String stageEta(String time);
+
+  /// No description provided for @stageEtaLate.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ожидалось к {time}, продавец ещё готовит'**
+  String stageEtaLate(String time);
+
+  /// No description provided for @etaChange.
+  ///
+  /// In ru, this message translates to:
+  /// **'Изменить время готовности'**
+  String get etaChange;
+
+  /// No description provided for @etaSheetTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Когда примерно будет готово?'**
+  String get etaSheetTitle;
+
+  /// No description provided for @etaIn15.
+  ///
+  /// In ru, this message translates to:
+  /// **'Через 15 минут'**
+  String get etaIn15;
+
+  /// No description provided for @etaIn30.
+  ///
+  /// In ru, this message translates to:
+  /// **'Через 30 минут'**
+  String get etaIn30;
+
+  /// No description provided for @etaIn1h.
+  ///
+  /// In ru, this message translates to:
+  /// **'Через 1 час'**
+  String get etaIn1h;
+
+  /// No description provided for @etaIn2h.
+  ///
+  /// In ru, this message translates to:
+  /// **'Через 2 часа'**
+  String get etaIn2h;
+
+  /// No description provided for @etaPick.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выбрать время'**
+  String get etaPick;
+
+  /// No description provided for @etaSkip.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пропустить'**
+  String get etaSkip;
+
+  /// No description provided for @notifBatchEta.
+  ///
+  /// In ru, this message translates to:
+  /// **'Новое время готовности {time}: {title}'**
+  String notifBatchEta(String time, String title);
+
+  /// No description provided for @notifBatchEtaDue.
+  ///
+  /// In ru, this message translates to:
+  /// **'Время готовности прошло. Отметьте статус: {title}'**
+  String notifBatchEtaDue(String title);
+
+  /// No description provided for @categoryFirst.
+  ///
+  /// In ru, this message translates to:
+  /// **'Первое'**
+  String get categoryFirst;
+
+  /// No description provided for @categorySecond.
+  ///
+  /// In ru, this message translates to:
+  /// **'Второе'**
+  String get categorySecond;
+
+  /// No description provided for @categorySoup.
+  ///
+  /// In ru, this message translates to:
+  /// **'Суп'**
+  String get categorySoup;
+
+  /// No description provided for @categorySalad.
+  ///
+  /// In ru, this message translates to:
+  /// **'Салат'**
+  String get categorySalad;
+
+  /// No description provided for @categoryPastry.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выпечка'**
+  String get categoryPastry;
+
+  /// No description provided for @categoryCake.
+  ///
+  /// In ru, this message translates to:
+  /// **'Торт'**
+  String get categoryCake;
+
+  /// No description provided for @dishType.
+  ///
+  /// In ru, this message translates to:
+  /// **'Тип блюда'**
+  String get dishType;
+
+  /// No description provided for @dishTypeRequired.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выберите тип блюда'**
+  String get dishTypeRequired;
+
+  /// No description provided for @filterStatusAll.
+  ///
+  /// In ru, this message translates to:
+  /// **'Все статусы'**
+  String get filterStatusAll;
+
+  /// No description provided for @filterStatusPaused.
+  ///
+  /// In ru, this message translates to:
+  /// **'Приостановлено'**
+  String get filterStatusPaused;
+
+  /// No description provided for @distanceM.
+  ///
+  /// In ru, this message translates to:
+  /// **'{value} м'**
+  String distanceM(String value);
+
+  /// No description provided for @distanceKm.
+  ///
+  /// In ru, this message translates to:
+  /// **'{value} км'**
+  String distanceKm(String value);
+
+  /// No description provided for @follow.
+  ///
+  /// In ru, this message translates to:
+  /// **'Подписаться'**
+  String get follow;
+
+  /// No description provided for @followingBtn.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вы подписаны'**
+  String get followingBtn;
+
+  /// No description provided for @unfollow.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отписаться'**
+  String get unfollow;
+
+  /// No description provided for @followersCount.
+  ///
+  /// In ru, this message translates to:
+  /// **'Подписчиков: {count}'**
+  String followersCount(int count);
+
+  /// No description provided for @followingTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Подписки'**
+  String get followingTitle;
+
+  /// No description provided for @noFollowing.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вы пока ни на кого не подписаны. Откройте профиль продавца и нажмите «Подписаться».'**
+  String get noFollowing;
+
+  /// No description provided for @manageFollowing.
+  ///
+  /// In ru, this message translates to:
+  /// **'Управление подписками'**
+  String get manageFollowing;
+
+  /// No description provided for @followingFeedEmpty.
+  ///
+  /// In ru, this message translates to:
+  /// **'У продавцов, на которых вы подписаны, пока нет свежих блюд.'**
+  String get followingFeedEmpty;
+
+  /// No description provided for @followingFeedHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вы пока ни на кого не подписаны. Пока показываем популярное рядом: подпишитесь на продавцов, и здесь появятся их блюда.'**
+  String get followingFeedHint;
+
+  /// No description provided for @notifNewFollower.
+  ///
+  /// In ru, this message translates to:
+  /// **'{name} подписался на вас'**
+  String notifNewFollower(String name);
+
+  /// No description provided for @notifFollowedNewDish.
+  ///
+  /// In ru, this message translates to:
+  /// **'{seller} добавил новое блюдо: {title}'**
+  String notifFollowedNewDish(String seller, String title);
+
+  /// No description provided for @notifBatchDelayed.
+  ///
+  /// In ru, this message translates to:
+  /// **'Блюдо задерживается, продавец ещё готовит: {title}'**
+  String notifBatchDelayed(String title);
+
+  /// No description provided for @orderFoodResponsibilityNote.
+  ///
+  /// In ru, this message translates to:
+  /// **'Состав и аллергены уточняйте у продавца в чате. За качество и безопасность блюда отвечает продавец.'**
+  String get orderFoodResponsibilityNote;
+
+  /// No description provided for @feedEmptyHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Как только соседи опубликуют блюда, они появятся здесь.'**
+  String get feedEmptyHint;
+
+  /// No description provided for @feedEmptyRefresh.
+  ///
+  /// In ru, this message translates to:
+  /// **'Обновить'**
+  String get feedEmptyRefresh;
 }
 
 class _AppLocalizationsDelegate

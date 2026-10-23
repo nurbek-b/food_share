@@ -2,6 +2,8 @@ import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/services/analytics_service.dart';
+import '../../domain/entities/order_entity.dart';
 import '../../domain/usecases/order_usecases.dart';
 
 part 'order_event.dart';
@@ -25,6 +27,19 @@ class OrderBloc extends Bloc<OrderEvent, OrderState> {
     final result = await createOrder(
       batchId: event.batchId,
       quantity: event.quantity,
+      addons: event.addons,
+      delivery: event.delivery,
+    );
+    result.fold(
+      (f) => Analytics.event(AnalyticsEvents.orderFailed, {
+        'kind': f.kind.name,
+        'batch_id': event.batchId,
+      }),
+      (orderId) => Analytics.event(AnalyticsEvents.orderCreated, {
+        'batch_id': event.batchId,
+        'order_id': orderId,
+        'quantity': event.quantity,
+      }),
     );
     result.fold(
       (failure) => emit(

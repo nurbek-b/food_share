@@ -1,6 +1,12 @@
+import '../../../../shared/widgets/cupertino_date_time_picker.dart';
 import 'dart:io';
 
+import '../../../../core/services/feed_refresh_signal.dart';
 import 'package:flutter/material.dart';
+import '../../domain/usecases/batch_usecases.dart';
+import '../../domain/entities/batch_entity.dart';
+import '../../../../core/utils/formatters.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -17,6 +23,10 @@ import '../../../auth/domain/usecases/auth_usecases.dart';
 import '../../../auth/presentation/bloc/auth_bloc.dart';
 import '../../../map/presentation/pages/address_picker_page.dart';
 import '../bloc/create_batch_bloc.dart';
+import '../widgets/delivery_section.dart';
+import '../widgets/dish_details_form.dart';
+import '../widgets/dish_details_section.dart';
+import '../widgets/dish_type_picker.dart';
 import '../../../../shared/theme/theme_context.dart';
 
 /// Seller-facing "publish a batch" form: title, description, photos,
@@ -41,6 +51,13 @@ class _CreateBatchPageState extends State<CreateBatchPage> {
   AddressPick? _pickup;
   bool _pickupMissing = false;
   bool _tried = false;
+  bool _delivery = false;
+  final _details = DishDetailsForm();
+  bool _packagingOk = false;
+  List<String> _reusedUrls = [];
+  bool _loadingPrev = false;
+  final _radiusController = TextEditingController();
+  final _feeController = TextEditingController();
 
   String? _err(ValidationError? e) => e == null
       ? null
@@ -54,6 +71,10 @@ class _CreateBatchPageState extends State<CreateBatchPage> {
   @override
   void initState() {
     super.initState();
+    // The form shows a default ready time; make the bloc use it too.
+    context.read<CreateBatchBloc>().add(
+      CreateBatchFieldChanged(availabilityTime: _availabilityTime),
+    );
     // Start from the address saved in the profile, if the user has one.
     final u = context.read<AuthBloc>().state.user;
     if (u?.latitude != null &&
@@ -74,11 +95,18 @@ class _CreateBatchPageState extends State<CreateBatchPage> {
     _descriptionController.dispose();
     _priceController.dispose();
     _quantityController.dispose();
+    _radiusController.dispose();
+    _feeController.dispose();
+    _details.dispose();
     super.dispose();
   }
 
   Future<void> _pickImages() async {
-    final files = await _picker.pickMultiImage(imageQuality: 85);
+    final files = await _picker.pickMultiImage(
+      maxWidth: 1600,
+      maxHeight: 1600,
+      imageQuality: 80,
+    );
     if (files.isEmpty) return;
     if (!mounted) return;
     context.read<CreateBatchBloc>().add(
@@ -143,27 +171,14 @@ class _CreateBatchPageState extends State<CreateBatchPage> {
   }
 
   Future<void> _pickAvailabilityTime() async {
-    final date = await showDatePicker(
-      context: context,
-      initialDate: _availabilityTime,
-      firstDate: DateTime.now(),
-      lastDate: DateTime.now().add(const Duration(days: 7)),
+    final picked = await showCupertinoDateTimePicker(
+      context,
+      initial: _availabilityTime,
+      min: DateTime.now(),
+      max: DateTime.now().add(const Duration(days: 7)),
     );
-    if (date == null || !mounted) return;
-    final time = await showTimePicker(
-      context: context,
-      initialTime: TimeOfDay.fromDateTime(_availabilityTime),
-    );
-    if (time == null) return;
-    setState(() {
-      _availabilityTime = DateTime(
-        date.year,
-        date.month,
-        date.day,
-        time.hour,
-        time.minute,
-      );
-    });
+    if (picked == null || !mounted) return;
+    setState(() => _availabilityTime = picked);
     if (!mounted) return;
     context.read<CreateBatchBloc>().add(
       CreateBatchFieldChanged(availabilityTime: _availabilityTime),
@@ -194,11 +209,114 @@ class _CreateBatchPageState extends State<CreateBatchPage> {
     }
   }
 
+  Future<void> _repeatDish() async {
+    final user = context.read<AuthBloc>().state.user;
+    if (user == null || _loadingPrev) return;
+    setState(() => _loadingPrev = true);
+    final result = await sl<GetBatchesBySeller>()(user.id);
+    if (!mounted) return;
+    setState(() => _loadingPrev = false);
+    final list = result.fold<List<BatchEntity>>((_) => const [], (l) => l);
+    if (list.isEmpty) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(context.l10n.repeatDishEmpty)));
+      return;
+    }
+    final picked = await showModalBottomSheet<BatchEntity>(
+      context: context,
+      isScrollControlled: true,
+      builder: (ctx) => SafeArea(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(
+            maxHeight: MediaQuery.of(ctx).size.height * 0.7,
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Padding(
+                padding: const EdgeInsets.all(16),
+                child: Text(
+                  ctx.l10n.repeatDishTitle,
+                  style: Theme.of(ctx).textTheme.titleMedium,
+                ),
+              ),
+              Flexible(
+                child: ListView(
+                  shrinkWrap: true,
+                  children: [
+                    for (final b in list)
+                      ListTile(
+                        leading: ClipRRect(
+                          borderRadius: BorderRadius.circular(8),
+                          child: b.imageUrls.isEmpty
+                              ? Container(
+                                  width: 48,
+                                  height: 48,
+                                  color: ctx.cs.surfaceContainerHighest,
+                                  child: const Icon(Icons.restaurant),
+                                )
+                              : CachedNetworkImage(
+                                  imageUrl: b.imageUrls.first,
+                                  width: 48,
+                                  height: 48,
+                                  fit: BoxFit.cover,
+                                ),
+                        ),
+                        title: Text(b.title),
+                        subtitle: Text(formatSom(b.price)),
+                        onTap: () => Navigator.pop(ctx, b),
+                      ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    if (picked == null || !mounted) return;
+    _applyPrevious(picked);
+  }
+
+  /// Copies a previously published dish into the form (photos are reused by
+  /// URL, the ready time, address and packaging confirmation stay fresh).
+  void _applyPrevious(BatchEntity b) {
+    setState(() {
+      _titleController.text = b.title;
+      _descriptionController.text = b.description;
+      _priceController.text = b.price.round().toString();
+      _quantityController.text = b.totalQuantity.toString();
+      _details.fillFrom(b);
+      _delivery = b.deliveryAvailable;
+      _radiusController.text = formatDeliveryRadius(b.deliveryRadiusKm);
+      _feeController.text = b.deliveryFee > 0 ? b.deliveryFee.toString() : '';
+      _reusedUrls = [...b.imageUrls];
+    });
+    context.read<CreateBatchBloc>().add(
+      CreateBatchFieldChanged(
+        title: b.title,
+        description: b.description,
+        price: b.price,
+        totalQuantity: b.totalQuantity,
+        category: normalizeDishType(b.category),
+      ),
+    );
+  }
+
   Future<void> _submit() async {
     final user = context.read<AuthBloc>().state.user;
     if (user == null) return;
 
     final invalid =
+        !_details.isValid ||
+        !_packagingOk ||
+        !isDishType(context.read<CreateBatchBloc>().state.category) ||
+        (context.read<CreateBatchBloc>().state.images.isEmpty &&
+            _reusedUrls.isEmpty) ||
+        (_delivery &&
+            (!isDeliveryRadiusValid(_radiusController.text) ||
+                !isDeliveryFeeValid(_feeController.text))) ||
         Validators.dishTitle(_titleController.text) != null ||
         Validators.price(_priceController.text) != null ||
         Validators.portions(_quantityController.text) != null ||
@@ -221,6 +339,18 @@ class _CreateBatchPageState extends State<CreateBatchPage> {
         longitude: pickup.longitude,
         geohash: GeohashService.encode(pickup.latitude, pickup.longitude),
         pickupPlace: pickup.text,
+        existingImageUrls: _reusedUrls,
+        ingredients: _details.ingredients.text.trim(),
+        caloriesPer100g: _details.caloriesValue,
+        portionGrams: _details.gramsValue,
+        dietaryTags: _details.tags.toList(),
+        allergens: _details.allergens.toList(),
+        addons: _details.addonList,
+        deliveryAvailable: _delivery,
+        deliveryFee: _delivery ? parseDeliveryFee(_feeController.text) : 0,
+        deliveryRadiusKm: _delivery
+            ? parseDeliveryRadius(_radiusController.text)
+            : null,
         buildingId: user.buildingId,
       ),
     );
@@ -233,20 +363,57 @@ class _CreateBatchPageState extends State<CreateBatchPage> {
       body: BlocConsumer<CreateBatchBloc, CreateBatchState>(
         listenWhen: (p, c) =>
             c.createdBatchId != null && p.createdBatchId == null,
-        listener: (context, state) =>
-            context.pushReplacement('/batch/${state.createdBatchId}'),
+        listener: (context, state) {
+          requestFeedRefresh();
+          context.pushReplacement('/batch/${state.createdBatchId}');
+        },
         builder: (context, state) {
           return SingleChildScrollView(
             padding: const EdgeInsets.all(16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                OutlinedButton.icon(
+                  onPressed: _loadingPrev ? null : _repeatDish,
+                  icon: _loadingPrev
+                      ? const SizedBox(
+                          width: 16,
+                          height: 16,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : const Icon(Icons.history),
+                  label: Text(context.l10n.repeatDish),
+                ),
+                const SizedBox(height: 12),
                 _ImagePickerGrid(
                   images: state.images,
+                  reusedUrls: _reusedUrls,
+                  onRemoveReused: (i) =>
+                      setState(() => _reusedUrls.removeAt(i)),
                   onAdd: _pickImages,
                   onRemove: (i) => context.read<CreateBatchBloc>().add(
                     CreateBatchImageRemoved(i),
                   ),
+                ),
+                Builder(
+                  builder: (context) {
+                    final missing =
+                        _tried && state.images.isEmpty && _reusedUrls.isEmpty;
+                    return Padding(
+                      padding: const EdgeInsets.only(top: 6),
+                      child: Text(
+                        missing
+                            ? context.l10n.photoRequiredError
+                            : context.l10n.photoRequiredHint,
+                        style: TextStyle(
+                          color: missing
+                              ? AppColors.error
+                              : context.cs.onSurfaceVariant,
+                          fontSize: 13,
+                        ),
+                      ),
+                    );
+                  },
                 ),
                 const SizedBox(height: 12),
                 _VideoPickerGrid(
@@ -272,6 +439,17 @@ class _CreateBatchPageState extends State<CreateBatchPage> {
                   ),
                   onChanged: (v) => context.read<CreateBatchBloc>().add(
                     CreateBatchFieldChanged(title: v),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                BlocBuilder<CreateBatchBloc, CreateBatchState>(
+                  buildWhen: (a, b) => a.category != b.category,
+                  builder: (context, s) => DishTypePicker(
+                    selected: s.category,
+                    showError: _tried,
+                    onChanged: (c) => context.read<CreateBatchBloc>().add(
+                      CreateBatchFieldChanged(category: c),
+                    ),
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -333,7 +511,22 @@ class _CreateBatchPageState extends State<CreateBatchPage> {
                     ),
                   ],
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(height: 8),
+                const PackagingNotice(),
+                CheckboxListTile(
+                  contentPadding: EdgeInsets.zero,
+                  controlAffinity: ListTileControlAffinity.leading,
+                  title: Text(context.l10n.packagingConfirm),
+                  subtitle: _tried && !_packagingOk
+                      ? Text(
+                          context.l10n.packagingRequired,
+                          style: const TextStyle(color: AppColors.error),
+                        )
+                      : null,
+                  value: _packagingOk,
+                  onChanged: (v) => setState(() => _packagingOk = v ?? false),
+                ),
+                const SizedBox(height: 4),
                 ListTile(
                   contentPadding: EdgeInsets.zero,
                   title: Text(context.l10n.availableFrom),
@@ -343,6 +536,19 @@ class _CreateBatchPageState extends State<CreateBatchPage> {
                   ),
                   trailing: const Icon(Icons.schedule),
                   onTap: _pickAvailabilityTime,
+                ),
+                DishDetailsSection(
+                  form: _details,
+                  showError: _tried,
+                  onChanged: () => setState(() {}),
+                ),
+                DeliverySection(
+                  enabled: _delivery,
+                  radiusController: _radiusController,
+                  feeController: _feeController,
+                  showError: _tried,
+                  onToggle: (v) => setState(() => _delivery = v),
+                  onRadiusChanged: () => setState(() {}),
                 ),
                 ListTile(
                   contentPadding: EdgeInsets.zero,
@@ -384,11 +590,15 @@ class _CreateBatchPageState extends State<CreateBatchPage> {
 
 class _ImagePickerGrid extends StatelessWidget {
   final List<File> images;
+  final List<String> reusedUrls;
+  final void Function(int index) onRemoveReused;
   final VoidCallback onAdd;
   final void Function(int index) onRemove;
 
   const _ImagePickerGrid({
     required this.images,
+    required this.reusedUrls,
+    required this.onRemoveReused,
     required this.onAdd,
     required this.onRemove,
   });
@@ -400,6 +610,36 @@ class _ImagePickerGrid extends StatelessWidget {
       child: ListView(
         scrollDirection: Axis.horizontal,
         children: [
+          ...reusedUrls.asMap().entries.map(
+            (e) => Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: Stack(
+                children: [
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(12),
+                    child: CachedNetworkImage(
+                      imageUrl: e.value,
+                      width: 100,
+                      height: 100,
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                  Positioned(
+                    top: 2,
+                    right: 2,
+                    child: GestureDetector(
+                      onTap: () => onRemoveReused(e.key),
+                      child: const CircleAvatar(
+                        radius: 10,
+                        backgroundColor: Colors.black54,
+                        child: Icon(Icons.close, size: 12, color: Colors.white),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
           ...images.asMap().entries.map(
             (e) => Padding(
               padding: const EdgeInsets.only(right: 8),

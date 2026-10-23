@@ -1,7 +1,7 @@
 import * as admin from "firebase-admin";
 import { HttpsError, onCall } from "firebase-functions/v2/https";
 import { onSchedule } from "firebase-functions/v2/scheduler";
-import { onDocumentCreated } from "firebase-functions/v2/firestore";
+import { onDocumentCreated, onDocumentUpdated } from "firebase-functions/v2/firestore";
 import { logger } from "firebase-functions";
 
 import {
@@ -72,9 +72,23 @@ function notify(tx: Tx, userId: string, type: string, orderId: string, extra: Re
   });
 }
 
+/** Great-circle distance in km. */
+function distanceKm(lat1: number, lon1: number, lat2: number, lon2: number): number {
+  const toRad = (d: number) => (d * Math.PI) / 180;
+  const dLat = toRad(lat2 - lat1);
+  const dLon = toRad(lon2 - lon1);
+  const a =
+    Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+  return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
 interface CreateOrderRequest {
   batchId: string;
   quantity: number;
+  /** Selected add-ons by name; prices are always taken from the batch. */
+  addons?: { name: string; count: number }[];
+  fulfillment?: "pickup" | "delivery";
+  delivery?: { lat: number; lng: number; text: string };
 }
 
 /** Buyer asks to buy [quantity] portions. Stock is held immediately. */
@@ -110,6 +124,52 @@ export const createOrder = onCall<CreateOrderRequest>(async (request) => {
       throw new HttpsError("failed-precondition", "Not enough stock remaining.");
     }
 
+    // ---- add-ons: priced from the batch document, never from the client.
+    const batchAddons = (Array.isArray(batch.addons) ? batch.addons : []) as { name: string; price: number }[];
+    const selections = Array.isArray(request.data.addons) ? request.data.addons : [];
+    if (selections.length > 10) throw new HttpsError("invalid-argument", "Too many add-ons.");
+    const orderAddons: { name: string; price: number; count: number }[] = [];
+    let addonsTotal = 0;
+    for (const sel of selections) {
+      const count = sel?.count;
+      if (!Number.isInteger(count) || count < 0 || count > 20) {
+        throw new HttpsError("invalid-argument", "Invalid add-on count.");
+      }
+      if (count === 0) continue;
+      const found = batchAddons.find((a) => a.name === sel.name);
+      if (!found) throw new HttpsError("invalid-argument", "Unknown add-on.");
+      orderAddons.push({ name: found.name, price: found.price, count });
+      addonsTotal += found.price * count;
+    }
+
+    // ---- delivery: only if the seller offers it and the address is in range.
+    const isDelivery = request.data.fulfillment === "delivery";
+    let deliveryAddress: string | null = null;
+    let deliveryLat: number | null = null;
+    let deliveryLng: number | null = null;
+    let deliveryDistance: number | null = null;
+    let deliveryFee = 0;
+    if (isDelivery) {
+      const radius = Number(batch.deliveryRadiusKm);
+      if (batch.deliveryAvailable !== true || !(radius > 0)) {
+        throw new HttpsError("failed-precondition", "Delivery is not offered for this dish.");
+      }
+      const d = request.data.delivery;
+      const text = typeof d?.text === "string" ? d.text.trim() : "";
+      if (!text || text.length > 200 || typeof d?.lat !== "number" || typeof d?.lng !== "number") {
+        throw new HttpsError("invalid-argument", "A valid delivery address is required.");
+      }
+      const km = distanceKm(Number(batch.latitude), Number(batch.longitude), d.lat, d.lng);
+      if (!(km <= radius)) {
+        throw new HttpsError("failed-precondition", "The address is outside the delivery radius.");
+      }
+      deliveryAddress = text;
+      deliveryLat = d.lat;
+      deliveryLng = d.lng;
+      deliveryDistance = Math.round(km * 10) / 10;
+      deliveryFee = Math.max(0, Math.round(Number(batch.deliveryFee) || 0));
+    }
+
     const pickupEnd = (batch.pickupEnd ?? batch.availabilityTime) as admin.firestore.Timestamp | undefined;
     const autoCompleteAt = pickupEnd
       ? Timestamp.fromMillis(pickupEnd.toMillis() + AUTO_COMPLETE_HOURS * 3_600_000)
@@ -127,7 +187,15 @@ export const createOrder = onCall<CreateOrderRequest>(async (request) => {
       sellerName: batch.sellerName ?? "",
       quantity,
       unitPrice: batch.price ?? 0,
-      totalPrice: (batch.price ?? 0) * quantity,
+      totalPrice: (batch.price ?? 0) * quantity + addonsTotal + deliveryFee,
+      deliveryFee,
+      addons: orderAddons,
+      addonsTotal,
+      fulfillment: isDelivery ? "delivery" : "pickup",
+      deliveryAddress,
+      deliveryLat,
+      deliveryLng,
+      deliveryDistanceKm: deliveryDistance,
       status: OrderStatus.pending,
       sellerResponseDeadline: nowPlusMinutes(SELLER_RESPONSE_MINUTES),
       responseExtended: false,
@@ -145,6 +213,35 @@ export const createOrder = onCall<CreateOrderRequest>(async (request) => {
 
   logger.info("createOrder ok", { orderId: orderRef.id, batchId, buyerId, quantity });
   return { orderId: orderRef.id };
+});
+
+/**
+ * Seller changes how many portions a dish has in total. Already reserved or
+ * sold portions are kept; the free stock is recomputed in one transaction.
+ */
+export const updateBatchQuantity = onCall<{ batchId: string; totalQuantity: number }>(async (request) => {
+  const uid = requireAuth(request.auth);
+  const batchId = requireString(request.data.batchId, "batchId");
+  const total = request.data.totalQuantity;
+  if (!Number.isInteger(total) || total < 1 || total > 500) {
+    throw new HttpsError("invalid-argument", "totalQuantity must be a whole number from 1 to 500.");
+  }
+  const batchRef = db.collection(COLLECTIONS.batches).doc(batchId);
+  await db.runTransaction(async (tx) => {
+    const snap = await tx.get(batchRef);
+    if (!snap.exists) throw new HttpsError("not-found", "Batch not found.");
+    const batch = snap.data()!;
+    if (batch.sellerId !== uid) throw new HttpsError("permission-denied", "Not your dish.");
+    const taken = (batch.reservedQuantity ?? 0) + (batch.soldQuantity ?? 0);
+    if (total < taken) {
+      throw new HttpsError("failed-precondition", `Already ordered or sold: ${taken}.`);
+    }
+    const remaining = total - taken;
+    const update: Record<string, unknown> = { totalQuantity: total, remainingQuantity: remaining };
+    if (remaining > 0 && batch.status === "soldOut") update.status = "available";
+    tx.update(batchRef, update);
+  });
+  return { ok: true };
 });
 
 /** Holds stock: remaining -> reserved. */
@@ -264,7 +361,7 @@ export const markOnTheWay = onCall<{ orderId: string }>(async (request) => {
 
     tx.update(orderRef, {
       status: OrderStatus.onTheWay,
-      pickupPlace: place,
+      pickupPlace: order.fulfillment === "delivery" ? null : place,
       updatedAt: FieldValue.serverTimestamp(),
     });
     notify(tx, order.sellerId, "order_on_the_way", orderId, { batchTitle: order.batchTitle });
@@ -415,7 +512,189 @@ const PUSH_TEXT: Record<string, string> = {
   order_completed: "Заказ выдан",
   order_no_show: "Продавец отметил, что вы не пришли",
   order_expired: "Время вышло, заказ закрыт",
+  batch_cooking: "Продавец начал готовить ваш заказ",
+  batch_ready: "Блюдо готово — можно забирать",
+  batch_eta_due: "Блюдо уже должно быть готово — отметьте статус",
+  batch_delayed: "Блюдо задерживается — продавец ещё готовит",
+  new_follower: "У вас новый подписчик",
+  followed_new_dish: "Новое блюдо от продавца, на которого вы подписаны",
 };
+
+/**
+ * The seller moves a dish through planned -> cooking -> available (ready).
+ * Everyone with a live order for it is told about the new stage.
+ */
+export const onBatchStatusChange = onDocumentUpdated("batches/{batchId}", async (event) => {
+  const before = event.data?.before.data();
+  const after = event.data?.after.data();
+  if (!before || !after) return;
+  let type: string | null = null;
+  let body: string | null = null;
+  if (before.status !== after.status) {
+    if (after.status === "cooking" && before.status === "planned") type = "batch_cooking";
+    if (after.status === "available" && (before.status === "cooking" || before.status === "planned")) {
+      type = "batch_ready";
+    }
+  } else if (
+    (after.status === "planned" || after.status === "cooking") &&
+    before.availabilityTime &&
+    after.availabilityTime &&
+    Math.abs(after.availabilityTime.toMillis() - before.availabilityTime.toMillis()) >= 5 * 60_000
+  ) {
+    // The seller moved the estimated ready time.
+    type = "batch_eta";
+    body = new Intl.DateTimeFormat("ru-RU", {
+      hour: "2-digit",
+      minute: "2-digit",
+      timeZone: "Asia/Bishkek",
+    }).format(after.availabilityTime.toDate());
+  }
+  if (!type) return;
+  const orders = await db
+    .collection(COLLECTIONS.orders)
+    .where("batchId", "==", event.params.batchId)
+    .where("status", "in", [OrderStatus.pending, OrderStatus.accepted, OrderStatus.onTheWay])
+    .get();
+  if (orders.empty) return;
+  const wb = db.batch();
+  for (const o of orders.docs) {
+    wb.set(db.collection(COLLECTIONS.notifications).doc(), {
+      userId: o.data().buyerId,
+      type,
+      orderId: o.id,
+      batchTitle: after.title ?? "",
+      ...(body ? { body } : {}),
+      read: false,
+      createdAt: FieldValue.serverTimestamp(),
+    });
+  }
+  await wb.commit();
+});
+
+/**
+ * Every 5 minutes: a dish that is still planned / cooking after its estimated
+ * ready time gets one reminder to its seller ("mark the status"). A new
+ * reminder is possible only after the seller moves the estimated time.
+ */
+const BUYER_DELAY_MS = 15 * 60_000;
+
+export const remindOverdueDishes = onSchedule("every 5 minutes", async () => {
+  const now = Timestamp.now();
+  const dayAgo = Timestamp.fromMillis(now.toMillis() - 24 * 3_600_000);
+  // Single-field range only (no composite index); status is filtered below.
+  const snap = await db
+    .collection(COLLECTIONS.batches)
+    .where("availabilityTime", "<", now)
+    .where("availabilityTime", ">", dayAgo)
+    .limit(300)
+    .get();
+  const wb = db.batch();
+  let count = 0;
+  for (const doc of snap.docs) {
+    const b = doc.data();
+    if (b.status !== "planned" && b.status !== "cooking") continue;
+    const etaMs = (b.availabilityTime as admin.firestore.Timestamp).toMillis();
+    if (b.etaReminderFor === etaMs) continue;
+    wb.set(db.collection(COLLECTIONS.notifications).doc(), {
+      userId: b.sellerId,
+      type: "batch_eta_due",
+      orderId: "",
+      batchId: doc.id,
+      batchTitle: b.title ?? "",
+      read: false,
+      createdAt: FieldValue.serverTimestamp(),
+    });
+    wb.update(doc.ref, { etaReminderFor: etaMs });
+    count++;
+  }
+  if (count > 0) await wb.commit();
+
+  // Buyers: 15 minutes past the promised time and the dish is still not
+  // ready -> one "it is delayed" note per order, again only after the seller
+  // moves the estimated time.
+  let delayed = 0;
+  for (const doc of snap.docs) {
+    const b = doc.data();
+    if (b.status !== "planned" && b.status !== "cooking") continue;
+    const etaMs = (b.availabilityTime as admin.firestore.Timestamp).toMillis();
+    if (now.toMillis() - etaMs < BUYER_DELAY_MS || b.delayNotifiedFor === etaMs) continue;
+    const orders = await db
+      .collection(COLLECTIONS.orders)
+      .where("batchId", "==", doc.id)
+      .where("status", "in", [OrderStatus.pending, OrderStatus.accepted, OrderStatus.onTheWay])
+      .get();
+    const nb = db.batch();
+    for (const o of orders.docs) {
+      nb.set(db.collection(COLLECTIONS.notifications).doc(), {
+        userId: o.data().buyerId,
+        type: "batch_delayed",
+        orderId: o.id,
+        batchId: doc.id,
+        batchTitle: b.title ?? "",
+        read: false,
+        createdAt: FieldValue.serverTimestamp(),
+      });
+    }
+    nb.update(doc.ref, { delayNotifiedFor: etaMs });
+    await nb.commit();
+    delayed++;
+  }
+  logger.info("remindOverdueDishes", { reminded: count, delayed });
+});
+
+/** Someone followed a seller: tell the seller who. */
+export const onNewFollower = onDocumentCreated("follows/{id}", async (event) => {
+  const f = event.data?.data();
+  if (!f || !f.sellerId || f.followerId === f.sellerId) return;
+  const follower = await db.collection(COLLECTIONS.users).doc(f.followerId).get();
+  await db.collection(COLLECTIONS.notifications).add({
+    userId: f.sellerId,
+    type: "new_follower",
+    orderId: "",
+    followerId: f.followerId,
+    batchTitle: "",
+    body: (follower.data()?.name as string | undefined) ?? "",
+    read: false,
+    createdAt: FieldValue.serverTimestamp(),
+  });
+});
+
+const FOLLOWER_NOTIFY_COOLDOWN_MS = 60 * 60 * 1000;
+
+/** A seller published a dish: tell everyone who follows them. */
+export const onNewDishForFollowers = onDocumentCreated("batches/{batchId}", async (event) => {
+  const b = event.data?.data();
+  if (!b || !b.sellerId) return;
+  // At most one announcement per seller per hour, so a seller adding several
+  // dishes in a row does not spam their followers. The timestamp lives on the
+  // seller's user doc; the transaction keeps parallel triggers from both passing.
+  const sellerRef = db.collection(COLLECTIONS.users).doc(b.sellerId);
+  const allowed = await db.runTransaction(async (tx) => {
+    const last = (await tx.get(sellerRef)).data()?.lastFollowersNotifiedAt as admin.firestore.Timestamp | undefined;
+    if (last && Date.now() - last.toMillis() < FOLLOWER_NOTIFY_COOLDOWN_MS) return false;
+    tx.set(sellerRef, { lastFollowersNotifiedAt: FieldValue.serverTimestamp() }, { merge: true });
+    return true;
+  });
+  if (!allowed) return;
+  const followers = await db.collection("follows").where("sellerId", "==", b.sellerId).limit(2000).get();
+  const docs = followers.docs.filter((d) => d.data().followerId !== b.sellerId);
+  for (let i = 0; i < docs.length; i += 400) {
+    const wb = db.batch();
+    for (const d of docs.slice(i, i + 400)) {
+      wb.set(db.collection(COLLECTIONS.notifications).doc(), {
+        userId: d.data().followerId,
+        type: "followed_new_dish",
+        orderId: "",
+        batchId: event.params.batchId,
+        batchTitle: b.title ?? "",
+        body: b.sellerName ?? "",
+        read: false,
+        createdAt: FieldValue.serverTimestamp(),
+      });
+    }
+    await wb.commit();
+  }
+});
 
 /** Sends an FCM push for every in-app notification record. */
 export const pushNotification = onDocumentCreated("notifications/{id}", async (event) => {
@@ -426,8 +705,22 @@ export const pushNotification = onDocumentCreated("notifications/{id}", async (e
   if (tokens.length === 0) return;
   const res = await admin.messaging().sendEachForMulticast({
     tokens,
-    notification: { title: n.batchTitle || "Koshuna", body: n.body || (PUSH_TEXT[n.type] ?? "") },
-    data: { orderId: String(n.orderId ?? ""), type: String(n.type ?? "") },
+    notification: {
+      title: n.batchTitle || "Koshuna",
+      body: n.type === "batch_eta"
+        ? `Новое время готовности: ${n.body}`
+        : n.type === "new_follower"
+          ? `${n.body || "Кто-то"} подписался на вас`
+          : n.type === "followed_new_dish"
+            ? `Новое блюдо от ${n.body}`
+            : n.body || (PUSH_TEXT[n.type] ?? ""),
+    },
+    data: {
+      orderId: String(n.orderId ?? ""),
+      batchId: String(n.batchId ?? ""),
+      followerId: String(n.followerId ?? ""),
+      type: String(n.type ?? ""),
+    },
   });
   // Drop tokens that are no longer valid.
   const dead = tokens.filter((_, i) => !res.responses[i].success &&
@@ -509,6 +802,11 @@ export const deleteAccount = onCall(async (request) => {
 
   const reviews = await db.collection(COLLECTIONS.reviews).where("buyerId", "==", uid).get();
   await Promise.all(reviews.docs.map((r) => r.ref.update({ buyerName: "" })));
+
+  for (const field of ["followerId", "sellerId"]) {
+    const follows = await db.collection("follows").where(field, "==", uid).get();
+    await Promise.all(follows.docs.map((f) => f.ref.delete()));
+  }
 
   await db.recursiveDelete(db.collection(COLLECTIONS.users).doc(uid));
   await admin.auth().deleteUser(uid);

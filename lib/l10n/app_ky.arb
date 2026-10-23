@@ -43,7 +43,7 @@
   "verify": "Ырастоо",
   "noBatchesNearby": "Жакын жерде азырынча сунуш жок — кийинчерээк кириңиз!",
   "availableOnly": "Жеткиликтүүлөр гана",
-  "radiusKm": "{value} км",
+  "radiusKm": "{value} м",
   "@radiusKm": {
     "placeholders": {
       "value": {
@@ -573,5 +573,274 @@
   "appLockSubtitle": "Колдонмо ачылганда суралат",
   "appLockReason": "Koshuna ачуу үчүн өзүңүздү ырастаңыз",
   "appLockUnlock": "Бекитүүнү ачуу",
-  "appLockLocked": "Колдонмо бекитилген"
+  "appLockLocked": "Колдонмо бекитилген",
+  "deliverySwitch": "Жеткирүү менен",
+  "deliverySwitchHint": "Өчүк болсо — өзү алып кетүү гана",
+  "deliveryRadiusLabel": "Жеткирүү радиусу",
+  "deliveryRadiusSuffix": "м",
+  "deliveryRadiusError": "Радиусту 100дөн 30000 мге чейин көрсөтүңүз",
+  "deliveryPickupOnly": "Өзү алып кетүү",
+  "deliveryUpTo": "{km} чейин жеткирүү",
+  "@deliveryUpTo": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "ingredientsLabel": "Курамы / ингредиенттер",
+  "ingredientsError": "Курамын көрсөтүңүз (3 белгиден)",
+  "portionGramsLabel": "Порция, г",
+  "portionGramsError": "Порциянын салмагы: 10–5000 г",
+  "caloriesLabel": "100 г үчүн ккал",
+  "caloriesError": "1ден 900 ккалга чейин",
+  "dietaryTitle": "Диеталык белгилер",
+  "allergensTitle": "Аллергендер (камтыйт)",
+  "tagHalal": "Халал",
+  "tagVegetarian": "Вегетариандык",
+  "tagVegan": "Веган",
+  "tagGlutenFree": "Глютенсиз",
+  "tagLactoseFree": "Лактозасыз",
+  "tagSugarFree": "Кантсыз",
+  "allergenGluten": "Глютен",
+  "allergenMilk": "Сүт",
+  "allergenEggs": "Жумуртка",
+  "allergenNuts": "Жаңгак",
+  "allergenPeanuts": "Арахис",
+  "allergenFish": "Балык",
+  "allergenShellfish": "Деңиз азыктары",
+  "allergenSoy": "Соя",
+  "allergenSesame": "Кунжут",
+  "addonsTitle": "Кошумчалар",
+  "addonsHint": "Мисалы: каймак, сухарик",
+  "addonName": "Аталышы",
+  "addonPrice": "Баасы",
+  "addonAdd": "Кошумча кошуу",
+  "addonError": "Кошумчанын атын жана баасын көрсөтүңүз",
+  "readyAt": "Даяр болот",
+  "portionView": "Порция",
+  "gramsUnit": "г",
+  "ingredientsView": "Курамы",
+  "caloriesView": "100 г — {kcal} ккал",
+  "@caloriesView": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      }
+    }
+  },
+  "caloriesPerPortion": "≈ {kcal} ккал порцияга",
+  "@caloriesPerPortion": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      }
+    }
+  },
+  "packagingNotice": "Баа таранын (идиш, пакет, куту) баасын камтышы керек. Сатып алуучу көрсөтүлгөн баасын гана төлөйт.",
+  "packagingConfirm": "Баага таранын баасын коштум",
+  "packagingRequired": "Баа таранын баасын камтыйт деп ырастаңыз",
+  "fulfillmentPickup": "Өзү алып кетүү",
+  "fulfillmentDelivery": "Жеткирүү",
+  "deliveryAddressLabel": "Жеткирүү дареги",
+  "deliveryAddressChoose": "Картадан даректи тандоо",
+  "deliveryAddressRequired": "Жеткирүү даректин көрсөтүңүз",
+  "deliveryDistance": "сатуучудан {km}",
+  "@deliveryDistance": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "deliveryOutOfRange": "Дарек жеткирүү радиусунан тышкары ({km} чейин)",
+  "@deliveryOutOfRange": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "orderDeliveryTo": "Жеткирүү дареги",
+  "orderPickupLabel": "Өзү алып кетүү",
+  "orderAddonsTotal": "Кошумчалар",
+  "deliveryFeeLabel": "Жеткирүү баасы",
+  "deliveryFree": "акысыз",
+  "editPhotoRequired": "Жок дегенде бир сүрөт керек",
+  "editQuantityLabel": "Бардыгы порция",
+  "editQuantityHint": "Буйрутма берилген же сатылган: {n}",
+  "@editQuantityHint": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "editQuantityError": "{n}ден 500гө чейин",
+  "@editQuantityError": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "editPickupUnchanged": "Өзгөртпөө (жаңысын тандоо үчүн басыңыз)",
+  "dishStatusTitle": "Тамактын абалы",
+  "stageScheduled": "Пландалган",
+  "stageCooking": "Даярдалууда",
+  "stageReady": "Даяр",
+  "stageSoldOut": "Сатылып бүттү",
+  "stagePaused": "Сатуучу сатууну убактылуу токтотту",
+  "stageActionCooking": "Даярдай баштадым",
+  "stageActionReady": "Даяр — алып кетсеңиз болот",
+  "stageActionSoldOut": "Баары таратылды",
+  "stageBack": "«{name}» этабына кайтаруу",
+  "@stageBack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifBatchCooking": "Сатуучу даярдай баштады: {title}",
+  "@notifBatchCooking": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "notifBatchReady": "Даяр, алып кетсеңиз болот: {title}",
+  "@notifBatchReady": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "repeatDish": "Мурунку тамакты кайталоо",
+  "repeatDishTitle": "Тамакты тандаңыз",
+  "repeatDishEmpty": "Азырынча жарыялаган тамагыңыз жок",
+  "photoRequiredHint": "Жок дегенде бир сүрөт керек. Тамак али даяр эмеспи? Ашканаңызды же ингредиенттерди сүрөткө тартыңыз: кайда жана эмнеден бышырганыңызды көрсөтүңүз. Даяр тамактын сүрөтүн кийин кошосуз.",
+  "photoRequiredError": "Жок дегенде бир сүрөт кошуңуз: ашкананын, ингредиенттердин же тамактын",
+  "photoPlaceholderText": "Тамак бышканда сүрөтү пайда болот",
+  "readyPhotoTitle": "Даяр тамактын сүрөтүн кошуңуз",
+  "readyPhotoBody": "Азыр карточкада ашкананын же ингредиенттердин сүрөтү бар. Даяр тамактын сүрөтүн кошуңуз: сатып алуучулар натыйжасын көргөндө көбүрөөк буйрутма беришет.",
+  "readyPhotoAdd": "Сүрөт кошуу",
+  "readyPhotoLater": "Кийинчерээк",
+  "stageEta": "Болжолдуу даяр болот: {time}",
+  "@stageEta": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "stageEtaLate": "{time} күтүлгөн, сатуучу дагы бышырууда",
+  "@stageEtaLate": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "etaChange": "Даярдык убактысын өзгөртүү",
+  "etaSheetTitle": "Болжолдуу качан даяр болот?",
+  "etaIn15": "15 мүнөттөн кийин",
+  "etaIn30": "30 мүнөттөн кийин",
+  "etaIn1h": "1 сааттан кийин",
+  "etaIn2h": "2 сааттан кийин",
+  "etaPick": "Убакытты тандоо",
+  "etaSkip": "Өткөрүп жиберүү",
+  "notifBatchEta": "Даярдык убактысы өзгөрдү {time}: {title}",
+  "@notifBatchEta": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "notifBatchEtaDue": "Даярдык убактысы өттү. Абалын белгилеңиз: {title}",
+  "@notifBatchEtaDue": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "categoryFirst": "Биринчи тамак",
+  "categorySecond": "Экинчи тамак",
+  "categorySoup": "Шорпо",
+  "categorySalad": "Салат",
+  "categoryPastry": "Бышырылган нан-токоч",
+  "categoryCake": "Торт",
+  "dishType": "Тамактын түрү",
+  "dishTypeRequired": "Тамактын түрүн тандаңыз",
+  "filterStatusAll": "Бардык статустар",
+  "filterStatusPaused": "Токтотулган",
+  "distanceM": "{value} м",
+  "@distanceM": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "distanceKm": "{value} км",
+  "@distanceKm": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "follow": "Жазылуу",
+  "followingBtn": "Жазылгансыз",
+  "unfollow": "Жазылууну токтотуу",
+  "followersCount": "Жазылгандар: {count}",
+  "@followersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "followingTitle": "Жазылуулар",
+  "noFollowing": "Сиз азырынча эч кимге жазыла элексиз. Сатуучунун профилин ачып «Жазылуу» баскычын басыңыз.",
+  "manageFollowing": "Жазылууларды башкаруу",
+  "followingFeedEmpty": "Сиз жазылган сатуучуларда азырынча жаңы тамак жок.",
+  "followingFeedHint": "Сиз азырынча эч кимге жазыла элексиз. Азырынча жакын жердеги популярдуу тамактар көрсөтүлүүдө: сатуучуларга жазылыңыз, алардын тамактары ушул жерде пайда болот.",
+  "notifNewFollower": "{name} сизге жазылды",
+  "@notifNewFollower": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifFollowedNewDish": "{seller} жаңы тамак кошту: {title}",
+  "@notifFollowedNewDish": {
+    "placeholders": {
+      "seller": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "notifBatchDelayed": "Тамак кечигип жатат, сатуучу дагы даярдап жатат: {title}",
+  "@notifBatchDelayed": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "orderFoodResponsibilityNote": "Курамы жана аллергендерин чатта сатуучудан тактаңыз. Тамактын сапаты жана коопсуздугу үчүн сатуучу жооп берет.",
+  "feedEmptyHint": "Коңшулар тамак жарыялаганда, алар ушул жерде пайда болот.",
+  "feedEmptyRefresh": "Жаңыртуу"
 }

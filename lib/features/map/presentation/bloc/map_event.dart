@@ -17,6 +17,13 @@ class MapPinSelected extends MapEvent {
   List<Object?> get props => [batchId];
 }
 
+class MapRadiusChanged extends MapEvent {
+  final double radiusMeters;
+  const MapRadiusChanged(this.radiusMeters);
+  @override
+  List<Object?> get props => [radiusMeters];
+}
+
 class MapSelectionCleared extends MapEvent {
   const MapSelectionCleared();
 }

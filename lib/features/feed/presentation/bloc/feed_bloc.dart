@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/constants/app_constants.dart';
 import '../../../../core/errors/error_mapper.dart';
+import '../../../../core/services/analytics_service.dart';
 import '../../../../core/services/location_service.dart';
 import '../../../batch/domain/entities/batch_entity.dart';
 import '../../domain/entities/feed_page.dart';
@@ -47,6 +48,7 @@ class FeedBloc extends Bloc<FeedEvent, FeedState> {
     on<FeedRadiusChanged>(_onRadiusChanged, transformer: restartable());
     on<FeedFiltersReset>(_onFiltersReset, transformer: restartable());
     on<FeedAvailableOnlyToggled>(_onAvailableOnlyToggled);
+    on<FeedStatusFilterChanged>(_onStatusChanged);
     on<FeedLoadMore>(_onLoadMore, transformer: droppable());
   }
 
@@ -73,6 +75,9 @@ class FeedBloc extends Bloc<FeedEvent, FeedState> {
     FeedCategoryFilterChanged event,
     Emitter<FeedState> emit,
   ) async {
+    Analytics.event(AnalyticsEvents.feedCategoryChanged, {
+      'category': event.category?.toString() ?? 'all',
+    });
     emit(
       event.category == null
           ? state.copyWith(clearCategoryFilter: true)
@@ -85,6 +90,9 @@ class FeedBloc extends Bloc<FeedEvent, FeedState> {
     FeedRadiusChanged event,
     Emitter<FeedState> emit,
   ) async {
+    Analytics.event(AnalyticsEvents.feedRadiusChanged, {
+      'meters': event.radiusMeters,
+    });
     emit(state.copyWith(radiusMeters: event.radiusMeters));
     await _fetch(emit, reset: true);
   }
@@ -97,6 +105,7 @@ class FeedBloc extends Bloc<FeedEvent, FeedState> {
       state.copyWith(
         clearCategoryFilter: true,
         availableOnly: false,
+        clearStatusFilter: true,
         radiusMeters: AppConstants.defaultFeedRadiusMeters,
       ),
     );
@@ -109,6 +118,21 @@ class FeedBloc extends Bloc<FeedEvent, FeedState> {
   ) {
     emit(state.copyWith(availableOnly: event.availableOnly));
     // Turning the filter on can leave the loaded part of the list nearly empty.
+    if (state.hasMore && state.visibleBatches.length < _minNewVisible) {
+      add(const FeedLoadMore());
+    }
+  }
+
+  void _onStatusChanged(
+    FeedStatusFilterChanged event,
+    Emitter<FeedState> emit,
+  ) {
+    emit(
+      state.copyWith(
+        statusFilter: event.status,
+        clearStatusFilter: event.status == null,
+      ),
+    );
     if (state.hasMore && state.visibleBatches.length < _minNewVisible) {
       add(const FeedLoadMore());
     }

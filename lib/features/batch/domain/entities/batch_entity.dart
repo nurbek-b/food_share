@@ -58,6 +58,21 @@ class BatchEntity extends Equatable {
   /// `private/pickup` subdocument and shown to a buyer only after "Иду".
   final String? pickupPlace;
 
+  /// Whether the seller delivers this dish, and within what radius (km).
+  final bool deliveryAvailable;
+  final double? deliveryRadiusKm;
+
+  /// Delivery price in сом (0 = free).
+  final int deliveryFee;
+
+  /// Composition, per-100 g calories, portion weight, tags and add-ons.
+  final String ingredients;
+  final int? caloriesPer100g;
+  final int? portionGrams;
+  final List<String> dietaryTags;
+  final List<String> allergens;
+  final List<BatchAddon> addons;
+
   final double latitude;
   final double longitude;
   final String geohash;
@@ -87,6 +102,15 @@ class BatchEntity extends Equatable {
     required this.availabilityTime,
     this.pickupEnd,
     this.pickupPlace,
+    this.deliveryAvailable = false,
+    this.deliveryRadiusKm,
+    this.deliveryFee = 0,
+    this.ingredients = '',
+    this.caloriesPer100g,
+    this.portionGrams,
+    this.dietaryTags = const [],
+    this.allergens = const [],
+    this.addons = const [],
     required this.latitude,
     required this.longitude,
     required this.geohash,
@@ -98,7 +122,8 @@ class BatchEntity extends Equatable {
 
   bool get isSoldOut => remainingQuantity <= 0 || status == BatchStatus.soldOut;
   bool get isPreorderable =>
-      status == BatchStatus.planned && remainingQuantity > 0;
+      (status == BatchStatus.planned || status == BatchStatus.cooking) &&
+      remainingQuantity > 0;
   bool get isOrderable => !isSoldOut && status != BatchStatus.paused;
   bool get hasVideo => videoUrls.isNotEmpty;
 
@@ -108,7 +133,24 @@ class BatchEntity extends Equatable {
     String? description,
     double? price,
     DateTime? availabilityTime,
+    bool? deliveryAvailable,
+    double? deliveryRadiusKm,
+    int? deliveryFee,
+    DateTime? pickupEnd,
+    List<String>? imageUrls,
+    double? latitude,
+    double? longitude,
+    String? geohash,
+    String? pickupPlace,
+    String? ingredients,
+    int? caloriesPer100g,
+    int? portionGrams,
+    List<String>? dietaryTags,
+    List<String>? allergens,
+    List<BatchAddon>? addons,
+    String? category,
   }) {
+    final delivery = deliveryAvailable ?? this.deliveryAvailable;
     return BatchEntity(
       id: id,
       sellerId: sellerId,
@@ -116,7 +158,7 @@ class BatchEntity extends Equatable {
       sellerPhotoUrl: sellerPhotoUrl,
       title: title ?? this.title,
       description: description ?? this.description,
-      imageUrls: imageUrls,
+      imageUrls: imageUrls ?? this.imageUrls,
       videoUrls: videoUrls,
       price: price ?? this.price,
       totalQuantity: totalQuantity,
@@ -124,13 +166,25 @@ class BatchEntity extends Equatable {
       reservedQuantity: reservedQuantity,
       soldQuantity: soldQuantity,
       status: status,
-      category: category,
+      category: category ?? this.category,
       cookedAt: cookedAt,
       availabilityTime: availabilityTime ?? this.availabilityTime,
-      pickupEnd: pickupEnd,
-      latitude: latitude,
-      longitude: longitude,
-      geohash: geohash,
+      pickupEnd: pickupEnd ?? this.pickupEnd,
+      deliveryAvailable: delivery,
+      deliveryRadiusKm: delivery
+          ? (deliveryRadiusKm ?? this.deliveryRadiusKm)
+          : null,
+      deliveryFee: delivery ? (deliveryFee ?? this.deliveryFee) : 0,
+      ingredients: ingredients ?? this.ingredients,
+      caloriesPer100g: caloriesPer100g ?? this.caloriesPer100g,
+      portionGrams: portionGrams ?? this.portionGrams,
+      dietaryTags: dietaryTags ?? this.dietaryTags,
+      allergens: allergens ?? this.allergens,
+      addons: addons ?? this.addons,
+      pickupPlace: pickupPlace,
+      latitude: latitude ?? this.latitude,
+      longitude: longitude ?? this.longitude,
+      geohash: geohash ?? this.geohash,
       buildingId: buildingId,
       likesCount: likesCount,
       commentsCount: commentsCount,
@@ -159,6 +213,15 @@ class BatchEntity extends Equatable {
     availabilityTime,
     pickupEnd,
     pickupPlace,
+    deliveryAvailable,
+    deliveryRadiusKm,
+    deliveryFee,
+    ingredients,
+    caloriesPer100g,
+    portionGrams,
+    dietaryTags,
+    allergens,
+    addons,
     latitude,
     longitude,
     geohash,
@@ -167,4 +230,22 @@ class BatchEntity extends Equatable {
     commentsCount,
     createdAt,
   ];
+}
+
+/// Optional extra a buyer can add to a dish (sour cream, croutons, ...).
+class BatchAddon extends Equatable {
+  const BatchAddon({required this.name, required this.price});
+
+  final String name;
+  final int price;
+
+  factory BatchAddon.fromJson(Map<String, dynamic> json) => BatchAddon(
+    name: json['name'] as String? ?? '',
+    price: (json['price'] as num?)?.toInt() ?? 0,
+  );
+
+  Map<String, dynamic> toJson() => {'name': name, 'price': price};
+
+  @override
+  List<Object?> get props => [name, price];
 }

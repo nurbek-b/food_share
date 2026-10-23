@@ -1,21 +1,28 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:video_player/video_player.dart';
 import 'package:visibility_detector/visibility_detector.dart';
 
 import '../../../../core/utils/formatters.dart';
-import '../../../../core/utils/freshness_calculator.dart';
 import '../../../../core/utils/geo_utils.dart';
 import '../../../../l10n/l10n.dart';
 import '../../../../l10n/localized_labels.dart';
 import '../../../../shared/theme/app_colors.dart';
 import '../../../../shared/widgets/cached_avatar.dart';
-import '../../../../shared/widgets/freshness_badge.dart';
+import '../../../../shared/widgets/dish_photo_placeholder.dart';
 import '../../../../shared/widgets/glass.dart';
 import '../../../../shared/widgets/stock_indicator.dart';
 import '../../../batch/domain/entities/batch_entity.dart';
 import '../../../batch/presentation/share_batch.dart';
+import '../../../batch/presentation/widgets/batch_status_stepper.dart';
+import '../../../batch/presentation/widgets/delivery_chip.dart';
 import '../../../../shared/theme/theme_context.dart';
+
+/// Width / height of a feed card. 0.9 keeps roughly half a screen per dish so
+/// two are visible while scrolling (it used to be 3 / 4.1: one dish per
+/// screen). Raise it for shorter cards, lower it for taller ones.
+const double kFeedCardAspect = 0.9;
 
 /// Full-bleed feed card: the photo / video poster fills the card and every
 /// control floats over it on frosted-glass chips — seller on top, like and
@@ -50,16 +57,12 @@ class BatchFeedCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final freshness = FreshnessCalculator.compute(
-      cookedAt: batch.cookedAt,
-      remainingQuantity: batch.remainingQuantity,
-    );
     final unavailable = batchUnavailableReason(l10n, batch);
 
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8),
       child: AspectRatio(
-        aspectRatio: 3 / 4.1,
+        aspectRatio: kFeedCardAspect,
         child: GestureDetector(
           onTap: onTap,
           child: ClipRRect(
@@ -101,6 +104,7 @@ class BatchFeedCard extends StatelessWidget {
                   left: 12,
                   right: 12,
                   child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Flexible(
                         child: _Glass(
@@ -147,15 +151,15 @@ class BatchFeedCard extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(width: 8),
-                      FreshnessBadge(status: freshness),
+                      BatchStageChip(batch: batch),
                     ],
                   ),
                 ),
 
-                // ── right: like / comments / video ─────────────────────
+                // ── right: like / comments / share (bare icons) ─────────
                 Positioned(
-                  right: 12,
-                  bottom: 96,
+                  right: 8,
+                  bottom: 120,
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
@@ -163,15 +167,18 @@ class BatchFeedCard extends StatelessWidget {
                         icon: isLiked ? Icons.favorite : Icons.favorite_border,
                         iconColor: isLiked ? AppColors.error : Colors.white,
                         label: _compact(batch.likesCount),
-                        onTap: onLikeTap,
+                        onTap: () {
+                          HapticFeedback.lightImpact();
+                          onLikeTap();
+                        },
                       ),
-                      const SizedBox(height: 14),
+                      const SizedBox(height: 10),
                       _ActionButton(
                         icon: Icons.chat_bubble_outline_rounded,
                         label: _compact(batch.commentsCount),
                         onTap: onCommentsTap ?? onTap,
                       ),
-                      const SizedBox(height: 14),
+                      const SizedBox(height: 10),
                       Builder(
                         builder: (btnContext) => _ActionButton(
                           icon: Icons.ios_share,
@@ -193,7 +200,7 @@ class BatchFeedCard extends StatelessWidget {
                     children: [
                       IgnorePointer(
                         child: Padding(
-                          padding: const EdgeInsets.only(right: 64),
+                          padding: const EdgeInsets.only(right: 56),
                           child: Text(
                             batch.title,
                             maxLines: 2,
@@ -211,10 +218,10 @@ class BatchFeedCard extends StatelessWidget {
                         const SizedBox(height: 4),
                         IgnorePointer(
                           child: Padding(
-                            padding: const EdgeInsets.only(right: 64),
+                            padding: const EdgeInsets.only(right: 56),
                             child: Text(
                               batch.description.trim(),
-                              maxLines: 2,
+                              maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
                                 color: Colors.white70,
@@ -226,6 +233,8 @@ class BatchFeedCard extends StatelessWidget {
                         ),
                       ],
                       const SizedBox(height: 8),
+                      DeliveryChip(batch: batch, onDark: true),
+                      const SizedBox(height: 6),
                       Row(
                         children: [
                           Text(
@@ -300,11 +309,7 @@ class _FeedMediaState extends State<_FeedMedia> {
     final videos = batch.videoUrls.length;
     final total = videos + batch.imageUrls.length;
     if (total == 0) {
-      return Container(
-        color: context.cs.surfaceContainerHighest,
-        alignment: Alignment.center,
-        child: const Icon(Icons.restaurant, color: Colors.white54, size: 44),
-      );
+      return const DishPhotoPlaceholder();
     }
     return VisibilityDetector(
       key: ValueKey('feed-media-${batch.id}'),
@@ -327,6 +332,13 @@ class _FeedMediaState extends State<_FeedMedia> {
                 : CachedNetworkImage(
                     imageUrl: batch.imageUrls[i - videos],
                     fit: BoxFit.cover,
+                    // Decode at screen size, not at the 4000 px the camera
+                    // produced: far less memory and no decode hitch per card.
+                    memCacheWidth: (MediaQuery.sizeOf(context).width *
+                            MediaQuery.devicePixelRatioOf(context))
+                        .round(),
+                    fadeInDuration: const Duration(milliseconds: 150),
+                    fadeOutDuration: const Duration(milliseconds: 100),
                     placeholder: (_, _) =>
                         Container(color: context.cs.surfaceContainerHighest),
                     errorWidget: (_, _, _) => Container(
@@ -482,11 +494,15 @@ class _Glass extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       behavior: HitTestBehavior.opaque,
+      // No BackdropFilter here: these chips sit on every card of a scrolling
+      // list, and live blur on each one is what made the feed stutter. A dark
+      // translucent fill keeps the white text readable on any photo.
       child: GlassSurface(
         radius: radius,
-        opacity: 0.2,
-        blur: 16,
+        tint: Colors.black,
+        opacity: 0.42,
         shadow: false,
+        blurEnabled: false,
         padding: padding,
         child: child,
       ),
@@ -510,30 +526,31 @@ class _ActionButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        _Glass(
-          radius: 16,
-          onTap: onTap,
-          child: SizedBox(
-            width: 40,
-            height: 40,
-            child: Icon(icon, color: iconColor, size: 21),
-          ),
+    const shadow = [Shadow(color: Color(0x99000000), blurRadius: 6)];
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: onTap,
+      // At least 44 x 44 px: the bare icons were far smaller than a thumb.
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(icon, color: iconColor, size: 24, shadows: shadow),
+            if (label != null)
+              Text(
+                label!,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 11,
+                  fontWeight: FontWeight.w600,
+                  shadows: shadow,
+                ),
+              ),
+          ],
         ),
-        if (label != null) ...[
-          const SizedBox(height: 4),
-          Text(
-            label!,
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-        ],
-      ],
+      ),
     );
   }
 }

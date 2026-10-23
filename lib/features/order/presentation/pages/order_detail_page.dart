@@ -15,6 +15,7 @@ import '../../../reviews/review_service.dart';
 import '../../../reviews/review_widgets.dart';
 import '../../domain/entities/order_entity.dart';
 import '../bloc/order_detail_bloc.dart';
+import '../widgets/order_extras.dart';
 import '../widgets/order_status_badge.dart';
 import '../../../../shared/theme/theme_context.dart';
 
@@ -65,6 +66,7 @@ class OrderDetailPage extends StatelessWidget {
                 ),
                 style: Theme.of(context).textTheme.bodyLarge,
               ),
+              OrderExtras(order: order),
               Text(
                 isBuyer
                     ? context.l10n.sellerLabel(order.sellerName)
@@ -194,12 +196,16 @@ class _StatusPanel extends StatelessWidget {
                           Text(l10n.acceptedPressGo(time)),
                     ),
             ),
-            const SizedBox(height: 12),
-            _PickupPlace(place: null),
+            if (!order.isDelivery) ...[
+              const SizedBox(height: 12),
+              _PickupPlace(place: null),
+            ],
           ],
         );
       case OrderStatus.onTheWay:
-        return _PickupPlace(place: order.pickupPlace);
+        return order.isDelivery
+            ? const SizedBox.shrink()
+            : _PickupPlace(place: order.pickupPlace);
       case OrderStatus.completed:
         return _Panel(
           background: context.palette.successSoft,

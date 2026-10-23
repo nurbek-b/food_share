@@ -5,10 +5,16 @@ import '../../../../core/constants/firestore_paths.dart';
 import '../../../../core/errors/exceptions.dart';
 import '../../../../core/services/firestore_service.dart';
 import '../../../../core/utils/app_logger.dart';
+import '../../domain/entities/order_entity.dart';
 import '../models/order_model.dart';
 
 abstract class OrderRemoteDataSource {
-  Future<String> createOrder({required String batchId, required int quantity});
+  Future<String> createOrder({
+    required String batchId,
+    required int quantity,
+    List<OrderAddon> addons = const [],
+    OrderDelivery? delivery,
+  });
   Future<void> respond(String orderId, {required bool accept, String? reason});
   Future<void> extendResponse(String orderId);
   Future<void> markOnTheWay(String orderId);
@@ -68,10 +74,22 @@ class OrderRemoteDataSourceImpl implements OrderRemoteDataSource {
   Future<String> createOrder({
     required String batchId,
     required int quantity,
+    List<OrderAddon> addons = const [],
+    OrderDelivery? delivery,
   }) async {
     final data = await _call('createOrder', {
       'batchId': batchId,
       'quantity': quantity,
+      'addons': [
+        for (final a in addons) {'name': a.name, 'count': a.count},
+      ],
+      'fulfillment': delivery == null ? 'pickup' : 'delivery',
+      if (delivery != null)
+        'delivery': {
+          'lat': delivery.latitude,
+          'lng': delivery.longitude,
+          'text': delivery.text,
+        },
     });
     return data['orderId'] as String;
   }

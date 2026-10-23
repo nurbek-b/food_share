@@ -25,14 +25,22 @@ class AppConstants {
     allRadiusMeters,
   ];
 
+  /// Default radius of the map tab (the circle drawn around the user).
+  static const double defaultMapRadiusMeters = 5000;
+
   static const int commentsPageSize = 50;
 
+  /// Dish types, in the order shown in the feed filter and the dish form.
   static const List<String> batchCategories = [
-    'main',
-    'dessert',
+    'first',
+    'second',
     'snack',
+    'soup',
+    'salad',
+    'pastry',
+    'cake',
     'drink',
-    'other',
+    'dessert',
   ];
 
   /// Freshness thresholds — see FreshnessCalculator for how these map to

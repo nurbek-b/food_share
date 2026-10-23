@@ -43,7 +43,7 @@
   "verify": "Подтвердить",
   "noBatchesNearby": "Поблизости пока нет предложений — загляните позже!",
   "availableOnly": "Только доступные",
-  "radiusKm": "{value} км",
+  "radiusKm": "{value} м",
   "@radiusKm": {
     "placeholders": {
       "value": {
@@ -573,5 +573,274 @@
   "appLockSubtitle": "Запрашивать при открытии приложения",
   "appLockReason": "Подтвердите, что это вы, чтобы открыть Koshuna",
   "appLockUnlock": "Разблокировать",
-  "appLockLocked": "Приложение заблокировано"
+  "appLockLocked": "Приложение заблокировано",
+  "deliverySwitch": "С доставкой",
+  "deliverySwitchHint": "Если выключено — только самовывоз",
+  "deliveryRadiusLabel": "Радиус доставки",
+  "deliveryRadiusSuffix": "м",
+  "deliveryRadiusError": "Укажите радиус от 100 до 30000 м",
+  "deliveryPickupOnly": "Самовывоз",
+  "deliveryUpTo": "Доставка до {km}",
+  "@deliveryUpTo": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "ingredientsLabel": "Состав / ингредиенты",
+  "ingredientsError": "Укажите состав (от 3 символов)",
+  "portionGramsLabel": "Порция, г",
+  "portionGramsError": "Вес порции: 10–5000 г",
+  "caloriesLabel": "Ккал на 100 г",
+  "caloriesError": "От 1 до 900 ккал",
+  "dietaryTitle": "Диетические метки",
+  "allergensTitle": "Аллергены (содержит)",
+  "tagHalal": "Халяль",
+  "tagVegetarian": "Вегетарианское",
+  "tagVegan": "Веганское",
+  "tagGlutenFree": "Без глютена",
+  "tagLactoseFree": "Без лактозы",
+  "tagSugarFree": "Без сахара",
+  "allergenGluten": "Глютен",
+  "allergenMilk": "Молоко",
+  "allergenEggs": "Яйца",
+  "allergenNuts": "Орехи",
+  "allergenPeanuts": "Арахис",
+  "allergenFish": "Рыба",
+  "allergenShellfish": "Морепродукты",
+  "allergenSoy": "Соя",
+  "allergenSesame": "Кунжут",
+  "addonsTitle": "Дополнения",
+  "addonsHint": "Например: сметана, сухарики",
+  "addonName": "Название",
+  "addonPrice": "Цена",
+  "addonAdd": "Добавить дополнение",
+  "addonError": "Укажите название и цену дополнения",
+  "readyAt": "Будет готово",
+  "portionView": "Порция",
+  "gramsUnit": "г",
+  "ingredientsView": "Состав",
+  "caloriesView": "{kcal} ккал на 100 г",
+  "@caloriesView": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      }
+    }
+  },
+  "caloriesPerPortion": "≈ {kcal} ккал на порцию",
+  "@caloriesPerPortion": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      }
+    }
+  },
+  "packagingNotice": "Цена должна включать стоимость тары (контейнер, пакет, коробка). Покупатель платит только указанную цену.",
+  "packagingConfirm": "Я учёл(а) стоимость тары в цене",
+  "packagingRequired": "Подтвердите, что цена включает тару",
+  "fulfillmentPickup": "Самовывоз",
+  "fulfillmentDelivery": "Доставка",
+  "deliveryAddressLabel": "Адрес доставки",
+  "deliveryAddressChoose": "Выбрать адрес на карте",
+  "deliveryAddressRequired": "Укажите адрес доставки",
+  "deliveryDistance": "{km} от продавца",
+  "@deliveryDistance": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "deliveryOutOfRange": "Адрес вне радиуса доставки (до {km})",
+  "@deliveryOutOfRange": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "orderDeliveryTo": "Доставка по адресу",
+  "orderPickupLabel": "Самовывоз",
+  "orderAddonsTotal": "Дополнения",
+  "deliveryFeeLabel": "Стоимость доставки",
+  "deliveryFree": "бесплатно",
+  "editPhotoRequired": "Нужно хотя бы одно фото",
+  "editQuantityLabel": "Порций всего",
+  "editQuantityHint": "Уже заказано или продано: {n}",
+  "@editQuantityHint": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "editQuantityError": "От {n} до 500",
+  "@editQuantityError": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "editPickupUnchanged": "Не менять (нажмите, чтобы выбрать новый)",
+  "dishStatusTitle": "Статус блюда",
+  "stageScheduled": "Запланировано",
+  "stageCooking": "Готовится",
+  "stageReady": "Готово",
+  "stageSoldOut": "Распродано",
+  "stagePaused": "Продавец приостановил продажу",
+  "stageActionCooking": "Начал готовить",
+  "stageActionReady": "Готово — можно забирать",
+  "stageActionSoldOut": "Всё раздал",
+  "stageBack": "Вернуть на этап «{name}»",
+  "@stageBack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifBatchCooking": "Продавец начал готовить: {title}",
+  "@notifBatchCooking": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "notifBatchReady": "Готово, можно забирать: {title}",
+  "@notifBatchReady": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "repeatDish": "Повторить прошлое блюдо",
+  "repeatDishTitle": "Выберите блюдо",
+  "repeatDishEmpty": "У вас пока нет опубликованных блюд",
+  "photoRequiredHint": "Нужно хотя бы одно фото. Блюдо ещё не готово? Сфотографируйте кухню или ингредиенты: покажите, где и из чего вы готовите. Фото готового блюда добавите позже.",
+  "photoRequiredError": "Добавьте хотя бы одно фото: кухни, ингредиентов или блюда",
+  "photoPlaceholderText": "Фото появится, когда блюдо приготовят",
+  "readyPhotoTitle": "Добавьте фото готового блюда",
+  "readyPhotoBody": "Сейчас в карточке фото кухни или ингредиентов. Добавьте фото готового блюда: покупатели охотнее заказывают, когда видят результат.",
+  "readyPhotoAdd": "Добавить фото",
+  "readyPhotoLater": "Позже",
+  "stageEta": "Примерно будет готово: {time}",
+  "@stageEta": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "stageEtaLate": "Ожидалось к {time}, продавец ещё готовит",
+  "@stageEtaLate": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "etaChange": "Изменить время готовности",
+  "etaSheetTitle": "Когда примерно будет готово?",
+  "etaIn15": "Через 15 минут",
+  "etaIn30": "Через 30 минут",
+  "etaIn1h": "Через 1 час",
+  "etaIn2h": "Через 2 часа",
+  "etaPick": "Выбрать время",
+  "etaSkip": "Пропустить",
+  "notifBatchEta": "Новое время готовности {time}: {title}",
+  "@notifBatchEta": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "notifBatchEtaDue": "Время готовности прошло. Отметьте статус: {title}",
+  "@notifBatchEtaDue": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "categoryFirst": "Первое",
+  "categorySecond": "Второе",
+  "categorySoup": "Суп",
+  "categorySalad": "Салат",
+  "categoryPastry": "Выпечка",
+  "categoryCake": "Торт",
+  "dishType": "Тип блюда",
+  "dishTypeRequired": "Выберите тип блюда",
+  "filterStatusAll": "Все статусы",
+  "filterStatusPaused": "Приостановлено",
+  "distanceM": "{value} м",
+  "@distanceM": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "distanceKm": "{value} км",
+  "@distanceKm": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "follow": "Подписаться",
+  "followingBtn": "Вы подписаны",
+  "unfollow": "Отписаться",
+  "followersCount": "Подписчиков: {count}",
+  "@followersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "followingTitle": "Подписки",
+  "noFollowing": "Вы пока ни на кого не подписаны. Откройте профиль продавца и нажмите «Подписаться».",
+  "manageFollowing": "Управление подписками",
+  "followingFeedEmpty": "У продавцов, на которых вы подписаны, пока нет свежих блюд.",
+  "followingFeedHint": "Вы пока ни на кого не подписаны. Пока показываем популярное рядом: подпишитесь на продавцов, и здесь появятся их блюда.",
+  "notifNewFollower": "{name} подписался на вас",
+  "@notifNewFollower": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifFollowedNewDish": "{seller} добавил новое блюдо: {title}",
+  "@notifFollowedNewDish": {
+    "placeholders": {
+      "seller": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "notifBatchDelayed": "Блюдо задерживается, продавец ещё готовит: {title}",
+  "@notifBatchDelayed": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "orderFoodResponsibilityNote": "Состав и аллергены уточняйте у продавца в чате. За качество и безопасность блюда отвечает продавец.",
+  "feedEmptyHint": "Как только соседи опубликуют блюда, они появятся здесь.",
+  "feedEmptyRefresh": "Обновить"
 }

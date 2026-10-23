@@ -6,6 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/constants/app_constants.dart';
 import '../../core/constants/firestore_paths.dart';
+import '../../core/services/analytics_service.dart';
 import '../../l10n/l10n.dart';
 import '../../shared/widgets/app_primary_button.dart';
 import 'legal_texts.dart';
@@ -16,6 +17,7 @@ class RulesPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final lang = Localizations.localeOf(context).languageCode;
     return DefaultTabController(
       length: 2,
       child: Scaffold(
@@ -28,10 +30,10 @@ class RulesPage extends StatelessWidget {
             ],
           ),
         ),
-        body: const TabBarView(
+        body: TabBarView(
           children: [
-            _TextScroll(LegalTexts.rules),
-            _TextScroll(LegalTexts.privacy),
+            _TextScroll(LegalTexts.rulesFor(lang)),
+            _TextScroll(LegalTexts.privacyFor(lang)),
           ],
         ),
       ),
@@ -140,6 +142,9 @@ class _ConsentPageState extends State<ConsentPage> {
       // The local flag is enough to continue; the server record is retried
       // implicitly the next time the profile is saved.
     }
+    Analytics.event(AnalyticsEvents.consentAccepted);
+    // From here on events are linked to this user.
+    Analytics.identify(widget.userId);
     if (mounted) context.pop();
   }
 

@@ -38,7 +38,7 @@ class FirebaseAuthService {
       verificationFailed: (e) {
         AppLogger.error(
           'FirebaseAuth.verifyPhoneNumber',
-          e.message ?? 'Verification failed',
+          '${e.code}: ${e.message ?? 'Verification failed'}',
         );
         onError(ErrorMapper.userMessage(e));
       },
@@ -71,7 +71,7 @@ class FirebaseAuthService {
     } on FirebaseAuthException catch (e) {
       AppLogger.error(
         'FirebaseAuth.signInWithCredential(phone)',
-        e.message ?? 'Invalid code',
+        '${e.code}: ${e.message ?? 'Invalid code'}',
       );
       throw AuthException(e.message ?? 'Invalid code', e.code);
     }

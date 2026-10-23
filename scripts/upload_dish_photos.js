@@ -34,6 +34,9 @@ const KEYS = [
   ['медовик', 'medovik'],
   ['пирожки', 'pirozhki'],
   ['пирожок', 'pirozhki'],
+  ['машкичири', 'mashkichiri'],
+  ['кичири', 'mashkichiri'],
+  ['маш', 'mashkichiri'],
 ];
 
 admin.initializeApp({ projectId: 'food-share-260e6', storageBucket: BUCKET });

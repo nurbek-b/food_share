@@ -27,6 +27,11 @@ class OrderModel extends OrderEntity {
     super.endReason,
     super.lastMessageText,
     super.lastMessageAt,
+    super.fulfillment,
+    super.deliveryAddress,
+    super.deliveryDistanceKm,
+    super.addons,
+    super.deliveryFee,
   });
 
   static DateTime? _date(Object? raw) => raw is Timestamp ? raw.toDate() : null;
@@ -56,6 +61,14 @@ class OrderModel extends OrderEntity {
       createdAt: _date(json['createdAt']) ?? DateTime.now(),
       lastMessageText: json['lastMessageText'] as String?,
       lastMessageAt: _date(json['lastMessageAt']),
+      fulfillment: json['fulfillment'] as String? ?? 'pickup',
+      deliveryAddress: json['deliveryAddress'] as String?,
+      deliveryDistanceKm: (json['deliveryDistanceKm'] as num?)?.toDouble(),
+      deliveryFee: (json['deliveryFee'] as num?)?.toInt() ?? 0,
+      addons: ((json['addons'] as List?) ?? const [])
+          .whereType<Map>()
+          .map((m) => OrderAddon.fromJson(Map<String, dynamic>.from(m)))
+          .toList(),
     );
   }
 }

@@ -2,7 +2,7 @@ name: food_share
 description: "Neighbourhood homemade-food social marketplace — feed-first discovery, batch-based pre-selling, trust-first seller profiles."
 publish_to: 'none'
 
-version: 1.0.0+1
+version: 1.0.0+3
 
 environment:
   sdk: ^3.11.0
@@ -27,6 +27,8 @@ dependencies:
   firebase_storage: ^12.3.6
   cloud_functions: ^5.1.6
   firebase_messaging: ^15.1.5
+  firebase_analytics: ^11.3.6
+  firebase_crashlytics: ^4.2.0
 
   # Navigation
   go_router: ^14.6.2
@@ -73,3 +75,7 @@ flutter:
     - family: Nunito
       fonts:
         - asset: assets/fonts/Nunito-Variable.ttf
+
+
+#  scripts/build_android.sh    # → build/app/outputs/bundle/release/app-release.aab
+#  scripts/build_ios.sh        # → build/ios/ipa/*.ipa

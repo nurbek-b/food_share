@@ -6,9 +6,11 @@
     "seed": "node seed_data.js",
     "seed:real": "node seed_data.js --real",
     "clear": "node clear_data.js",
-    "clear:real": "node clear_data.js --real"
+    "clear:real": "node clear_data.js --real",
+    "optimize-images": "node optimize_storage_images.js"
   },
   "dependencies": {
-    "firebase-admin": "^12.6.0"
+    "firebase-admin": "^12.6.0",
+    "sharp": "^0.33.5"
   }
 }

@@ -121,7 +121,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String radiusKm(String value) {
-    return '$value км';
+    return '$value м';
   }
 
   @override
@@ -1044,4 +1044,422 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get appLockLocked => 'Приложение заблокировано';
+
+  @override
+  String get deliverySwitch => 'С доставкой';
+
+  @override
+  String get deliverySwitchHint => 'Если выключено — только самовывоз';
+
+  @override
+  String get deliveryRadiusLabel => 'Радиус доставки';
+
+  @override
+  String get deliveryRadiusSuffix => 'м';
+
+  @override
+  String get deliveryRadiusError => 'Укажите радиус от 100 до 30000 м';
+
+  @override
+  String get deliveryPickupOnly => 'Самовывоз';
+
+  @override
+  String deliveryUpTo(String km) {
+    return 'Доставка до $km';
+  }
+
+  @override
+  String get ingredientsLabel => 'Состав / ингредиенты';
+
+  @override
+  String get ingredientsError => 'Укажите состав (от 3 символов)';
+
+  @override
+  String get portionGramsLabel => 'Порция, г';
+
+  @override
+  String get portionGramsError => 'Вес порции: 10–5000 г';
+
+  @override
+  String get caloriesLabel => 'Ккал на 100 г';
+
+  @override
+  String get caloriesError => 'От 1 до 900 ккал';
+
+  @override
+  String get dietaryTitle => 'Диетические метки';
+
+  @override
+  String get allergensTitle => 'Аллергены (содержит)';
+
+  @override
+  String get tagHalal => 'Халяль';
+
+  @override
+  String get tagVegetarian => 'Вегетарианское';
+
+  @override
+  String get tagVegan => 'Веганское';
+
+  @override
+  String get tagGlutenFree => 'Без глютена';
+
+  @override
+  String get tagLactoseFree => 'Без лактозы';
+
+  @override
+  String get tagSugarFree => 'Без сахара';
+
+  @override
+  String get allergenGluten => 'Глютен';
+
+  @override
+  String get allergenMilk => 'Молоко';
+
+  @override
+  String get allergenEggs => 'Яйца';
+
+  @override
+  String get allergenNuts => 'Орехи';
+
+  @override
+  String get allergenPeanuts => 'Арахис';
+
+  @override
+  String get allergenFish => 'Рыба';
+
+  @override
+  String get allergenShellfish => 'Морепродукты';
+
+  @override
+  String get allergenSoy => 'Соя';
+
+  @override
+  String get allergenSesame => 'Кунжут';
+
+  @override
+  String get addonsTitle => 'Дополнения';
+
+  @override
+  String get addonsHint => 'Например: сметана, сухарики';
+
+  @override
+  String get addonName => 'Название';
+
+  @override
+  String get addonPrice => 'Цена';
+
+  @override
+  String get addonAdd => 'Добавить дополнение';
+
+  @override
+  String get addonError => 'Укажите название и цену дополнения';
+
+  @override
+  String get readyAt => 'Будет готово';
+
+  @override
+  String get portionView => 'Порция';
+
+  @override
+  String get gramsUnit => 'г';
+
+  @override
+  String get ingredientsView => 'Состав';
+
+  @override
+  String caloriesView(String kcal) {
+    return '$kcal ккал на 100 г';
+  }
+
+  @override
+  String caloriesPerPortion(String kcal) {
+    return '≈ $kcal ккал на порцию';
+  }
+
+  @override
+  String get packagingNotice =>
+      'Цена должна включать стоимость тары (контейнер, пакет, коробка). Покупатель платит только указанную цену.';
+
+  @override
+  String get packagingConfirm => 'Я учёл(а) стоимость тары в цене';
+
+  @override
+  String get packagingRequired => 'Подтвердите, что цена включает тару';
+
+  @override
+  String get fulfillmentPickup => 'Самовывоз';
+
+  @override
+  String get fulfillmentDelivery => 'Доставка';
+
+  @override
+  String get deliveryAddressLabel => 'Адрес доставки';
+
+  @override
+  String get deliveryAddressChoose => 'Выбрать адрес на карте';
+
+  @override
+  String get deliveryAddressRequired => 'Укажите адрес доставки';
+
+  @override
+  String deliveryDistance(String km) {
+    return '$km от продавца';
+  }
+
+  @override
+  String deliveryOutOfRange(String km) {
+    return 'Адрес вне радиуса доставки (до $km)';
+  }
+
+  @override
+  String get orderDeliveryTo => 'Доставка по адресу';
+
+  @override
+  String get orderPickupLabel => 'Самовывоз';
+
+  @override
+  String get orderAddonsTotal => 'Дополнения';
+
+  @override
+  String get deliveryFeeLabel => 'Стоимость доставки';
+
+  @override
+  String get deliveryFree => 'бесплатно';
+
+  @override
+  String get editPhotoRequired => 'Нужно хотя бы одно фото';
+
+  @override
+  String get editQuantityLabel => 'Порций всего';
+
+  @override
+  String editQuantityHint(String n) {
+    return 'Уже заказано или продано: $n';
+  }
+
+  @override
+  String editQuantityError(String n) {
+    return 'От $n до 500';
+  }
+
+  @override
+  String get editPickupUnchanged => 'Не менять (нажмите, чтобы выбрать новый)';
+
+  @override
+  String get dishStatusTitle => 'Статус блюда';
+
+  @override
+  String get stageScheduled => 'Запланировано';
+
+  @override
+  String get stageCooking => 'Готовится';
+
+  @override
+  String get stageReady => 'Готово';
+
+  @override
+  String get stageSoldOut => 'Распродано';
+
+  @override
+  String get stagePaused => 'Продавец приостановил продажу';
+
+  @override
+  String get stageActionCooking => 'Начал готовить';
+
+  @override
+  String get stageActionReady => 'Готово — можно забирать';
+
+  @override
+  String get stageActionSoldOut => 'Всё раздал';
+
+  @override
+  String stageBack(String name) {
+    return 'Вернуть на этап «$name»';
+  }
+
+  @override
+  String notifBatchCooking(String title) {
+    return 'Продавец начал готовить: $title';
+  }
+
+  @override
+  String notifBatchReady(String title) {
+    return 'Готово, можно забирать: $title';
+  }
+
+  @override
+  String get repeatDish => 'Повторить прошлое блюдо';
+
+  @override
+  String get repeatDishTitle => 'Выберите блюдо';
+
+  @override
+  String get repeatDishEmpty => 'У вас пока нет опубликованных блюд';
+
+  @override
+  String get photoRequiredHint =>
+      'Нужно хотя бы одно фото. Блюдо ещё не готово? Сфотографируйте кухню или ингредиенты: покажите, где и из чего вы готовите. Фото готового блюда добавите позже.';
+
+  @override
+  String get photoRequiredError =>
+      'Добавьте хотя бы одно фото: кухни, ингредиентов или блюда';
+
+  @override
+  String get photoPlaceholderText => 'Фото появится, когда блюдо приготовят';
+
+  @override
+  String get readyPhotoTitle => 'Добавьте фото готового блюда';
+
+  @override
+  String get readyPhotoBody =>
+      'Сейчас в карточке фото кухни или ингредиентов. Добавьте фото готового блюда: покупатели охотнее заказывают, когда видят результат.';
+
+  @override
+  String get readyPhotoAdd => 'Добавить фото';
+
+  @override
+  String get readyPhotoLater => 'Позже';
+
+  @override
+  String stageEta(String time) {
+    return 'Примерно будет готово: $time';
+  }
+
+  @override
+  String stageEtaLate(String time) {
+    return 'Ожидалось к $time, продавец ещё готовит';
+  }
+
+  @override
+  String get etaChange => 'Изменить время готовности';
+
+  @override
+  String get etaSheetTitle => 'Когда примерно будет готово?';
+
+  @override
+  String get etaIn15 => 'Через 15 минут';
+
+  @override
+  String get etaIn30 => 'Через 30 минут';
+
+  @override
+  String get etaIn1h => 'Через 1 час';
+
+  @override
+  String get etaIn2h => 'Через 2 часа';
+
+  @override
+  String get etaPick => 'Выбрать время';
+
+  @override
+  String get etaSkip => 'Пропустить';
+
+  @override
+  String notifBatchEta(String time, String title) {
+    return 'Новое время готовности $time: $title';
+  }
+
+  @override
+  String notifBatchEtaDue(String title) {
+    return 'Время готовности прошло. Отметьте статус: $title';
+  }
+
+  @override
+  String get categoryFirst => 'Первое';
+
+  @override
+  String get categorySecond => 'Второе';
+
+  @override
+  String get categorySoup => 'Суп';
+
+  @override
+  String get categorySalad => 'Салат';
+
+  @override
+  String get categoryPastry => 'Выпечка';
+
+  @override
+  String get categoryCake => 'Торт';
+
+  @override
+  String get dishType => 'Тип блюда';
+
+  @override
+  String get dishTypeRequired => 'Выберите тип блюда';
+
+  @override
+  String get filterStatusAll => 'Все статусы';
+
+  @override
+  String get filterStatusPaused => 'Приостановлено';
+
+  @override
+  String distanceM(String value) {
+    return '$value м';
+  }
+
+  @override
+  String distanceKm(String value) {
+    return '$value км';
+  }
+
+  @override
+  String get follow => 'Подписаться';
+
+  @override
+  String get followingBtn => 'Вы подписаны';
+
+  @override
+  String get unfollow => 'Отписаться';
+
+  @override
+  String followersCount(int count) {
+    return 'Подписчиков: $count';
+  }
+
+  @override
+  String get followingTitle => 'Подписки';
+
+  @override
+  String get noFollowing =>
+      'Вы пока ни на кого не подписаны. Откройте профиль продавца и нажмите «Подписаться».';
+
+  @override
+  String get manageFollowing => 'Управление подписками';
+
+  @override
+  String get followingFeedEmpty =>
+      'У продавцов, на которых вы подписаны, пока нет свежих блюд.';
+
+  @override
+  String get followingFeedHint =>
+      'Вы пока ни на кого не подписаны. Пока показываем популярное рядом: подпишитесь на продавцов, и здесь появятся их блюда.';
+
+  @override
+  String notifNewFollower(String name) {
+    return '$name подписался на вас';
+  }
+
+  @override
+  String notifFollowedNewDish(String seller, String title) {
+    return '$seller добавил новое блюдо: $title';
+  }
+
+  @override
+  String notifBatchDelayed(String title) {
+    return 'Блюдо задерживается, продавец ещё готовит: $title';
+  }
+
+  @override
+  String get orderFoodResponsibilityNote =>
+      'Состав и аллергены уточняйте у продавца в чате. За качество и безопасность блюда отвечает продавец.';
+
+  @override
+  String get feedEmptyHint =>
+      'Как только соседи опубликуют блюда, они появятся здесь.';
+
+  @override
+  String get feedEmptyRefresh => 'Обновить';
 }

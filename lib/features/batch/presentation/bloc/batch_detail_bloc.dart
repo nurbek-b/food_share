@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/services/analytics_service.dart';
 import '../../domain/entities/batch_entity.dart';
 import '../../domain/entities/comment_entity.dart';
 import '../../domain/usecases/batch_usecases.dart';
@@ -49,6 +50,7 @@ class BatchDetailBloc extends Bloc<BatchDetailEvent, BatchDetailState> {
   }
 
   void _onStarted(BatchDetailStarted event, Emitter<BatchDetailState> emit) {
+    Analytics.event(AnalyticsEvents.dishOpened, {'batch_id': event.batchId});
     _batchSub?.cancel();
     _commentsSub?.cancel();
     _likeSub?.cancel();
@@ -86,6 +88,9 @@ class BatchDetailBloc extends Bloc<BatchDetailEvent, BatchDetailState> {
       authorName: event.authorName,
       authorPhotoUrl: event.authorPhotoUrl,
     );
+    if (result.isRight()) {
+      Analytics.event(AnalyticsEvents.dishCommentAdded, {'batch_id': batch.id});
+    }
     result.fold(
       (failure) => emit(
         state.copyWith(
@@ -103,6 +108,7 @@ class BatchDetailBloc extends Bloc<BatchDetailEvent, BatchDetailState> {
   ) async {
     final batch = state.batch;
     if (batch == null) return;
+    Analytics.event(AnalyticsEvents.dishLikeToggled, {'batch_id': batch.id});
     await toggleLike(batchId: batch.id, userId: event.userId);
   }
 

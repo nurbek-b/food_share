@@ -10,7 +10,14 @@ class CreateOrder {
   Future<Either<Failure, String>> call({
     required String batchId,
     required int quantity,
-  }) => repository.createOrder(batchId: batchId, quantity: quantity);
+    List<OrderAddon> addons = const [],
+    OrderDelivery? delivery,
+  }) => repository.createOrder(
+    batchId: batchId,
+    quantity: quantity,
+    addons: addons,
+    delivery: delivery,
+  );
 }
 
 class AcceptOrder {

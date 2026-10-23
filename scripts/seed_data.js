@@ -61,12 +61,12 @@ const BUYERS = [
 ];
 
 const BATCH_TEMPLATES = [
-  { title: 'Плов с говядиной', category: 'main', price: 250, qty: 8, seller: 0 },
-  { title: 'Манты (6 шт.)', category: 'main', price: 300, qty: 10, seller: 0 },
-  { title: 'Лагман домашний', category: 'main', price: 220, qty: 6, seller: 1 },
-  { title: 'Самса с мясом', category: 'snack', price: 80, qty: 20, seller: 1 },
-  { title: 'Медовик', category: 'dessert', price: 150, qty: 10, seller: 2 },
-  { title: 'Пирожки с картошкой', category: 'snack', price: 40, qty: 25, seller: 2 },
+  { title: 'Плов с говядиной', category: 'second', price: 250, qty: 8, seller: 0 },
+  { title: 'Манты (6 шт.)', category: 'second', price: 300, qty: 10, seller: 0 },
+  { title: 'Лагман домашний', category: 'first', price: 220, qty: 6, seller: 1 },
+  { title: 'Самса с мясом', category: 'pastry', price: 80, qty: 20, seller: 1 },
+  { title: 'Медовик', category: 'cake', price: 150, qty: 10, seller: 2 },
+  { title: 'Пирожки с картошкой', category: 'pastry', price: 40, qty: 25, seller: 2 },
 ];
 
 const PHONES = {

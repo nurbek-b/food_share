@@ -24,7 +24,8 @@ import '../../features/chat/chat_list_page.dart';
 import '../../features/legal/legal_pages.dart';
 import '../../features/chat/chat_page.dart';
 import '../../features/safety/blocked_users_page.dart';
-import '../../features/safety/favorites_page.dart';
+import '../../features/follow/following_page.dart';
+import '../../features/follow/following_feed_page.dart';
 import '../../features/settings/settings_page.dart';
 import '../../features/order/presentation/bloc/order_detail_bloc.dart';
 import '../../features/order/presentation/pages/cart_page.dart';
@@ -40,6 +41,7 @@ import '../../features/profile/presentation/pages/profile_page.dart';
 import '../../features/profile/presentation/pages/seller_profile_page.dart';
 import '../../shared/widgets/main_shell.dart';
 import '../../shared/widgets/splash_page.dart';
+import '../services/analytics_service.dart';
 import '../utils/app_logger.dart';
 
 /// Top-level navigation graph. Redirect logic gates everything on
@@ -57,17 +59,21 @@ GoRouter buildAppRouter(AuthBloc authBloc) {
       final location = state.matchedLocation;
       AppLogger.page(location);
 
+      final String? to;
       if (status == AuthStatus.unknown) {
-        return location == '/splash' ? null : '/splash';
+        to = location == '/splash' ? null : '/splash';
+      } else if (status == AuthStatus.unauthenticated) {
+        to = location == '/login' ? null : '/login';
+      } else if (location == '/splash' || location == '/login') {
+        // Authenticated — keep users off splash/login.
+        to = '/';
+      } else {
+        to = null;
       }
-      if (status == AuthStatus.unauthenticated) {
-        return location == '/login' ? null : '/login';
-      }
-      // Authenticated — keep users off splash/login.
-      if (location == '/splash' || location == '/login') {
-        return '/';
-      }
-      return null;
+      // Only a screen the user actually lands on counts as a screen view;
+      // `fullPath` is the route pattern (/batch/:id), never a concrete id.
+      if (to == null) Analytics.screen(state.fullPath ?? location);
+      return to;
     },
     routes: [
       GoRoute(path: '/splash', builder: (context, state) => const SplashPage()),
@@ -91,11 +97,16 @@ GoRouter buildAppRouter(AuthBloc authBloc) {
           StatefulShellBranch(
             routes: [
               GoRoute(
-                path: '/map',
-                builder: (context, state) => BlocProvider(
-                  create: (_) => sl<MapBloc>(),
-                  child: const MapPage(),
-                ),
+                path: '/subscriptions',
+                builder: (context, state) => const FollowingFeedPage(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/chats',
+                builder: (context, state) => const ChatListPage(),
               ),
             ],
           ),
@@ -161,9 +172,11 @@ GoRouter buildAppRouter(AuthBloc authBloc) {
         path: '/consent',
         builder: (context, state) => ConsentPage(userId: state.extra as String),
       ),
+      // Map: opened from the icon on the feed (no longer a tab).
       GoRoute(
-        path: '/chats',
-        builder: (context, state) => const ChatListPage(),
+        path: '/map',
+        builder: (context, state) =>
+            BlocProvider(create: (_) => sl<MapBloc>(), child: const MapPage()),
       ),
       GoRoute(
         path: '/chat/:id',
@@ -179,8 +192,8 @@ GoRouter buildAppRouter(AuthBloc authBloc) {
         builder: (context, state) => const DeleteAccountPage(),
       ),
       GoRoute(
-        path: '/favorites',
-        builder: (context, state) => const FavoritesPage(),
+        path: '/following',
+        builder: (context, state) => const FollowingPage(),
       ),
       GoRoute(
         path: '/blocked',

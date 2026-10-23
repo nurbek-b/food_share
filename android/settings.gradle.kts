@@ -25,6 +25,8 @@ plugins {
     // steps; that file is gitignored and must be downloaded per-developer
     // from the Firebase console).
     id("com.google.gms.google-services") version "4.4.2" apply false
+    // Crashlytics: uploads the R8 mapping file so Android stack traces are readable.
+    id("com.google.firebase.crashlytics") version "3.0.2" apply false
 }
 
 include(":app")

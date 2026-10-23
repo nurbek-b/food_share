@@ -44,6 +44,15 @@ Written by: `AuthRemoteDataSourceImpl` (client, owner-only) and
 | `cookedAt` | timestamp | stamped when status -> `available` |
 | `availabilityTime` | timestamp | seller's planned ready time |
 | `pickupStart`, `pickupEnd` | timestamp | pickup window (end defaults to start + 2 h) |
+| `deliveryAvailable` | bool | seller offers delivery (default `false` = pickup only) |
+| `deliveryRadiusKm` | number? | delivery radius in km (0.1–30); `null` when no delivery |
+| `deliveryFee` | int | delivery price in сом (0 = free) |
+| `ingredients` | string | composition (3–300 chars) |
+| `portionGrams` | int | portion weight, g |
+| `caloriesPer100g` | int? | kcal per 100 g |
+| `dietaryTags` | string[] | halal, vegetarian, vegan, glutenFree, lactoseFree, sugarFree |
+| `allergens` | string[] | gluten, milk, eggs, nuts, peanuts, fish, shellfish, soy, sesame |
+| `addons` | {name, price}[] | optional extras (max 5) |
 | `latitude`, `longitude`, `geohash` | number, number, string | seller's location at publish time |
 | `geoPrefixes` | string[] | geohash prefixes of length 3..6 (`GeohashService.feedPrefixes`); the paged feed queries it with `array-contains-any`. Batches without it do not appear in the feed — run `scripts/backfill_geo_prefixes.js` for old data |
 | `buildingId` | string? | |
@@ -91,6 +100,11 @@ presses "Иду"; nobody else can read it before that.
 | `goDeadline` | timestamp? | 15 min after acceptance |
 | `pickupStart`, `pickupEnd`, `autoCompleteAt` | timestamp | auto-complete = pickupEnd + 2 h |
 | `pickupPlace` | string? | `null` until "Иду" |
+| `fulfillment` | `pickup`\|`delivery` | how the buyer receives the order |
+| `deliveryAddress`, `deliveryLat`, `deliveryLng`, `deliveryDistanceKm` | string?/number? | buyer address for delivery (checked server-side against the batch radius) |
+| `addons` | {name, price, count}[] | selected extras, priced from the batch |
+| `addonsTotal` | number | sum of addons; `totalPrice = unitPrice*quantity + addonsTotal` |
+| `deliveryFee` | int | delivery price charged (copied from the batch); included in `totalPrice` |
 | `paymentMethod` | `cash_on_pickup` | |
 | `declineReason`, `endReason` | string? | |
 | `createdAt`, `updatedAt`, `completedAt` | timestamp | |
@@ -102,6 +116,14 @@ Written exclusively by Cloud Functions. Readable by buyer and seller.
 `{ name, createdAt }`. Private to the blocking user. The client hides the
 blocked seller's dishes in feed and map; `createOrder` rejects a buyer the
 seller has blocked.
+
+## `follows/{followerId}_{sellerId}`
+
+`{ followerId, sellerId, sellerName, createdAt }`. Anyone can follow anyone
+except themselves (rules check `sellerId != auth.uid` and the doc id). Followers
+are counted with an aggregate query on `sellerId`; "my follows" is a query on
+`followerId`. Replaces the old `users/{uid}/favorites` hearts (see
+`scripts/migrate_favorites_to_follows.js`).
 
 ## `reports/{reportId}`
 

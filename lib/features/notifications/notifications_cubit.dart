@@ -10,6 +10,8 @@ class AppNotification {
   final String id;
   final String type;
   final String orderId;
+  final String batchId;
+  final String followerId;
   final String batchTitle;
   final String body;
   final bool read;
@@ -19,6 +21,8 @@ class AppNotification {
     required this.id,
     required this.type,
     required this.orderId,
+    this.batchId = '',
+    this.followerId = '',
     required this.batchTitle,
     this.body = '',
     required this.read,
@@ -34,6 +38,8 @@ class AppNotification {
       id: d.id,
       type: m['type'] as String? ?? '',
       orderId: m['orderId'] as String? ?? '',
+      batchId: m['batchId'] as String? ?? '',
+      followerId: m['followerId'] as String? ?? '',
       batchTitle: m['batchTitle'] as String? ?? '',
       body: m['body'] as String? ?? '',
       read: m['read'] as bool? ?? false,
@@ -75,6 +81,27 @@ class NotificationsCubit extends Cubit<List<AppNotification>> {
       .collection(FirestorePaths.notifications)
       .doc(id)
       .update({'read': true});
+
+  /// Unread chat messages (one notification per message).
+  int get unreadChats =>
+      state.where((n) => !n.read && n.type == 'chat_message').length;
+
+  /// Opening a chat marks its message notifications as read.
+  Future<void> markChatRead(String orderId) async {
+    final mine = state
+        .where(
+          (n) => !n.read && n.type == 'chat_message' && n.orderId == orderId,
+        )
+        .toList();
+    if (mine.isEmpty) return;
+    final batch = _fs.batch();
+    for (final n in mine) {
+      batch.update(_fs.collection(FirestorePaths.notifications).doc(n.id), {
+        'read': true,
+      });
+    }
+    await batch.commit();
+  }
 
   Future<void> markAllRead() async {
     final batch = _fs.batch();

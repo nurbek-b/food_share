@@ -4,6 +4,7 @@ import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/services/analytics_service.dart';
 import '../../domain/entities/user_entity.dart';
 import '../../domain/usecases/auth_usecases.dart';
 
@@ -40,6 +41,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     on<AuthSellerModeToggled>(_onSellerModeToggled);
     on<AuthUserRefreshed>(_onUserRefreshed, transformer: droppable());
     on<_InternalOtpSent>((event, emit) {
+      Analytics.event(AnalyticsEvents.otpSent);
       emit(state.copyWith(otpSent: true, verificationId: event.verificationId));
     });
 
@@ -69,9 +71,16 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     Emitter<AuthState> emit,
   ) async {
     emit(state.copyWith(isSubmittingPhone: true, clearError: true));
+    Analytics.event(AnalyticsEvents.otpRequested);
     final result = await sendPhoneOtp(
       phoneNumber: event.phoneNumber,
       onCodeSent: (verificationId) => add(_InternalOtpSent(verificationId)),
+    );
+    result.fold(
+      (f) => Analytics.event(AnalyticsEvents.otpRequestFailed, {
+        'kind': f.kind.name,
+      }),
+      (_) {},
     );
     result.fold(
       (failure) => emit(
@@ -92,6 +101,10 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       smsCode: event.smsCode,
     );
     result.fold(
+      (f) => Analytics.event(AnalyticsEvents.otpFailed, {'kind': f.kind.name}),
+      (_) => Analytics.event(AnalyticsEvents.loginSuccess),
+    );
+    result.fold(
       (failure) => emit(
         state.copyWith(isVerifyingOtp: false, errorMessage: failure.message),
       ),
@@ -110,6 +123,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     Emitter<AuthState> emit,
   ) async {
     _signingOut = true;
+    Analytics.event(AnalyticsEvents.logout);
     await signOut();
     _signingOut = false;
     emit(const AuthState(status: AuthStatus.unauthenticated));
@@ -121,6 +135,9 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   ) async {
     final user = state.user;
     if (user == null) return;
+    Analytics.event(AnalyticsEvents.sellerModeChanged, {
+      'role': event.isSellerMode ? 'seller' : 'buyer',
+    });
     // Optimistic update — the backend write happens in the background.
     emit(
       state.copyWith(user: _copyUserWithSellerMode(user, event.isSellerMode)),

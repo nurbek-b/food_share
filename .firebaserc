@@ -2,6 +2,17 @@
   "projects": {
     "prod": "food-share-260e6"
   },
-  "targets": {},
+  "targets": {
+    "food-share-260e6": {
+      "hosting": {
+        "app": [
+          "food-share-260e6"
+        ],
+        "cv": [
+          "nurbek-cv"
+        ]
+      }
+    }
+  },
   "etags": {}
 }

@@ -10,7 +10,14 @@ sealed class OrderEvent extends Equatable {
 class OrderRequested extends OrderEvent {
   final String batchId;
   final int quantity;
-  const OrderRequested({required this.batchId, required this.quantity});
+  final List<OrderAddon> addons;
+  final OrderDelivery? delivery;
+  const OrderRequested({
+    required this.batchId,
+    required this.quantity,
+    this.addons = const [],
+    this.delivery,
+  });
   @override
-  List<Object?> get props => [batchId, quantity];
+  List<Object?> get props => [batchId, quantity, addons, delivery];
 }

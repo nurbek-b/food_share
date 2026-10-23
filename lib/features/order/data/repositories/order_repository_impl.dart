@@ -37,7 +37,16 @@ class OrderRepositoryImpl implements OrderRepository {
   Future<Either<Failure, String>> createOrder({
     required String batchId,
     required int quantity,
-  }) => _guard(() => remote.createOrder(batchId: batchId, quantity: quantity));
+    List<OrderAddon> addons = const [],
+    OrderDelivery? delivery,
+  }) => _guard(
+    () => remote.createOrder(
+      batchId: batchId,
+      quantity: quantity,
+      addons: addons,
+      delivery: delivery,
+    ),
+  );
 
   @override
   Future<Either<Failure, void>> acceptOrder(String orderId) =>

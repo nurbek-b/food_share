@@ -9,6 +9,7 @@ import '../../core/di/injection_container.dart';
 import '../../l10n/l10n.dart';
 import '../../shared/theme/app_colors.dart';
 import '../auth/presentation/bloc/auth_bloc.dart';
+import '../notifications/notifications_cubit.dart';
 import '../order/domain/entities/order_entity.dart';
 import '../order/domain/usecases/order_usecases.dart';
 import '../order/presentation/widgets/order_status_badge.dart';
@@ -36,6 +37,12 @@ class _ChatPageState extends State<ChatPage> {
   final _controller = TextEditingController();
   final _service = sl<ChatService>();
   final List<_Unsent> _unsent = [];
+
+  @override
+  void initState() {
+    super.initState();
+    sl<NotificationsCubit>().markChatRead(widget.orderId);
+  }
 
   @override
   void dispose() {

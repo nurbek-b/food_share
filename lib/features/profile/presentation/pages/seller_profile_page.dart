@@ -14,7 +14,7 @@ import '../../../auth/presentation/bloc/auth_bloc.dart';
 import '../../../batch/domain/entities/batch_entity.dart';
 import '../../../reviews/review_widgets.dart';
 import '../../../safety/blocked_cubit.dart';
-import '../../../safety/favorites_cubit.dart';
+import '../../../follow/follow_cubit.dart';
 import '../../../safety/report_sheet.dart';
 import '../../../batch/domain/usecases/batch_usecases.dart';
 import '../../../../shared/theme/theme_context.dart';
@@ -34,6 +34,9 @@ class SellerProfilePage extends StatefulWidget {
 class _SellerProfilePageState extends State<SellerProfilePage> {
   late final Future<(UserEntity?, List<BatchEntity>)> _future;
   String? _name;
+  late final Future<(int, bool)> _followers = sl<FollowCubit>().followersInfo(
+    widget.sellerId,
+  );
 
   @override
   void initState() {
@@ -97,22 +100,6 @@ class _SellerProfilePageState extends State<SellerProfilePage> {
         title: Text(context.l10n.sellerProfile),
         actions: [
           if (context.read<AuthBloc>().state.user?.id != widget.sellerId)
-            BlocBuilder<FavoritesCubit, List<FavoriteSeller>>(
-              builder: (context, _) {
-                final fav = context.read<FavoritesCubit>().isFavorite(
-                  widget.sellerId,
-                );
-                return IconButton(
-                  tooltip: context.l10n.favoriteSellers,
-                  icon: Icon(fav ? Icons.favorite : Icons.favorite_border),
-                  onPressed: () => context.read<FavoritesCubit>().toggle(
-                    widget.sellerId,
-                    _name ?? '',
-                  ),
-                );
-              },
-            ),
-          if (context.read<AuthBloc>().state.user?.id != widget.sellerId)
             PopupMenuButton<String>(
               onSelected: (v) => _onMenu(context, v),
               itemBuilder: (_) => [
@@ -165,6 +152,11 @@ class _SellerProfilePageState extends State<SellerProfilePage> {
                             fontSize: 20,
                             fontWeight: FontWeight.w700,
                           ),
+                        ),
+                        _FollowRow(
+                          sellerId: widget.sellerId,
+                          sellerName: user.name ?? '',
+                          followers: _followers,
                         ),
                       ],
                     ),
@@ -250,6 +242,65 @@ class _SellerProfilePageState extends State<SellerProfilePage> {
           );
         },
       ),
+    );
+  }
+}
+
+/// "12 подписчиков" + the follow button (hidden on your own profile).
+class _FollowRow extends StatelessWidget {
+  final String sellerId;
+  final String sellerName;
+  final Future<(int, bool)> followers;
+  const _FollowRow({
+    required this.sellerId,
+    required this.sellerName,
+    required this.followers,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final isMe = context.read<AuthBloc>().state.user?.id == sellerId;
+    return FutureBuilder<(int, bool)>(
+      future: followers,
+      builder: (context, snap) {
+        final (total, wasMine) = snap.data ?? (0, false);
+        return BlocBuilder<FollowCubit, List<FollowedSeller>>(
+          builder: (context, _) {
+            final following = context.read<FollowCubit>().isFollowing(sellerId);
+            final count = total - (wasMine ? 1 : 0) + (following ? 1 : 0);
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const SizedBox(height: 4),
+                if (snap.hasData)
+                  Text(
+                    l10n.followersCount(count),
+                    style: TextStyle(color: context.cs.onSurfaceVariant),
+                  ),
+                if (!isMe) ...[
+                  const SizedBox(height: 8),
+                  following
+                      ? OutlinedButton(
+                          onPressed: () => context.read<FollowCubit>().toggle(
+                            sellerId,
+                            sellerName,
+                          ),
+                          child: Text(l10n.followingBtn),
+                        )
+                      : FilledButton(
+                          onPressed: () => context.read<FollowCubit>().toggle(
+                            sellerId,
+                            sellerName,
+                          ),
+                          child: Text(l10n.follow),
+                        ),
+                ],
+              ],
+            );
+          },
+        );
+      },
     );
   }
 }

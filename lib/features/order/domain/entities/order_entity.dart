@@ -64,6 +64,13 @@ class OrderEntity extends Equatable {
   final String? lastMessageText;
   final DateTime? lastMessageAt;
 
+  /// `pickup` or `delivery`; for delivery [deliveryAddress] is the buyer's.
+  final String fulfillment;
+  final String? deliveryAddress;
+  final double? deliveryDistanceKm;
+  final List<OrderAddon> addons;
+  final int deliveryFee;
+
   const OrderEntity({
     required this.id,
     required this.batchId,
@@ -88,7 +95,14 @@ class OrderEntity extends Equatable {
     this.endReason,
     this.lastMessageText,
     this.lastMessageAt,
+    this.fulfillment = 'pickup',
+    this.deliveryAddress,
+    this.deliveryDistanceKm,
+    this.addons = const [],
+    this.deliveryFee = 0,
   });
+
+  bool get isDelivery => fulfillment == 'delivery';
 
   /// The deadline the active status is currently counting down to, if any.
   DateTime? get activeDeadline => switch (status) {
@@ -122,5 +136,48 @@ class OrderEntity extends Equatable {
     createdAt,
     lastMessageText,
     lastMessageAt,
+    fulfillment,
+    deliveryAddress,
+    deliveryDistanceKm,
+    addons,
+    deliveryFee,
   ];
+}
+
+/// A selected add-on on an order (price copied from the dish at order time).
+class OrderAddon extends Equatable {
+  const OrderAddon({
+    required this.name,
+    required this.price,
+    required this.count,
+  });
+
+  final String name;
+  final int price;
+  final int count;
+
+  factory OrderAddon.fromJson(Map<String, dynamic> json) => OrderAddon(
+    name: json['name'] as String? ?? '',
+    price: (json['price'] as num?)?.toInt() ?? 0,
+    count: (json['count'] as num?)?.toInt() ?? 0,
+  );
+
+  @override
+  List<Object?> get props => [name, price, count];
+}
+
+/// Buyer's delivery address sent with an order request.
+class OrderDelivery extends Equatable {
+  const OrderDelivery({
+    required this.latitude,
+    required this.longitude,
+    required this.text,
+  });
+
+  final double latitude;
+  final double longitude;
+  final String text;
+
+  @override
+  List<Object?> get props => [latitude, longitude, text];
 }

@@ -64,6 +64,9 @@ class ChatListPage extends StatelessWidget {
                     );
                   }
                   return ListView.separated(
+                    padding: EdgeInsets.only(
+                      bottom: MediaQuery.paddingOf(context).bottom + 96,
+                    ),
                     itemCount: orders.length,
                     separatorBuilder: (_, _) => const Divider(height: 1),
                     itemBuilder: (context, i) {

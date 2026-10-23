@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nurbek Batyrzhan uulu</title>
+<meta name="description" content="Senior Flutter Developer — 6+ years in software engineering, iOS & Android, Clean Architecture, CI/CD.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<meta property="og:title" content="Nurbek Batyrzhan uulu — Senior Flutter Developer">
+<meta property="og:description" content="6+ years in software engineering. Flutter, iOS &amp; Android, Clean Architecture, CI/CD.">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://nurbek.batyrzhan.cv/">
+<link rel="canonical" href="https://nurbek.batyrzhan.cv/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a5bd8'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='17' fill='white' text-anchor='middle'%3ENB%3C/text%3E%3C/svg%3E">
+<style>
+html,body{margin:0}img{max-width:100%}
+/* Layout: one 1080px column; hero = identity + "at a glance" fact sheet side by side, then timeline, skills, projects, contact. Built for a 30-second recruiter scan. */
+:root{
+  --bg:#f6f8fb; --surface:#ffffff; --ink:#0f1a2b; --muted:#5a677a; --line:#dde3ec;
+  --accent:#0a5bd8; --accent-ink:#ffffff; --accent-soft:#e6efff; --ok:#13865b; --ok-soft:#e3f5ec;
+  --f-display:"Familjen Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --f-body:"Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --r:12px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0b111b; --surface:#121a27; --ink:#e8eef7; --muted:#97a3b6; --line:#243042;
+  --accent:#5b9bff; --accent-ink:#06101f; --accent-soft:#16264010; --ok:#43c58f; --ok-soft:#123326; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0b111b; --surface:#121a27; --ink:#e8eef7; --muted:#97a3b6; --line:#243042;
+  --accent:#5b9bff; --accent-ink:#06101f; --accent-soft:#16264010; --ok:#43c58f; --ok-soft:#123326; color-scheme:dark}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--accent-soft:#16253f}}
+:root[data-theme="dark"]{--accent-soft:#16253f}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+
+/* nav */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:10;background:var(--bg)}
+.nav{position:sticky;top:env(safe-area-inset-top, 0px);z-index:9;background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px}
+.brand{font-family:var(--f-display);font-weight:700;font-size:17px;color:var(--ink);letter-spacing:-.01em}
+.brand span{color:var(--accent)}
+.nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+.nav ul a{display:block;padding:6px 10px;border-radius:8px;color:var(--muted);font-size:14px;font-weight:500}
+.nav ul a:hover{background:var(--surface);color:var(--ink);text-decoration:none}
+@media (max-width:640px){.nav ul li:not(.keep){display:none}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:40px;padding-block:56px 48px;align-items:start}
+@media (max-width:860px){.hero{grid-template-columns:1fr;gap:28px;padding-block:36px 32px}}
+.status{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-mono);font-size:12.5px;color:var(--ok);background:var(--ok-soft);padding:5px 12px 5px 10px;border-radius:999px}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 var(--ok);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 50%,transparent)}70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(38px,6.2vw,64px);line-height:1.02;letter-spacing:-.03em;margin:20px 0 12px;text-wrap:balance}
+.role{font-family:var(--f-display);font-size:clamp(19px,2.4vw,24px);font-weight:600;color:var(--accent);margin:0 0 18px;letter-spacing:-.01em}
+.lede{font-size:17px;color:var(--muted);max-width:58ch;margin:0 0 28px}
+.lede b{color:var(--ink);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 15px/1 var(--f-body);padding:13px 18px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;transition:transform .15s, border-color .15s}
+.btn:hover{border-color:var(--accent);text-decoration:none;transform:translateY(-1px)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn svg{width:17px;height:17px;flex:none}
+
+/* fact sheet */
+.facts{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:8px 22px}
+.facts h2{font-family:var(--f-mono);font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:14px 0 6px}
+.facts dl{margin:0}
+.facts .row{display:grid;grid-template-columns:118px minmax(0,1fr);gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.facts .row:first-child{border-top:0}
+.facts dt{color:var(--muted);font-size:14px}
+.facts dd{margin:0;font-weight:500;font-size:15px}
+
+/* metrics */
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line)}
+.metric{padding:22px 20px 22px 0}
+.metric + .metric{padding-left:20px;border-left:1px solid var(--line)}
+.metric b{display:block;font-family:var(--f-display);font-size:clamp(30px,4vw,42px);font-weight:700;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.metric span{display:block;margin-top:8px;color:var(--muted);font-size:14px;line-height:1.4}
+@media (max-width:720px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.metric:nth-child(3){border-left:0;padding-left:0}.metric:nth-child(n+3){border-top:1px solid var(--line)}}
+
+/* sections */
+section.block{padding-block:64px 8px}
+.head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.head h2{font-family:var(--f-display);font-size:clamp(26px,3.4vw,34px);font-weight:700;letter-spacing:-.02em;margin:0}
+.head p{margin:0;color:var(--muted);font-size:14px;font-family:var(--f-mono)}
+
+/* timeline */
+.jobs{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.job{display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;padding-block:28px;border-top:1px solid var(--line)}
+.job:first-child{border-top:0;padding-top:0}
+@media (max-width:720px){.job{grid-template-columns:1fr;gap:10px}}
+.when{font-family:var(--f-mono);font-size:13px;color:var(--muted);line-height:1.5}
+.when .dur{display:inline-block;margin-top:6px;padding:2px 8px;border-radius:6px;background:var(--accent-soft);color:var(--accent);font-size:12px}
+.when .now{background:var(--ok-soft);color:var(--ok)}
+.job h3{font-family:var(--f-display);font-size:21px;font-weight:600;letter-spacing:-.01em;margin:0 0 2px;line-height:1.25}
+.where{color:var(--muted);font-size:15px;margin:0 0 12px}
+.where b{color:var(--ink);font-weight:600}
+.job ul.pts{margin:0 0 14px;padding-left:18px;display:grid;gap:6px;max-width:72ch}
+.job ul.pts li::marker{color:var(--accent)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-family:var(--f-mono);font-size:12px;padding:3px 9px;border-radius:6px;border:1px solid var(--line);color:var(--muted);background:var(--surface)}
+.job.early h3{font-size:18px}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+@media (max-width:860px){.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.skills{grid-template-columns:1fr}}
+.skill{background:var(--surface);padding:22px}
+.skill h3{font-family:var(--f-mono);font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin:0 0 10px}
+.skill p{margin:0;font-size:15px;line-height:1.7}
+
+/* projects */
+.projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:860px){.projects{grid-template-columns:1fr}}
+.proj{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:10px}
+.proj .meta{display:flex;justify-content:space-between;gap:10px;font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.proj h3{font-family:var(--f-display);font-size:20px;font-weight:600;margin:0;letter-spacing:-.01em}
+.proj p{margin:0;color:var(--muted);font-size:15px}
+.proj .tags{margin-top:auto;padding-top:6px}
+
+/* edu + langs */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+@media (max-width:720px){.two{grid-template-columns:1fr;gap:8px}}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.list li:first-child{border-top:0}
+.list .l{font-weight:500}
+.list .l small{display:block;color:var(--muted);font-weight:400;font-size:14px}
+.list .r{color:var(--muted);font-family:var(--f-mono);font-size:13px;white-space:nowrap;text-align:right}
+.lvl{display:inline-flex;gap:3px;margin-left:8px;vertical-align:middle}
+.lvl i{width:14px;height:5px;border-radius:2px;background:var(--line)}
+.lvl i.on{background:var(--accent)}
+
+/* contact */
+.contact{margin-block:72px 40px;background:var(--ink);color:var(--bg);border-radius:18px;padding:clamp(28px,5vw,48px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+@media (max-width:820px){.contact{grid-template-columns:1fr}}
+.contact h2{font-family:var(--f-display);font-size:clamp(28px,4vw,40px);font-weight:700;letter-spacing:-.02em;line-height:1.1;margin:0 0 10px}
+.contact p{margin:0;opacity:.75;max-width:46ch}
+.cards{display:grid;gap:10px}
+.cc{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:12px;background:color-mix(in srgb, var(--bg) 9%, transparent);border:1px solid color-mix(in srgb, var(--bg) 16%, transparent)}
+.cc div{min-width:0}
+.cc small{display:block;font-family:var(--f-mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;opacity:.6}
+.cc span{display:block;font-weight:600;font-size:16px;overflow-wrap:anywhere;user-select:all}
+.copy{flex:none;font:600 13px/1 var(--f-body);padding:9px 12px;border-radius:8px;border:0;background:var(--bg);color:var(--ink);cursor:pointer;min-width:72px}
+.msgr{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mbtn{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 14px;border-radius:12px;background:var(--bg);color:var(--ink);font-weight:600;font-size:15px;transition:transform .15s}
+.mbtn:hover{text-decoration:none;transform:translateY(-1px)}
+.mbtn svg{width:18px;height:18px;flex:none}
+.copy.done{background:var(--ok);color:#fff}
+footer{padding-block:0 40px;color:var(--muted);font-size:13px;font-family:var(--f-mono);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Sections">
+  <div class="wrap">
+    <a class="brand" href="#top">Nurbek<span>.</span>dev</a>
+    <ul>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li class="keep"><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="wrap" id="top">
+  <header class="hero">
+    <div>
+      <span class="status"><i></i>Open to new opportunities</span>
+      <h1>Nurbek Batyrzhan&nbsp;uulu</h1>
+      <p class="role">Senior Flutter Developer</p>
+      <p class="lede">I build production mobile apps for <b>iOS and Android</b> with Flutter, from architecture to store release. <b>6+ years</b> in software engineering, including a FemTech app with <b>100,000+ active users</b> and products for US companies in e-commerce and logistics.</p>
+      <div class="cta">
+        <a class="btn primary" href="#contact">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          Contact me
+        </a>
+        <a class="btn" href="#experience">View experience</a>
+      </div>
+    </div>
+
+    <aside class="facts" aria-label="At a glance">
+      <h2>At a glance</h2>
+      <dl>
+        <div class="row"><dt>Level</dt><dd>Senior</dd></div>
+        <div class="row"><dt>Main stack</dt><dd>Flutter, Dart · Python backend</dd></div>
+        <div class="row"><dt>Platforms</dt><dd>iOS, Android</dd></div>
+        <div class="row"><dt>Architecture</dt><dd>Clean Architecture, BLoC, MVVM</dd></div>
+        <div class="row"><dt>Location</dt><dd>Bishkek, Kyrgyzstan · UTC+6</dd></div>
+        <div class="row"><dt>Work format</dt><dd>Remote, with US teams since 2025</dd></div>
+        <div class="row"><dt>Languages</dt><dd>Kyrgyz, Russian, Turkish, English (Intermediate)</dd></div>
+      </dl>
+    </aside>
+  </header>
+
+  <div class="metrics" role="list">
+    <div class="metric" role="listitem"><b>6+</b><span>years in software engineering</span></div>
+    <div class="metric" role="listitem"><b>4+</b><span>years shipping Flutter apps to production</span></div>
+    <div class="metric" role="listitem"><b>100K+</b><span>active users on the Flora app</span></div>
+    <div class="metric" role="listitem"><b>7+</b><span>apps shipped across 5 industries</span></div>
+  </div>
+
+  <section class="block" id="experience">
+    <div class="head"><h2>Experience</h2><p>Apr 2020 — present</p></div>
+    <ol class="jobs">
+      <li class="job">
+        <div class="when">Apr 2025 — Present<br><span class="dur now">current role</span></div>
+        <div>
+          <h3>Senior Flutter Developer</h3>
+          <p class="where"><b>GiftBasketsOverseas.com</b> · Remote, Arlington, USA</p>
+          <ul class="pts">
+            <li>Build and maintain iOS and Android features for an international gifting and e-commerce platform: products, orders, checkout and payments.</li>
+            <li>Improve release reliability with Codemagic CI/CD, environment configuration and performance work.</li>
+            <li>Review code and guide maintainable patterns together with product, design and backend teams.</li>
+          </ul>
+          <div class="tags"><span class="tag">Flutter</span><span class="tag">Payments</span><span class="tag">Codemagic</span><span class="tag">Code review</span></div>
+        </div>
+      </li>
+      <li class="job">
+        <div class="when">Feb 2025 — Aug 2026<br><span class="dur">1 yr 7 mo</span></div>
+        <div>
+          <h3>Flutter Developer</h3>
+          <p class="where"><b>Olimp Warehousing</b> · Remote, Chicago, USA</p>
+          <ul class="pts">
+            <li>Developed a cross-platform load board and warehouse operations app.</li>
+            <li>Built warehouse search, filters, pagination, schedules and configurable service-pricing workflows.</li>
+            <li>Integrated JWT SSO, Google Sign-In, push notifications, analytics, crash reporting and Google Places.</li>
+            <li>Set up dev and production flavors and Codemagic pipelines for signed builds, tests and store delivery.</li>
+          </ul>
+          <div class="tags"><span class="tag">Clean Architecture</span><span class="tag">BLoC/Cubit</span><span class="tag">go_router</span><span class="tag">Dio</span><span class="tag">FCM</span><span class="tag">CI/CD</span></div>
+        </div>
+      </li>
+      <li class="job">
+        <div class="when">Mar 2024 — Feb 2025<br><span class="dur">1 yr</span></div>
+        <div>
+          <h3>Flutter Developer</h3>
+          <p class="where"><b>DATAxWAY</b> · Bishkek, Kyrgyzstan</p>
+          <ul class="pts">
+            <li>Developed production Flutter apps with analytics, push notifications and third-party APIs.</li>
+            <li>Delivered indoor maps and routing with live points of interest for the Finopolis 2024 forum app.</li>
+            <li>Improved stability through code reviews, debugging and performance work in an Agile team.</li>
+          </ul>
+          <div class="tags"><span class="tag">BLoC</span><span class="tag">Provider</span><span class="tag">Indoor navigation</span><span class="tag">Agile</span></div>
+        </div>
+      </li>
+      <li class="job">
+        <div class="when">Jul 2023 — Jan 2024<br><span class="dur">7 mo</span></div>
+        <div>
+          <h3>Flutter Developer</h3>
+          <p class="where"><b>Freelance</b> · Turkestan, Kazakhstan</p>
+          <ul class="pts">
+            <li>Built an e-commerce app from scratch: catalog, cart, checkout, payments, orders and live delivery tracking.</li>
+            <li>Added real-time customer chat over WebSockets.</li>
+          </ul>
+          <div class="tags"><span class="tag">BLoC</span><span class="tag">RxDart</span><span class="tag">WebSockets</span></div>
+        </div>
+      </li>
+      <li class="job">
+        <div class="when">Oct 2021 — Jun 2023<br><span class="dur">1 yr 9 mo</span></div>
+        <div>
+          <h3>Flutter Developer</h3>
+          <p class="where"><b>Flora</b> · Kyoto, Japan</p>
+          <ul class="pts">
+            <li>Developed and maintained a FemTech app with more than 100,000 active users.</li>
+            <li>Integrated AI chat, RevenueCat subscriptions, Remote Config, A/B tests and analytics in AppsFlyer, Firebase and Mixpanel.</li>
+            <li>Built serverless Dart services on Google Cloud Run to support retention and monetization.</li>
+          </ul>
+          <div class="tags"><span class="tag">MVVM</span><span class="tag">Firebase</span><span class="tag">RevenueCat</span><span class="tag">Cloud Run</span><span class="tag">A/B testing</span></div>
+        </div>
+      </li>
+      <li class="job">
+        <div class="when">Apr 2020 — Jun 2021<br><span class="dur">1 yr 3 mo</span></div>
+        <div>
+          <h3>Flutter and Python Backend Developer</h3>
+          <p class="where"><b>Canterra</b> · Bishkek, Kyrgyzstan</p>
+          <ul class="pts">
+            <li>Built two Flutter e-commerce apps as the only mobile developer, with payments, tracking and support chat.</li>
+            <li>Developed logistics backend services in Python.</li>
+          </ul>
+          <div class="tags"><span class="tag">Python</span><span class="tag">PostgreSQL</span><span class="tag">SQLAlchemy</span><span class="tag">Docker</span><span class="tag">GCP</span></div>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="block" id="skills">
+    <div class="head"><h2>Skills</h2><p>grouped by area</p></div>
+    <div class="skills">
+      <div class="skill"><h3>Mobile</h3><p>Flutter, Dart, iOS, Android, responsive UI</p></div>
+      <div class="skill"><h3>Architecture</h3><p>Clean Architecture, MVVM, SOLID, BLoC, Provider, Riverpod</p></div>
+      <div class="skill"><h3>Backend</h3><p>Python, Django, Flask, FastAPI, REST, WebSockets</p></div>
+      <div class="skill"><h3>Cloud &amp; Data</h3><p>Firebase, GCP, PostgreSQL, MySQL, SQLite, Hive</p></div>
+      <div class="skill"><h3>CI/CD &amp; Delivery</h3><p>Codemagic, Fastlane, GitHub, GitLab, Bitbucket, App Store &amp; Google Play releases</p></div>
+      <div class="skill"><h3>Quality</h3><p>Unit and integration testing, debugging, code review</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="projects">
+    <div class="head"><h2>Selected projects</h2><p>3 of 7+</p></div>
+    <div class="projects">
+      <article class="proj">
+        <div class="meta"><span>Logistics · B2B</span><span>2025–2026</span></div>
+        <h3>Load Board Mobile</h3>
+        <p>Warehouse discovery and management with complex service pricing, working schedules, contacts, security seals and push notifications.</p>
+        <div class="tags"><span class="tag">BLoC</span><span class="tag">Flavors</span><span class="tag">Codemagic</span></div>
+      </article>
+      <article class="proj">
+        <div class="meta"><span>Events · FinTech</span><span>2024</span></div>
+        <h3>Finopolis 2024</h3>
+        <p>Forum app with indoor navigation, dynamic routing, support chat, barcode capture and offline caching. Published on the App Store.</p>
+        <div class="tags"><span class="tag">Maps</span><span class="tag">WebSockets</span><span class="tag">FCM</span></div>
+      </article>
+      <article class="proj">
+        <div class="meta"><span>FemTech · B2C</span><span>2021–2023</span></div>
+        <h3>Flora</h3>
+        <p>Consumer health app for 100K+ active users with subscriptions, experiments, AI chat and cloud automation.</p>
+        <div class="tags"><span class="tag">Firebase</span><span class="tag">RevenueCat</span><span class="tag">Mixpanel</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="two">
+      <div>
+        <div class="head"><h2>Education</h2></div>
+        <ul class="list">
+          <li><span class="l">Advanced Flutter &amp; Dart, Clean Architecture in Flutter<small>Makers Bootcamp</small></span><span class="r">Course</span></li>
+          <li><span class="l">Python, Django, SQL<small>Makers Bootcamp</small></span><span class="r">Course</span></li>
+          <li><span class="l">Master's Degree in Tourism<small>Kyrgyz State University</small></span><span class="r">2002–2007</span></li>
+        </ul>
+      </div>
+      <div>
+        <div class="head"><h2>Languages</h2></div>
+        <ul class="list">
+          <li><span class="l">Kyrgyz</span><span class="r">Native<span class="lvl" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></span></li>
+          <li><span class="l">Russian</span><span class="r">Native<span class="lvl" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></span></li>
+          <li><span class="l">Turkish</span><span class="r">Professional<span class="lvl" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></span></li>
+          <li><span class="l">English</span><span class="r">Intermediate<span class="lvl" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i></span></span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div>
+      <h2>Let's talk about your team</h2>
+      <p>Write to me by email, WhatsApp or Telegram, and I will get back to you to set up a conversation.</p>
+    </div>
+    <div class="cards">
+      <div class="cc"><div><small>Email</small><span id="v-email">foto.nurbek@gmail.com</span></div><button class="copy" id="c-email" data-copy="v-email">Copy</button></div>
+      <div class="cc"><div><small>Phone</small><span id="v-phone">+996 708 20 61 76</span></div><button class="copy" id="c-phone" data-copy="v-phone">Copy</button></div>
+      <div class="msgr">
+        <a class="mbtn" href="https://wa.me/996708206176" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.5 7.4L3 20.5l1.6-5.3A8.5 8.5 0 1 1 21 11.5Z"/></svg>
+          WhatsApp
+        </a>
+        <a class="mbtn" href="https://t.me/+996708206176" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.5 4-19 7.3 6 2.2 2.3 6.5 3.3-4.3 5 3.8L21.5 4Z"/><path d="m8.5 13.5 13-9.5"/></svg>
+          Telegram
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer><span>© 2026 Nurbek Batyrzhan uulu</span><span>Bishkek · UTC+6</span></footer>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var el = document.getElementById(btn.dataset.copy);
+    var text = el.textContent.trim();
+    function done(){ btn.textContent='Copied'; btn.classList.add('done'); setTimeout(function(){btn.textContent='Copy';btn.classList.remove('done')},1600); }
+    function fallback(){ var r=document.createRange(); r.selectNodeContents(el); var s=getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent='Selected'; setTimeout(function(){btn.textContent='Copy'},1600); }
+    try { navigator.clipboard.writeText(text).then(done, fallback); } catch(e){ fallback(); }
+  });
+});
+</script>
+</body>
+</html>

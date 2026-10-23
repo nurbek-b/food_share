@@ -35,6 +35,13 @@ class FeedAvailableOnlyToggled extends FeedEvent {
   List<Object?> get props => [availableOnly];
 }
 
+class FeedStatusFilterChanged extends FeedEvent {
+  final int? status; // null = any, see FeedState.stageOf
+  const FeedStatusFilterChanged(this.status);
+  @override
+  List<Object?> get props => [status];
+}
+
 /// Clears category, availability and radius back to defaults.
 class FeedFiltersReset extends FeedEvent {
   const FeedFiltersReset();

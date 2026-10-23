@@ -6,6 +6,7 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/errors/failures.dart';
+import '../../../../core/services/analytics_service.dart';
 import '../../domain/entities/order_entity.dart';
 import '../../domain/usecases/order_usecases.dart';
 
@@ -22,6 +23,7 @@ class OrderDetailBloc extends Bloc<OrderDetailEvent, OrderDetailState> {
   final ReportNoShow reportNoShow;
 
   StreamSubscription<Either<Failure, OrderEntity>>? _sub;
+  OrderStatus? _lastStatus;
 
   OrderDetailBloc({
     required this.watchOrder,
@@ -35,6 +37,15 @@ class OrderDetailBloc extends Bloc<OrderDetailEvent, OrderDetailState> {
   }) : super(const OrderDetailState()) {
     on<OrderDetailStarted>(_onStarted);
     on<_OrderDetailUpdated>((e, emit) {
+      // Every status the user actually sees (accepted, expired, cancelled...)
+      // — this is how seller/buyer timeouts show up in the funnel.
+      if (_lastStatus != e.order.status) {
+        _lastStatus = e.order.status;
+        Analytics.event(AnalyticsEvents.orderStatus, {
+          'status': e.order.status.name,
+          'order_id': e.order.id,
+        });
+      }
       emit(state.copyWith(order: e.order, isLoading: false, clearError: true));
     });
     on<_OrderDetailFailed>((e, emit) {
@@ -77,6 +88,14 @@ class OrderDetailBloc extends Bloc<OrderDetailEvent, OrderDetailState> {
       OrderActionType.noShow => await reportNoShow(order.id),
     };
     result.fold(
+      (f) => Analytics.event(AnalyticsEvents.orderActionFailed, {
+        'action': event.type.name,
+        'kind': f.kind.name,
+        'order_id': order.id,
+      }),
+      (_) => Analytics.event(_actionEvent(event.type), {'order_id': order.id}),
+    );
+    result.fold(
       (failure) =>
           emit(state.copyWith(isActing: false, errorMessage: failure.message)),
       // The listener delivers the new status; just stop the spinner.
@@ -90,6 +109,16 @@ class OrderDetailBloc extends Bloc<OrderDetailEvent, OrderDetailState> {
     return super.close();
   }
 }
+
+String _actionEvent(OrderActionType t) => switch (t) {
+  OrderActionType.accept => AnalyticsEvents.orderAccepted,
+  OrderActionType.decline => AnalyticsEvents.orderDeclined,
+  OrderActionType.extend => AnalyticsEvents.orderExtended,
+  OrderActionType.onTheWay => AnalyticsEvents.buyerGoing,
+  OrderActionType.cancel => AnalyticsEvents.orderCancelled,
+  OrderActionType.received => AnalyticsEvents.orderReceived,
+  OrderActionType.noShow => AnalyticsEvents.orderNoShow,
+};
 
 enum OrderActionType {
   accept,

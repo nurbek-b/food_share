@@ -1,3 +1,4 @@
+import '../../../batch/presentation/widgets/batch_status_stepper.dart';
 import '../../../../core/utils/formatters.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
@@ -6,7 +7,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/di/injection_container.dart';
 import '../../../../l10n/l10n.dart';
-import '../../../../l10n/localized_labels.dart';
 import '../../../../shared/widgets/error_view.dart';
 import '../../../auth/presentation/bloc/auth_bloc.dart';
 import '../../../batch/domain/entities/batch_entity.dart';
@@ -120,31 +120,32 @@ class _MyBatchTile extends StatelessWidget {
                 width: 48,
                 height: 48,
                 fit: BoxFit.cover,
+                memCacheWidth: 160,
               ),
       ),
       title: Text(batch.title),
-      subtitle: Text(
-        context.l10n.batchInventoryPrice(
-          batch.remainingQuantity,
-          batch.totalQuantity,
-          formatSom(batch.price),
-        ),
-      ),
-      trailing: Row(
-        mainAxisSize: MainAxisSize.min,
+      // The status chip can be wide ("Запланировано • ~13:15"). In `trailing`
+      // it took most of the row and squeezed the title into a 1-word-wide
+      // column, so it lives under the text instead.
+      isThreeLine: true,
+      subtitle: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Chip(
-            label: Text(
-              batch.status.localizedLabel(context.l10n),
-              style: const TextStyle(fontSize: 11),
+          Text(
+            context.l10n.batchInventoryPrice(
+              batch.remainingQuantity,
+              batch.totalQuantity,
+              formatSom(batch.price),
             ),
           ),
-          IconButton(
-            tooltip: context.l10n.manageBatch,
-            icon: const Icon(Icons.more_vert),
-            onPressed: () => _showMenu(context),
-          ),
+          const SizedBox(height: 6),
+          Wrap(children: [BatchStageChip(batch: batch)]),
         ],
+      ),
+      trailing: IconButton(
+        tooltip: context.l10n.manageBatch,
+        icon: const Icon(Icons.more_vert),
+        onPressed: () => _showMenu(context),
       ),
       onTap: () => context.push('/batch/${batch.id}'),
       onLongPress: () => _showMenu(context),

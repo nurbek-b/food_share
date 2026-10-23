@@ -10,6 +10,8 @@ abstract class OrderRepository {
   Future<Either<Failure, String>> createOrder({
     required String batchId,
     required int quantity,
+    List<OrderAddon> addons = const [],
+    OrderDelivery? delivery,
   });
 
   Future<Either<Failure, void>> acceptOrder(String orderId);

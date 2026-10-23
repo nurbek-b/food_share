@@ -20,6 +20,10 @@ class FeedState extends Equatable {
   final double? userLng;
   final String? categoryFilter;
   final bool availableOnly;
+
+  /// Dish stage filter: 0 planned, 1 cooking, 2 ready, 3 sold out, 4 paused.
+  /// null = any status.
+  final int? statusFilter;
   final double radiusMeters;
 
   const FeedState({
@@ -33,8 +37,21 @@ class FeedState extends Equatable {
     this.userLng,
     this.categoryFilter,
     this.availableOnly = false,
+    this.statusFilter,
     this.radiusMeters = AppConstants.defaultFeedRadiusMeters,
   });
+
+  /// Stage a dish is on: 0 planned, 1 cooking, 2 ready, 3 sold out, 4 paused.
+  static int stageOf(BatchEntity b) {
+    if (b.isSoldOut) return 3;
+    return switch (b.status) {
+      BatchStatus.planned => 0,
+      BatchStatus.cooking => 1,
+      BatchStatus.available => 2,
+      BatchStatus.soldOut => 3,
+      BatchStatus.paused => 4,
+    };
+  }
 
   /// What the list shows. The category is filtered on the server, so only
   /// "available only" is applied here. Unavailable dishes (sold out / paused)
@@ -44,6 +61,7 @@ class FeedState extends Equatable {
     return batches.where((b) {
       if (categoryFilter != null && b.category != categoryFilter) return false;
       if (availableOnly && !b.isOrderable) return false;
+      if (statusFilter != null && stageOf(b) != statusFilter) return false;
       return true;
     }).toList();
   }
@@ -59,6 +77,8 @@ class FeedState extends Equatable {
     double? userLng,
     String? categoryFilter,
     bool? availableOnly,
+    int? statusFilter,
+    bool clearStatusFilter = false,
     double? radiusMeters,
     bool clearError = false,
     bool clearCategoryFilter = false,
@@ -77,6 +97,9 @@ class FeedState extends Equatable {
           ? null
           : (categoryFilter ?? this.categoryFilter),
       availableOnly: availableOnly ?? this.availableOnly,
+      statusFilter: clearStatusFilter
+          ? null
+          : (statusFilter ?? this.statusFilter),
       radiusMeters: radiusMeters ?? this.radiusMeters,
     );
   }
@@ -93,6 +116,7 @@ class FeedState extends Equatable {
     userLng,
     categoryFilter,
     availableOnly,
+    statusFilter,
     radiusMeters,
   ];
 }

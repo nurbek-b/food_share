@@ -6,6 +6,7 @@ import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../services/analytics_service.dart';
 import '../utils/app_logger.dart';
 import 'exceptions.dart';
 import 'failures.dart';
@@ -60,9 +61,26 @@ class ErrorMapper {
     return phone.languageCode == 'ky' ? const Locale('ky') : const Locale('ru');
   }
 
+  /// Kinds that point at a bug or misconfiguration (sent to Crashlytics as
+  /// non-fatal). The rest are normal user conditions: event only.
+  static const _reportable = {
+    ErrorKind.server,
+    ErrorKind.unknown,
+    ErrorKind.permission,
+    ErrorKind.indexBuilding,
+  };
+
   static Failure toFailure(Object error, [StackTrace? stack, String? where]) {
     AppLogger.error(where ?? 'ErrorMapper', error.toString());
     final kind = kindOf(error);
+    Analytics.error(
+      error,
+      stack: stack,
+      where: where,
+      kind: kind.name,
+      code: error is FirebaseException ? error.code : null,
+      report: _reportable.contains(kind),
+    );
     return AppFailure(kind, messageFor(kind));
   }
 

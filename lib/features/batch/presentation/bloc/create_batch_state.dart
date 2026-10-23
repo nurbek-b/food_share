@@ -37,11 +37,7 @@ class CreateBatchState extends Equatable {
     this.createdBatchId,
   });
 
-  bool get isValid =>
-      title.trim().isNotEmpty &&
-      price > 0 &&
-      totalQuantity > 0 &&
-      images.isNotEmpty;
+  bool get isValid => title.trim().isNotEmpty && price > 0 && totalQuantity > 0;
 
   CreateBatchState copyWith({
     List<File>? images,

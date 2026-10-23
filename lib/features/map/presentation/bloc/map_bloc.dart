@@ -28,6 +28,7 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     on<MapPinSelected>(
       (event, emit) => emit(state.copyWith(selectedBatchId: event.batchId)),
     );
+    on<MapRadiusChanged>(_onRadiusChanged);
     on<MapSelectionCleared>(
       (event, emit) => emit(state.copyWith(clearSelection: true)),
     );
@@ -53,18 +54,7 @@ class MapBloc extends Bloc<MapEvent, MapState> {
       emit(
         state.copyWith(userLat: position.latitude, userLng: position.longitude),
       );
-      _batchesSub?.cancel();
-      _batchesSub =
-          watchNearbyBatches(
-            lat: position.latitude,
-            lng: position.longitude,
-            radiusMeters: AppConstants.defaultFeedRadiusMeters,
-          ).listen((result) {
-            result.fold(
-              (failure) => add(_MapErrorReceived(failure.message)),
-              (batches) => add(_MapBatchesUpdated(batches)),
-            );
-          });
+      _watch(position.latitude, position.longitude, state.radiusMeters);
     } catch (e) {
       emit(
         state.copyWith(
@@ -73,6 +63,30 @@ class MapBloc extends Bloc<MapEvent, MapState> {
         ),
       );
     }
+  }
+
+  void _watch(double lat, double lng, double radiusMeters) {
+    _batchesSub?.cancel();
+    _batchesSub =
+        watchNearbyBatches(
+          lat: lat,
+          lng: lng,
+          radiusMeters: radiusMeters,
+        ).listen((result) {
+          result.fold(
+            (failure) => add(_MapErrorReceived(failure.message)),
+            (batches) => add(_MapBatchesUpdated(batches)),
+          );
+        });
+  }
+
+  void _onRadiusChanged(MapRadiusChanged event, Emitter<MapState> emit) {
+    emit(
+      state.copyWith(radiusMeters: event.radiusMeters, clearSelection: true),
+    );
+    final lat = state.userLat;
+    final lng = state.userLng;
+    if (lat != null && lng != null) _watch(lat, lng, event.radiusMeters);
   }
 
   @override

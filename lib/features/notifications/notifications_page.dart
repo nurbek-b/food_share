@@ -19,6 +19,13 @@ String notificationText(BuildContext c, AppNotification n) {
     'order_completed' => l.notifOrderCompleted(t),
     'order_no_show' => l.notifOrderNoShow(t),
     'order_expired' => l.notifOrderExpired(t),
+    'batch_cooking' => l.notifBatchCooking(t),
+    'batch_ready' => l.notifBatchReady(t),
+    'batch_eta' => l.notifBatchEta(n.body, t),
+    'batch_eta_due' => l.notifBatchEtaDue(t),
+    'batch_delayed' => l.notifBatchDelayed(t),
+    'new_follower' => l.notifNewFollower(n.body),
+    'followed_new_dish' => l.notifFollowedNewDish(n.body, t),
     'chat_message' => l.notifChatMessage(n.body),
     _ => t,
   };
@@ -76,7 +83,14 @@ class NotificationsPage extends StatelessWidget {
                       ),
                 onTap: () {
                   context.read<NotificationsCubit>().markRead(n.id);
-                  if (n.orderId.isNotEmpty) {
+                  if ((n.type == 'batch_eta_due' ||
+                          n.type == 'followed_new_dish') &&
+                      n.batchId.isNotEmpty) {
+                    context.push('/batch/${n.batchId}');
+                  } else if (n.type == 'new_follower' &&
+                      n.followerId.isNotEmpty) {
+                    context.push('/seller/${n.followerId}');
+                  } else if (n.orderId.isNotEmpty) {
                     context.push(
                       n.type == 'chat_message'
                           ? '/chat/${n.orderId}'

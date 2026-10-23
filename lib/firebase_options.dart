@@ -57,7 +57,7 @@ class DefaultFirebaseOptions {
     storageBucket: 'food-share-260e6.firebasestorage.app',
   );
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyAq4B4g6t_RVYCaH1xWssR5Pku19z-28zg',
+    apiKey: 'AIzaSyCgMqR_uxTMaoktAEJj6qSvJ3A9ebkgMXc',
     appId: '1:206429812289:ios:08021acbc52f80b661b8c0',
     messagingSenderId: '206429812289',
     projectId: 'food-share-260e6',

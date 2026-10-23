@@ -3,17 +3,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../core/utils/freshness_calculator.dart';
 import '../../../../l10n/l10n.dart';
 import '../../../../l10n/localized_labels.dart';
 import '../../../../shared/theme/app_colors.dart';
 import '../../../../shared/widgets/app_primary_button.dart';
-import '../../../../shared/widgets/freshness_badge.dart';
 import '../../../../shared/widgets/stock_indicator.dart';
 import '../../../auth/presentation/bloc/auth_bloc.dart';
 import '../bloc/batch_detail_bloc.dart';
 import '../share_batch.dart';
 import '../widgets/comment_tile.dart';
+import '../widgets/batch_status_stepper.dart';
+import '../widgets/delivery_chip.dart';
+import '../widgets/dish_details_view.dart';
 import '../widgets/image_carousel.dart';
 import '../../../../shared/theme/theme_context.dart';
 
@@ -70,17 +71,19 @@ class _BatchDetailPageState extends State<BatchDetailPage> {
             return const Center(child: CircularProgressIndicator());
           }
 
-          final freshness = FreshnessCalculator.compute(
-            cookedAt: batch.cookedAt,
-            remainingQuantity: batch.remainingQuantity,
-          );
-
           return CustomScrollView(
             slivers: [
               SliverAppBar(
                 pinned: true,
                 expandedHeight: 340,
                 actions: [
+                  if (currentUser?.id == batch.sellerId)
+                    IconButton(
+                      tooltip: context.l10n.editBatch,
+                      icon: const Icon(Icons.edit_outlined),
+                      onPressed: () =>
+                          context.push('/batch/${batch.id}/edit', extra: batch),
+                    ),
                   Builder(
                     builder: (btnContext) => IconButton(
                       tooltip: context.l10n.shareDish,
@@ -110,7 +113,6 @@ class _BatchDetailPageState extends State<BatchDetailPage> {
                               style: Theme.of(context).textTheme.headlineSmall,
                             ),
                           ),
-                          FreshnessBadge(status: freshness),
                         ],
                       ),
                       const SizedBox(height: 8),
@@ -141,8 +143,16 @@ class _BatchDetailPageState extends State<BatchDetailPage> {
                           ),
                         ],
                       ),
+                      const SizedBox(height: 8),
+                      BatchStatusStepper(batch: batch),
+                      if (currentUser?.id == batch.sellerId)
+                        BatchStageControls(batch: batch),
+                      const SizedBox(height: 12),
+                      DeliveryChip(batch: batch),
                       const SizedBox(height: 16),
                       Text(batch.description),
+                      const SizedBox(height: 16),
+                      DishDetailsView(batch: batch),
                       const SizedBox(height: 16),
                       Row(
                         children: [

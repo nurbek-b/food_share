@@ -1,25 +1,22 @@
 import 'package:flutter/material.dart';
+import '../widgets/feed_skeleton.dart';
+import '../../../../core/services/feed_refresh_signal.dart';
 import 'package:flutter/rendering.dart' show ScrollDirection;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/app_constants.dart';
-import '../../../../core/di/injection_container.dart';
-import '../../../../core/utils/geo_utils.dart';
 import '../../../../shared/theme/app_colors.dart';
 import '../../../../l10n/l10n.dart';
 import '../../../../l10n/localized_labels.dart';
 import '../../../../shared/widgets/error_view.dart';
 import '../../../../shared/widgets/glass.dart';
-import '../../../auth/presentation/bloc/auth_bloc.dart';
-import '../../../batch/domain/entities/batch_entity.dart';
-import '../../../batch/domain/usecases/batch_usecases.dart';
-import '../../../batch/presentation/widgets/comments_sheet.dart';
+import '../../../batch/presentation/widgets/batch_status_stepper.dart';
 import '../../../notifications/notifications_cubit.dart';
 import '../../../order/presentation/widgets/order_banners.dart';
 import '../../../safety/blocked_cubit.dart';
 import '../bloc/feed_bloc.dart';
-import '../widgets/batch_feed_card.dart';
+import '../widgets/feed_batch_item.dart';
 import '../../../../shared/theme/theme_context.dart';
 
 class FeedPage extends StatefulWidget {
@@ -34,15 +31,17 @@ class _FeedPageState extends State<FeedPage> {
   void initState() {
     super.initState();
     context.read<FeedBloc>().add(const FeedStarted());
+    feedRefreshSignal.addListener(_onFeedRefreshSignal);
   }
 
-  double? _distanceTo(BatchEntity batch, double userLat, double userLng) {
-    return GeoUtils.haversineMeters(
-      lat1: userLat,
-      lon1: userLng,
-      lat2: batch.latitude,
-      lon2: batch.longitude,
-    );
+  void _onFeedRefreshSignal() {
+    if (mounted) context.read<FeedBloc>().add(const FeedRefreshed());
+  }
+
+  @override
+  void dispose() {
+    feedRefreshSignal.removeListener(_onFeedRefreshSignal);
+    super.dispose();
   }
 
   /// Height of the floating glass header; the feed scrolls underneath it, so
@@ -141,9 +140,11 @@ class _FeedPageState extends State<FeedPage> {
 
   Widget _buildBody(BuildContext context, FeedState state) {
     if (state.isLoading && state.batches.isEmpty) {
+      // Card-shaped skeleton instead of a bare spinner: the layout stays put
+      // and the first screen feels instant.
       return Padding(
         padding: EdgeInsets.only(top: _topInset),
-        child: const Center(child: CircularProgressIndicator()),
+        child: const FeedSkeleton(),
       );
     }
     if (state.errorMessage != null && state.batches.isEmpty) {
@@ -163,6 +164,7 @@ class _FeedPageState extends State<FeedPage> {
       final filtered =
           state.categoryFilter != null ||
           state.availableOnly ||
+          state.statusFilter != null ||
           state.radiusMeters != AppConstants.defaultFeedRadiusMeters;
       return Padding(
         padding: EdgeInsets.only(top: _topInset),
@@ -190,6 +192,21 @@ class _FeedPageState extends State<FeedPage> {
                     onPressed: () =>
                         context.read<FeedBloc>().add(const FeedFiltersReset()),
                     child: Text(context.l10n.resetFilters),
+                  ),
+                ] else ...[
+                  // Nothing is published nearby yet: say what happens next and
+                  // give an action (this view can't be pulled to refresh).
+                  const SizedBox(height: 8),
+                  Text(
+                    context.l10n.feedEmptyHint,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: context.cs.onSurfaceVariant),
+                  ),
+                  const SizedBox(height: 16),
+                  FilledButton.tonal(
+                    onPressed: () =>
+                        context.read<FeedBloc>().add(const FeedRefreshed()),
+                    child: Text(context.l10n.feedEmptyRefresh),
                   ),
                 ],
               ],
@@ -220,33 +237,10 @@ class _FeedPageState extends State<FeedPage> {
             if (index == visible.length) {
               return _LoadMoreFooter(loading: state.isLoadingMore);
             }
-            final batch = visible[index];
-            final userId = context.read<AuthBloc>().state.user?.id;
-            return StreamBuilder<bool>(
-              stream: userId == null
-                  ? const Stream.empty()
-                  : sl<BatchRepositoryLikeWatcher>().watch(
-                      batchId: batch.id,
-                      userId: userId,
-                    ),
-              builder: (context, likeSnapshot) {
-                return BatchFeedCard(
-                  batch: batch,
-                  distanceMeters: state.userLat == null
-                      ? null
-                      : _distanceTo(batch, state.userLat!, state.userLng!),
-                  isLiked: likeSnapshot.data ?? false,
-                  isOwn: userId != null && batch.sellerId == userId,
-                  onTap: () => context.push('/batch/${batch.id}'),
-                  onBuyTap: () => context.push('/batch/${batch.id}'),
-                  onCommentsTap: () => showCommentsSheet(context, batch),
-                  onSellerTap: () => context.push('/seller/${batch.sellerId}'),
-                  onLikeTap: () {
-                    if (userId == null) return;
-                    sl<ToggleLike>()(batchId: batch.id, userId: userId);
-                  },
-                );
-              },
+            return FeedBatchItem(
+              batch: visible[index],
+              userLat: state.userLat,
+              userLng: state.userLng,
             );
           },
         ),
@@ -295,14 +289,7 @@ class _FilterBar extends StatelessWidget {
             scrollDirection: Axis.horizontal,
             padding: const EdgeInsets.symmetric(horizontal: 12),
             children: [
-              _CategoryChip(
-                label: context.l10n.availableOnly,
-                selected: state.availableOnly,
-                icon: Icons.check_circle_outline,
-                onTap: () => context.read<FeedBloc>().add(
-                  FeedAvailableOnlyToggled(!state.availableOnly),
-                ),
-              ),
+              _StatusMenu(selected: state.statusFilter),
               // Radius filter: a dropdown showing the current choice.
               _RadiusMenu(selected: state.radiusMeters),
             ],
@@ -313,7 +300,129 @@ class _FilterBar extends StatelessWidget {
   }
 }
 
-/// Glass dropdown for the search radius ("5 км ▾") — opens a small menu.
+/// Glass dropdown filtering dishes by status (planned / cooking / ...).
+class _StatusMenu extends StatelessWidget {
+  final int? selected;
+  const _StatusMenu({required this.selected});
+
+  String _label(BuildContext context, int? s) {
+    final l = context.l10n;
+    return switch (s) {
+      0 => l.stageScheduled,
+      1 => l.stageCooking,
+      2 => l.stageReady,
+      3 => l.stageSoldOut,
+      4 => l.filterStatusPaused,
+      _ => l.filterStatusAll,
+    };
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final active = selected != null;
+    final style = active ? stageStyle(context, selected!) : null;
+    final fg = style?.$2 ?? context.cs.onSurface;
+    return Padding(
+      padding: const EdgeInsets.only(right: 8),
+      child: PopupMenuButton<int>(
+        tooltip: '',
+        position: PopupMenuPosition.under,
+        offset: const Offset(0, 6),
+        color: context.cs.surfaceContainerHigh,
+        surfaceTintColor: Colors.transparent,
+        elevation: 8,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        // -1 stands for "any status" (PopupMenuButton can't select null).
+        onSelected: (v) => context.read<FeedBloc>().add(
+          FeedStatusFilterChanged(v < 0 ? null : v),
+        ),
+        itemBuilder: (context) => [
+          for (final v in const [-1, 0, 1, 2, 3, 4])
+            PopupMenuItem<int>(
+              value: v,
+              height: 40,
+              child: Row(
+                children: [
+                  if (v >= 0) ...[
+                    _StatusDot(stage: v),
+                    const SizedBox(width: 8),
+                  ],
+                  Expanded(
+                    child: Text(
+                      _label(context, v < 0 ? null : v),
+                      style: v >= 0
+                          ? TextStyle(
+                              color: stageStyle(context, v).$2,
+                              fontSize: 14,
+                              fontWeight: FontWeight.w600,
+                            )
+                          : const TextStyle(fontSize: 14),
+                    ),
+                  ),
+                  if ((v < 0 ? null : v) == selected)
+                    Icon(
+                      Icons.check_rounded,
+                      size: 18,
+                      color: context.cs.primary,
+                    ),
+                ],
+              ),
+            ),
+        ],
+        child: GlassSurface(
+          radius: 12,
+          tint: style?.$1 ?? context.palette.glassTint,
+          opacity: active ? 0.95 : 0.6,
+          blur: 16,
+          shadow: false,
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          child: SizedBox(
+            height: 34,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  style?.$3 ?? Icons.local_fire_department_outlined,
+                  size: 16,
+                  color: fg,
+                ),
+                const SizedBox(width: 6),
+                Text(
+                  _label(context, selected),
+                  style: TextStyle(
+                    color: fg,
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                Icon(Icons.keyboard_arrow_down_rounded, size: 18, color: fg),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Round icon in the colour of a stage, shown next to its menu entry.
+class _StatusDot extends StatelessWidget {
+  final int stage;
+  const _StatusDot({required this.stage});
+
+  @override
+  Widget build(BuildContext context) {
+    final (bg, fg, icon) = stageStyle(context, stage);
+    return Container(
+      width: 22,
+      height: 22,
+      decoration: BoxDecoration(color: bg, shape: BoxShape.circle),
+      child: Icon(icon, size: 13, color: fg),
+    );
+  }
+}
+
+/// Glass dropdown for the search radius ("5000 м ▾") — opens a small menu.
 class _RadiusMenu extends StatelessWidget {
   final double selected;
   const _RadiusMenu({required this.selected});
@@ -321,7 +430,7 @@ class _RadiusMenu extends StatelessWidget {
   String _label(BuildContext context, double meters) =>
       meters >= AppConstants.allRadiusMeters
       ? context.l10n.radiusAny
-      : context.l10n.radiusKm('${(meters / 1000).round()}');
+      : formatDistance(context.l10n, meters);
 
   @override
   Widget build(BuildContext context) {
@@ -343,7 +452,12 @@ class _RadiusMenu extends StatelessWidget {
             height: 40,
             child: Row(
               children: [
-                Expanded(child: Text(_label(context, m))),
+                Expanded(
+                  child: Text(
+                    _label(context, m),
+                    style: const TextStyle(fontSize: 14),
+                  ),
+                ),
                 if (m == selected)
                   Icon(
                     Icons.check_rounded,
@@ -390,14 +504,12 @@ class _RadiusMenu extends StatelessWidget {
 class _CategoryChip extends StatelessWidget {
   final String label;
   final bool selected;
-  final IconData? icon;
   final VoidCallback onTap;
 
   const _CategoryChip({
     required this.label,
     required this.selected,
     required this.onTap,
-    this.icon,
   });
 
   @override
@@ -417,10 +529,6 @@ class _CategoryChip extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            if (icon != null) ...[
-              Icon(icon, size: 16, color: fg),
-              const SizedBox(width: 6),
-            ],
             Text(
               label,
               style: TextStyle(
@@ -447,21 +555,39 @@ class _TopBar extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(12, 8, 12, 6),
       child: Row(
         children: [
-          GlassSurface(
-            radius: 16,
-            opacity: 0.6,
-            blur: 16,
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            child: Text(
-              context.l10n.appName,
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.w800,
-                color: context.cs.primary,
+          GlassButton(
+            onPressed: () => context.push('/map'),
+            radius: 14,
+            height: 40,
+            padding: EdgeInsets.zero,
+            child: SizedBox(
+              width: 40,
+              child: Center(
+                child: Icon(Icons.map_outlined, color: context.cs.onSurface),
               ),
             ),
           ),
-          const Spacer(),
+          Expanded(
+            child: Center(
+              child: GlassSurface(
+                radius: 16,
+                opacity: 0.6,
+                blur: 16,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 8,
+                ),
+                child: Text(
+                  context.l10n.appName,
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w800,
+                    color: context.cs.primary,
+                  ),
+                ),
+              ),
+            ),
+          ),
           BlocBuilder<NotificationsCubit, List<AppNotification>>(
             builder: (context, items) {
               final unread = items.where((n) => !n.read).length;

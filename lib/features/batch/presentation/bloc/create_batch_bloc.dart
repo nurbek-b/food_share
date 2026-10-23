@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import '../../../../core/services/analytics_service.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -82,7 +83,7 @@ class CreateBatchBloc extends Bloc<CreateBatchEvent, CreateBatchState> {
     final imageUrls = uploadResult.fold<List<String>?>((failure) {
       emit(state.copyWith(isSubmitting: false, errorMessage: failure.message));
       return null;
-    }, (urls) => urls);
+    }, (urls) => [...event.existingImageUrls, ...urls]);
     if (imageUrls == null) return;
 
     List<String> videoUrls = const [];
@@ -125,6 +126,15 @@ class CreateBatchBloc extends Bloc<CreateBatchEvent, CreateBatchState> {
         const Duration(hours: 2),
       ),
       pickupPlace: event.pickupPlace,
+      deliveryAvailable: event.deliveryAvailable,
+      deliveryRadiusKm: event.deliveryAvailable ? event.deliveryRadiusKm : null,
+      deliveryFee: event.deliveryAvailable ? event.deliveryFee : 0,
+      ingredients: event.ingredients,
+      caloriesPer100g: event.caloriesPer100g,
+      portionGrams: event.portionGrams,
+      dietaryTags: event.dietaryTags,
+      allergens: event.allergens,
+      addons: event.addons,
       latitude: event.latitude,
       longitude: event.longitude,
       geohash: event.geohash,
@@ -133,6 +143,12 @@ class CreateBatchBloc extends Bloc<CreateBatchEvent, CreateBatchState> {
     );
 
     final result = await createBatch(batch);
+    result.fold(
+      (f) => Analytics.event(AnalyticsEvents.batchPublishFailed, {
+        'kind': f.kind.name,
+      }),
+      (id) => Analytics.event(AnalyticsEvents.batchPublished, {'batch_id': id}),
+    );
     result.fold(
       (failure) => emit(
         state.copyWith(isSubmitting: false, errorMessage: failure.message),

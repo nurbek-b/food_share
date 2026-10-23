@@ -99,10 +99,10 @@ class SettingsPage extends StatelessWidget {
             onTap: () => context.push('/blocked'),
           ),
           ListTile(
-            leading: const Icon(Icons.favorite_border),
-            title: Text(l10n.favoriteSellers),
+            leading: const Icon(Icons.people_outline),
+            title: Text(l10n.followingTitle),
             trailing: const Icon(Icons.chevron_right),
-            onTap: () => context.push('/favorites'),
+            onTap: () => context.push('/following'),
           ),
           ListTile(
             leading: const Icon(Icons.help_outline),

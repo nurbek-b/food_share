@@ -6,8 +6,10 @@
 	<string>206429812289-2rbelti87beshg458s3p57h91khckonn.apps.googleusercontent.com</string>
 	<key>REVERSED_CLIENT_ID</key>
 	<string>com.googleusercontent.apps.206429812289-2rbelti87beshg458s3p57h91khckonn</string>
+	<key>ANDROID_CLIENT_ID</key>
+	<string>206429812289-4jg52lqpf6qb87snifmfldrig72dd0fs.apps.googleusercontent.com</string>
 	<key>API_KEY</key>
-	<string>AIzaSyAq4B4g6t_RVYCaH1xWssR5Pku19z-28zg</string>
+	<string>AIzaSyCPiRgYO62XXxcOgx1CXYJEhNfY31KRkeQ</string>
 	<key>GCM_SENDER_ID</key>
 	<string>206429812289</string>
 	<key>PLIST_VERSION</key>
